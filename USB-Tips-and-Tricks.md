@@ -1,6 +1,4 @@
-# USB Tips and Tricks
-
-## Hard resetting a USB device
+# Hard resetting a USB device
 
 Unbinding and re-binding the USB driver can simulate physically removing and re-inserting the USB stick. These commands require the root user or sudo.
 
@@ -20,7 +18,7 @@ $ ls /sys/bus/usb/drivers/usb
 
 For a 500-series controller, the bus id observed was `1-3`, so it will vary depending on the type of controller.
 
-### Remove
+## Remove
 
 To remove, or unbind the device, write the bus id to the unbind file:
 
@@ -37,7 +35,7 @@ If you're watching the system logs or dmesg, you might see something like this:
 
 Or you might not see anything. The above message was displayed for a 700-series controller, while a 500-series did not log anything. The device path `/dev/ttyUSB0` will no longer be present.
 
-### Add
+## Add
 
 To re-add, or bind the device, write the bus id to the bind file:
 
