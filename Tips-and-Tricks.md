@@ -51,3 +51,28 @@ $ echo "1-1.4" > /sys/bus/usb/drivers/usb/bind
 ```
 
 The device path `/dev/ttyUSB0` will be present again.
+
+# Soft resetting a Z-Wave controller with the Serial API
+
+The Z-Wave Serial API defines a command to perform a soft reset. This command is required prior to performing some device actions such as changing the RF region or restoring an NVM backup.
+
+You can send a reset command by directly writing it to the serial port.
+
+```text
+$ printf '\x01\x03\x00\x08\xf4' > /dev/ttyACM0
+```
+
+In the case of the UZB3 (Silicon Labs 500-series controller) this results in the USB device being removed and added. The effect is the same as the hard reset, but performed differently.
+
+```text
+[3870490.095837] usb 1-3: USB disconnect, device number 41
+[3870490.407383] usb 1-3: new full-speed USB device number 42 using xhci_hcd
+[3870490.556570] usb 1-3: New USB device found, idVendor=0658, idProduct=0200, bcdDevice= 0.00
+[3870490.556575] usb 1-3: New USB device strings: Mfr=0, Product=0, SerialNumber=1
+[3870490.556578] usb 1-3: SerialNumber: E2061B02-4A02-0114-3A06-FD1871291660
+[3870490.562969] cdc_acm 1-3:1.0: ttyACM0: USB ACM device
+```
+
+If Z-Wave JS is running, it will detect that the serial port was disconnected and throw an error. If the application detects the error it can try and reload the driver, and the network will be restarted. Currently zwavejs2mqtt properly handles this, but zwave-js-server [does not](https://github.com/zwave-js/zwave-js-server/issues/416).
+
+The same command used with a UZB7 (Silicon Labs 700-series controller) did not exhibit a USB disconnect. Instead, the device will send a `FUNC_ID_SERIAL_API_STARTED` command to the driver software (Z-Wave JS), and if it's running it will just log that the message was received. Meanwhile the network will continue to operate without as if nothing happened.
