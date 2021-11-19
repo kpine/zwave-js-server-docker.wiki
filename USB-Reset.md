@@ -73,6 +73,6 @@ In the case of the UZB3 (Silicon Labs 500-series controller) this results in the
 [3870490.562969] cdc_acm 1-3:1.0: ttyACM0: USB ACM device
 ```
 
-If Z-Wave JS is running, it will detect that the serial port was disconnected and throw an error. If the application detects the error it can try and reload the driver, and the network will be restarted. Currently zwavejs2mqtt properly handles this, but zwave-js-server [does not](https://github.com/zwave-js/zwave-js-server/issues/416).
+If Z-Wave JS is running, it will detect that the serial port was disconnected and throw an error. Depending on the application, it can handle the error and reload the driver, or simply exit.
 
 The same command used with a UZB7 (Silicon Labs 700-series controller) did not exhibit a USB disconnect. Instead, the device will send a `FUNC_ID_SERIAL_API_STARTED` command to the driver software (Z-Wave JS), and if it's running it will just log that the message was received. Meanwhile the network will continue to operate without as if nothing happened.
