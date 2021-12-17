@@ -1,16 +1,26 @@
 # Overview
 
-This guide describes how to upgrade the firmware for a Z-Wave 700-series controller.
+This guide describes how to perform Over-The-Wire (OTW) firmware upgrades for Z-Wave 700-series controllers, in a Linux environment.
 
-Equipment used:
+If you already have the Silicon Labs PC-Controller software, and don't mind temporarily relocating the USB stick into a Windows PC, that is another solution.
+
+Read on if you want to update from a Linux installation using freely available tools.
+
+## Equipment Used
 - Platform: Raspberry Pi4
 - OS: Raspberry Pi OS 64-bit (Debian 10)
 - Silicon Labs SLUSB001A USB controller
 - minicom version 2.7.1
 
-All commands are executed as the `root` user.
+## Credits, References, and Other How-Tos
+- Silicon Labs: [Z-Wave 700: Programming UZB7 Controller Stick](https://siliconlabs.force.com/s/article/z-wave-700-programming-uzb7-controller-stick?s1oid=00DA0000000L2) (login required)
+- Aeotec: [Update Z-Stick 7 with Windows](https://help.aeotec.com/support/solutions/articles/6000252296-update-z-stick-7-sdk-7-15)
+- node-zwave-js Github: [OTW Upgrade Issue](https://github.com/zwave-js/node-zwave-js/issues/2545)
+
 
 # Preparation
+
+All commands are listed here are executed as the `root` user.
 
 1. Install minicom and file transfer utilities.
 ```shell
@@ -58,7 +68,10 @@ This is a one time setting and isn't necessary for future upgrades. The profile 
 
 6. Stop zwavejs2mqtt or other zwave-js application so they don't interfere.
 
+
 # Installation
+
+All commands are listed here are executed as the `root` user.
 
 1. Configure the serial port speed. minicom would normally do this, but we issue a couple commands from the shell.
 
