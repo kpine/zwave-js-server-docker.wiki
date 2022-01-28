@@ -41,19 +41,17 @@ The firmware files have a `.gbl` file extension (Gecko Bootloader) and are named
 * `ZW_SerialAPI_Controller_*_ZGM130S_REGION_*.gbl` for ZGM130S modules
 * `ZW_SerialAPI_Controller_*_EFR32ZG14_REGION_*.gbl` for EFR32ZG14 modules.
 
-For example, files for version 7.16.3 and the US region are named:
-* `ZW_SerialAPI_Controller_7.16.3_297_EFR32ZG14_REGION_US.gbl`
-* `ZW_SerialAPI_Controller_7.16.3_297_ZGM130S_REGION_US.gbl`
+As of SDK v7.17.00, Silicon Labs is distributing the firmware files as part of the [Gecko SDK](https://github.com/SiliconLabs/gecko_sdk) on GitHub. These public files can be downloaded without requiring a developer account or using the Silicon Labs [Simplicity Studio](https://www.silabs.com/developers/simplicity-studio) application.
 
-The Z-Wave SDKs for the current 700-series controllers are only available via the Silicon Labs [Simplicity Studio](https://www.silabs.com/developers/simplicity-studio) application. Accessing the installer download requires a Silicon Labs account, and the installer is a large 500+ MB download. The Silicon Labs articles listed above explain where to find the firmware files after installing the program. Simplicity Studio includes the Windows only PC-Controller software, so if you go this route you might just consider using that software instead.
+Some vendors will distribute firmware files on their own, for example Aeotec. In this case, you may want to prefer the vendor release.
 
-Alternatively, if you have an Aeotec controller, you can download the files they provide, which are also compatible with any EFR32ZG14-based controller. See the Aeotec articles above for those download links. If you are using a Zooz controller, these files are not compatible.
+The Gecko SDK GitHub project is very large to clone or download. If all you need is to download the controller firmware, use GitHub's "Go to file" button to find the file you need. The entire list of files, which will be truncated, is [here](https://github.com/SiliconLabs/gecko_sdk/tree/gsdk_4.0/protocol/z-wave/Apps/bin/gbl).
 
-There is one more option: the [Silicon Labs Gecko SDK](https://github.com/SiliconLabs/gecko_sdk) is now hosted on GitHub. The Gecko SDK provides embedded Z-Wave SDK utilities and applications, including firmware files. At this time though, only the 7.17.0.0 Pre-Certified SDK version is available. This is considered a "beta" release. If you don't mind being on the bleeding edge, you can download the [firmware files](https://github.com/SiliconLabs/gecko_sdk/tree/gsdk_4.0/protocol/z-wave/Apps/bin/gbl) directly from GitHub. Use GitHub's "Go to file" button to find the file you need. For convenience, here are the 7.17.0 US region files:
-* [ZW_SerialAPI_Controller_7_17_0_284_EFR32ZG14_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/blob/991121c706578c9a2135b6f75cc88856e8c64bdc/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_0_284_EFR32ZG14_REGION_US.gbl)
-* [ZW_SerialAPI_Controller_7_17_0_284_ZGM130S_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/blob/991121c706578c9a2135b6f75cc88856e8c64bdc/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_0_284_ZGM130S_REGION_US.gbl)
+For convenience, here are the latest US region files:
+* [ZW_SerialAPI_Controller_7_17_1_344_EFR32ZG14_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_1_344_EFR32ZG14_REGION_US.gbl)
+* [ZW_SerialAPI_Controller_7_17_1_344_ZGM130S_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_1_344_ZGM130S_REGION_US.gbl)
 
-I would expect future (non-beta) Z-Wave SDK releases to be included with new Gecko SDK [releases](https://github.com/SiliconLabs/gecko_sdk/releases), so keep an eye out.
+The entire SDK, including firmware files, can also be downloaded as a zip file, from the official [releases page](https://github.com/SiliconLabs/gecko_sdk/releases).
 
 # Preparation
 
