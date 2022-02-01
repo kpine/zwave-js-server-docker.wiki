@@ -14,6 +14,9 @@ Read on if you want to update from a Linux installation using freely available t
 - Silicon Labs SLUSB001A USB controller
 - minicom version 2.7.1
 
+Also confirmed to work with:
+- Raspberry Pi4 and 64-bit Ubuntu 20.04
+
 ## Credits, References, and Other How-Tos
 - Silicon Labs
   * [Z-Wave 700: OTW of Controller](https://community.silabs.com/s/article/z-wave-700-otw-of-controller)
