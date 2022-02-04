@@ -15,7 +15,8 @@ Read on if you want to update from a Linux installation using freely available t
 - minicom version 2.7.1
 
 Also confirmed to work with:
-- Raspberry Pi4 and 64-bit Ubuntu 20.04
+- Raspberry Pi4 and Ubuntu 20.04 64-bit
+- Raspberry Pi2 Model B and Raspberry Pi OS 32-bit
 
 ## Credits, References, and Other How-Tos
 - Silicon Labs
