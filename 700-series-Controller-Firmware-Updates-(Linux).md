@@ -51,6 +51,8 @@ Some vendors will distribute firmware files on their own, for example Aeotec. In
 
 The Gecko SDK GitHub project is very large to clone or download. If all you need is to download the controller firmware, use GitHub's "Go to file" button to find the file you need. The entire list of files, which will be truncated, is [here](https://github.com/SiliconLabs/gecko_sdk/tree/gsdk_4.0/protocol/z-wave/Apps/bin/gbl).
 
+## Downloads
+
 For convenience, here are the latest US and EU region files:
 * [ZW_SerialAPI_Controller_7_17_1_344_EFR32ZG14_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_1_344_EFR32ZG14_REGION_US.gbl) - MD5 `cbe0023b7f7a8174fe4b1fba70f173ba`
 * [ZW_SerialAPI_Controller_7_17_1_344_EFR32ZG14_REGION_EU.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_1_344_EFR32ZG14_REGION_EU.gbl) - MD5 `9049c6365454b0547868c325374b071b`
