@@ -54,10 +54,10 @@ The Gecko SDK GitHub project is very large to clone or download. If all you need
 ## Downloads
 
 For convenience, here are the latest US and EU region files:
-* [ZW_SerialAPI_Controller_7_17_1_344_EFR32ZG14_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_1_344_EFR32ZG14_REGION_US.gbl) - MD5 `cbe0023b7f7a8174fe4b1fba70f173ba`
-* [ZW_SerialAPI_Controller_7_17_1_344_EFR32ZG14_REGION_EU.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_1_344_EFR32ZG14_REGION_EU.gbl) - MD5 `9049c6365454b0547868c325374b071b`
-* [ZW_SerialAPI_Controller_7_17_1_344_ZGM130S_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_1_344_ZGM130S_REGION_US.gbl) - MD5 `74518c7732ea8b1a2408f592a10b0169`
-* [ZW_SerialAPI_Controller_7_17_1_344_ZGM130S_REGION_EU.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_1_344_ZGM130S_REGION_EU.gbl) - MD5 `526168a7ad36a33d0f1b3b053127a04e`
+* [ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) - MD5 `d88e9e94d3df62c0c4d5c591fd88f5b6`
+* [ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl) - MD5 `46ce88e5e61db37b9e96d906dcbc48a8`
+* [ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) - MD5 `6cc0961168d209221869bdfd64d5a138`
+* [ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_EU.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_EU.gbl) - MD5 `496d22f219b764277a88ba592b43c5a6`
 
 The entire SDK, including firmware files, can also be downloaded as a zip file, from the official [releases page](https://github.com/SiliconLabs/gecko_sdk/releases).
 
