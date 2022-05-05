@@ -107,7 +107,7 @@ You can send a reset command by directly writing it to the serial port.
 $ printf '\x01\x03\x00\x08\xf4' > /dev/ttyACM0
 ```
 
-In the case of the UZB3 (Silicon Labs 500-series controller) this results in the USB device being removed and added. The effect is the same as the hard reset, but performed differently.
+In the case of the UZB3 (Silicon Labs 500-series controller) this results in the USB device being removed and added.
 
 ```text
 [3870490.095837] usb 1-3: USB disconnect, device number 41
