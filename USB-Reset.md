@@ -1,6 +1,51 @@
-# Hard resetting a USB device
+# Resetting a USB device
 
-Unbinding and re-binding the USB driver can simulate physically removing and re-inserting the USB stick. These commands require the root user or sudo.
+There are several ways to perform a USB reset. Note that all commands that install software and modify the USB device will require root or sudo access.
+
+## usbreset utility
+
+If you run a Debian-based OS, chances are you already have the `usbreset` utility installed (from [usbutils](https://github.com/gregkh/usbutils)). If not, it can be installed via:
+
+```
+$ sudo apt install -y usbutils
+```
+
+Run the command without options to see example usage:
+
+```
+$ usbreset
+Usage:
+  usbreset PPPP:VVVV - reset by product and vendor id
+  usbreset BBB/DDD   - reset by bus and device number
+  usbreset "Product" - reset by product name
+
+Devices:
+  Number 001/004  ID 04f2:b452  HD WebCam
+  Number 001/003  ID 8087:07dc
+  Number 001/063  ID 10c4:ea60  CP2102N USB to UART Bridge Controller
+```
+
+It lists the currently connected USB devices. In this case, the `CP2102N USB to UART Bridge Controller` device is the USB Z-Wave controller. Reset it via one of the suggested commands (here using bus and device number):
+
+```
+$ sudo usbreset 001/063
+Resetting CP2102N USB to UART Bridge Controller ... ok
+```
+
+If you're watching `dmesg` you'll see messages indicating the reset occurred:
+
+```
+$ sudo dmesg -e -w
+[May 4 17:43] cp210x ttyUSB0: cp210x converter now disconnected from ttyUSB0
+[  +0.000236] cp210x 1-2:1.0: device disconnected
+[  +0.131520] usb 1-2: reset full-speed USB device number 63 using xhci_hcd
+[  +0.150865] cp210x 1-2:1.0: cp210x converter detected
+[  +0.002730] usb 1-2: cp210x converter now attached to ttyUSB0
+```
+
+## USB driver unbind/bind
+
+Unbinding and re-binding the USB driver will disconnect and reconnect the USB device.
 
 First find the bus id of the USB stick, specifying its device path (`/dev/ttyUSB0` here):
 
@@ -16,14 +61,14 @@ $ ls /sys/bus/usb/drivers/usb
 1-1  1-1.3  1-1.4  2-2  bind  uevent  unbind  usb1  usb2
 ```
 
-For a 500-series controller, the bus id observed was `1-3`, so it will vary depending on the type of controller.
+These paths will vary by platform, Z-Wave controller, which port the controller is plugged into, etc.
 
-## Remove
+### Remove
 
-To remove, or unbind the device, write the bus id to the unbind file:
+To remove, or unbind the device, write the bus id to the `unbind` file:
 
 ```
-$ echo "1-1.4" > /sys/bus/usb/drivers/usb/unbind
+$ echo "1-1.4" | sudo tee /sys/bus/usb/drivers/usb/unbind
 ```
 
 If you're watching the system logs or dmesg, you might see something like this:
@@ -35,12 +80,12 @@ If you're watching the system logs or dmesg, you might see something like this:
 
 Or you might not see anything. The above message was displayed for a 700-series controller, while a 500-series did not log anything. The device path `/dev/ttyUSB0` will no longer be present.
 
-## Add
+### Add
 
-To re-add, or bind the device, write the bus id to the bind file:
+To re-add, or bind the device, write the bus id to the `bind` file:
 
 ```
-$ echo "1-1.4" > /sys/bus/usb/drivers/usb/bind
+$ echo "1-1.4" | sudo tee /sys/bus/usb/drivers/usb/bind
 ```
 
 `dmesg` showed:
