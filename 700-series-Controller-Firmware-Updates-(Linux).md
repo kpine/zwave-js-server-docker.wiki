@@ -1,6 +1,4 @@
-# Z-Wave 700-Series Controller Firmware Update Guide
-
-## Overview
+# Overview
 
 This guide describes how to perform Over-The-Wire (OTW) firmware upgrades for Z-Wave 700-series controllers, in a Linux (and MacOS) environment.
 
@@ -12,7 +10,7 @@ Other options:
 
 Read on if you want to update from a Linux/MacOS installation using freely available tools.
 
-### Equipment Used
+## Equipment Used
 
 The following hardware and software were used in the create of this guide:
 
@@ -28,7 +26,7 @@ Also confirmed to work with:
 - Raspberry Pi2 Model B and Raspberry Pi OS 32-bit
 - Apple Silicon and MacOS, using homebrew installed [lrzsz](https://formulae.brew.sh/formula/lrzsz) and [minicom](https://formulae.brew.sh/formula/minicom)
 
-### Credits, References, and Other How-Tos
+## Credits, References, and Other How-Tos
 
 - Silicon Labs
   - [Z-Wave 700: OTW of Controller](https://community.silabs.com/s/article/z-wave-700-otw-of-controller)
@@ -38,7 +36,7 @@ Also confirmed to work with:
   - [Update Z-Stick 7 with Raspian OS / RPi](https://help.aeotec.com/support/solutions/articles/6000252997-update-z-stick-7-through-raspian-os)
 - node-zwave-js GitHub: [OTW Upgrade Issue](https://github.com/zwave-js/node-zwave-js/issues/2545)
 
-## Firmware Files
+# Firmware Files
 
 Firmware files are distributed by Silicon Labs via the Z-Wave SDKs, and they are also provided by Aeotec. Currently no other vendors are known to be distributing the files.
 
@@ -65,7 +63,7 @@ Some vendors will distribute firmware files on their own, for example Aeotec. In
 
 The Gecko SDK GitHub project is very large to clone or download. If all you need is to download the controller firmware, use GitHub's "Go to file" button to find the file you need. The entire list of files, which will be truncated, is [here](https://github.com/SiliconLabs/gecko_sdk/tree/gsdk_4.0/protocol/z-wave/Apps/bin/gbl).
 
-## Downloads
+# Downloads
 
 For convenience, here are the latest US and EU region files:
 
@@ -76,7 +74,7 @@ For convenience, here are the latest US and EU region files:
 
 The entire SDK, including firmware files, can also be downloaded as a zip file, from the official [releases page](https://github.com/SiliconLabs/gecko_sdk/releases).
 
-## Preparation
+# Preparation
 
 All commands listed here are being executed as the `root` user, to avoid any problems with permissions.
 
@@ -127,7 +125,7 @@ All commands listed here are being executed as the `root` user, to avoid any pro
 
 1. Stop zwavejs2mqtt or other zwave-js application so it doesn't interfere. Some users have reported that this step isn't necessary.
 
-## Installation
+# Installation
 
 All commands listed here are being executed as the `root` user, to avoid any problems with permissions.
 
