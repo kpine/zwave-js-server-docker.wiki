@@ -32,8 +32,8 @@ Also confirmed to work with:
   - [Z-Wave 700: OTW of Controller](https://community.silabs.com/s/article/z-wave-700-otw-of-controller)
   - [Z-Wave 700: Programming UZB7 Controller Stick](https://community.silabs.com/s/article/z-wave-700-programming-uzb7-controller-stick)
 - Aeotec
-  - [Update Z-Stick 7 with Windows](https://help.aeotec.com/support/solutions/articles/6000252296-update-z-stick-7-sdk-7-15)
-  - [Update Z-Stick 7 with Raspian OS / RPi](https://help.aeotec.com/support/solutions/articles/6000252997-update-z-stick-7-through-raspian-os)
+  - [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutions/articles/6000252296-update-z-stick-7-sdk-7-15)
+  - [Update Z-Stick 7 with Raspian OS / RPi](https://aeotec.freshdesk.com/support/solutions/articles/6000252997-update-z-stick-7-through-raspian-os)
 - node-zwave-js GitHub: [OTW Upgrade Issue](https://github.com/zwave-js/node-zwave-js/issues/2545)
 
 # Firmware Files
