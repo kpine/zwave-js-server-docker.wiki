@@ -12,7 +12,7 @@ Read on if you want to update from a Linux/MacOS installation using freely avail
 
 ## Equipment Used
 
-The following hardware and software were used in the create of this guide:
+The following hardware and software were used in the creation of this guide:
 
 - Platform: Raspberry Pi4
 - OS: Raspberry Pi OS 64-bit (Debian 10)
@@ -20,11 +20,14 @@ The following hardware and software were used in the create of this guide:
 - minicom version 2.7.1
 - lrzsz version 0.12.21
 
-Also confirmed to work with:
+Any Unix-like OS (Linux, MacOS) that supports USB serial devices, minicom and lrzsz should work with this guide, although some tweaks may be necessary.
 
-- Raspberry Pi4 and Ubuntu 20.04 64-bit
+Confirmed to work with:
+
+- Raspberry Pi4 and Ubuntu 20.04 64-bit [[*]](https://github.com/kpine/zwave-js-server-docker/issues/12#issue-1121260115)
 - Raspberry Pi2 Model B and Raspberry Pi OS 32-bit
-- Apple Silicon and MacOS, using homebrew installed [lrzsz](https://formulae.brew.sh/formula/lrzsz) and [minicom](https://formulae.brew.sh/formula/minicom)
+- Apple Silicon and MacOS, using homebrew installed [lrzsz](https://formulae.brew.sh/formula/lrzsz) and [minicom](https://formulae.brew.sh/formula/minicom) [[*]](https://github.com/kpine/zwave-js-server-docker/issues/14#issuecomment-1144506555)
+- Synology NAS with a Debian 10.9 Docker container [[*]](https://github.com/kpine/zwave-js-server-docker/issues/21#issue-1294600160)
 
 ## References and Other How-Tos
 
