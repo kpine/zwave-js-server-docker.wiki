@@ -41,43 +41,33 @@ Confirmed to work with:
   - [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#)
 - node-zwave-js GitHub: [OTW Upgrade Issue](https://github.com/zwave-js/node-zwave-js/issues/2545)
 
-# Firmware Files
+# Firmware Downloads
 
-Firmware files are distributed by Silicon Labs via the Z-Wave SDKs, and they are also provided by Aeotec. Currently no other vendors are known to be distributing the files.
+Most controllers use stock firmware images distributed by Silicon Labs via the Z-Wave SDKs. Vendors may also distribute the same files.
 
-There are currently two types of 700-series Z-Wave modules for gateways and controllers: EFR32ZG14 and ZGM130S. You will need to determine which of these modules your controller uses, because the firmware files are different for each. The update process will fail if the wrong file is used.
+:warning: An exception to this is the RaZberry devices, which use a custom firmware. This guide should not be followed for those devices. Contact the vendor for support.
 
-These controllers are known to use the EFR32ZG14 module:
+Locate your controller and region in this table and click the Download link to download the latest firmware file. Downloads for both the stock (Silicon Labs) and vendor images are provided, which at this time are identical files. An MD5 value has been provided for verification.
 
-- Aeotec Z-Pi 7
-- Aeotec Z-Stick 7
-- Silicon Labs UZB7 (SLUSB001A)
+| Product | Chipset | Region |Stock Firmware **7.17.2.406** | Vendor Firmware **7.17.2.406** | Checksum (MD5) |
+|---------|---------|--------|------------------------------|--------------------------------|----------------|
+| Aeotec Z-Pi 7 / Z-Stick 7 | EFR32ZG14 | EU | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl) | [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6147396512) | `46ce88e5e61db37b9e96d906dcbc48a8` |
+| Aeotec Z-Pi 7 / Z-Stick 7 | EFR32ZG14 | US | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) | [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6147396511) | `d88e9e94d3df62c0c4d5c591fd88f5b6` |
+| Silicon Labs UZB7 (SLUSB001A) | EFR32ZG14 | EU | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl) | | `46ce88e5e61db37b9e96d906dcbc48a8` |
+| Silicon Labs UZB7 (SLUSB001A) | EFR32ZG14 | US | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) | | `d88e9e94d3df62c0c4d5c591fd88f5b6` |
+| Zooz ZST10 700 | ZGM130S | US | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) | [Download](https://www.getzooz.com/firmware/ZST10_700_7_17_2_US.zip) | `6cc0961168d209221869bdfd64d5a138` |
 
-These controllers are known to use the ZGM130S module:
+The two current chipsets for 700-series Z-Wave modules for gateways and controllers are the EFR32ZG14 and ZGM130S. The firmware file must match the chipset, otherwise the update will fail, so choose the file that is listed for your device.
 
-- Zooz ZST10 700
+The stock files have a `.gbl` file extension (Gecko Bootloader) and are named using the following format: `ZW_SerialAPI_Controller_<VERSION>_<EFR32ZG14|ZGM130S>_REGION_<REGION>.gbl`.
 
-The firmware files have a `.gbl` file extension (Gecko Bootloader) and are named with the following formats:
+:warning: The file naming convention for v7.18.0.0 (SDK v4.1.0) has changed, so the above information will not be correct. This version is "Pre-Certified GA", so it is not yet recommended. See [this discussion](https://github.com/zwave-js/node-zwave-js/discussions/2544#discussioncomment-3028723) for details.
 
-- `ZW_SerialAPI_Controller_*_ZGM130S_REGION_*.gbl` for ZGM130S modules
-- `ZW_SerialAPI_Controller_*_EFR32ZG14_REGION_*.gbl` for EFR32ZG14 modules.
+As of SDK v7.17.00, Silicon Labs distributes the firmware files with the [Gecko SDK](https://github.com/SiliconLabs/gecko_sdk) on GitHub. These public files can be downloaded without requiring a developer account or using the Silicon Labs [Simplicity Studio](https://www.silabs.com/developers/simplicity-studio) application.
 
-As of SDK v7.17.00, Silicon Labs is distributing the firmware files as part of the [Gecko SDK](https://github.com/SiliconLabs/gecko_sdk) on GitHub. These public files can be downloaded without requiring a developer account or using the Silicon Labs [Simplicity Studio](https://www.silabs.com/developers/simplicity-studio) application.
+If you are in a different region not listed above, go to the SDK project's [gbl directory](https://github.com/SiliconLabs/gecko_sdk/tree/gsdk_4.0/protocol/z-wave/Apps/bin/gbl) and find the appropriate file. The listing may be truncated, so use GitHub's "Go to file" button to search for the file.
 
-Some vendors will distribute firmware files on their own, for example Aeotec. In this case, you may want to prefer the vendor release.
-
-The Gecko SDK GitHub project is very large to clone or download. If all you need is to download the controller firmware, use GitHub's "Go to file" button to find the file you need. The entire list of files, which will be truncated, is [here](https://github.com/SiliconLabs/gecko_sdk/tree/gsdk_4.0/protocol/z-wave/Apps/bin/gbl).
-
-# Downloads
-
-For convenience, here are the latest US and EU region files:
-
-- [ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) - MD5 `d88e9e94d3df62c0c4d5c591fd88f5b6`
-- [ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl) - MD5 `46ce88e5e61db37b9e96d906dcbc48a8`
-- [ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) - MD5 `6cc0961168d209221869bdfd64d5a138`
-- [ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_EU.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_EU.gbl) - MD5 `496d22f219b764277a88ba592b43c5a6`
-
-The entire SDK, including firmware files, can also be downloaded as a zip file, from the official [releases page](https://github.com/SiliconLabs/gecko_sdk/releases).
+The entire SDK, including firmware files, can also be downloaded as a single zip file from the official [releases page](https://github.com/SiliconLabs/gecko_sdk/releases).
 
 # Preparation
 
