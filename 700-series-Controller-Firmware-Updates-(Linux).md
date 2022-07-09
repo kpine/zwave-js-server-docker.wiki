@@ -49,12 +49,14 @@ Most controllers use stock firmware images distributed by Silicon Labs via the Z
 
 Locate your controller and region in this table and click the Download link to download the latest firmware file. Downloads for both the stock (Silicon Labs) and vendor images are provided, which at this time are identical files. An MD5 value has been provided for verification.
 
-| Product | Chipset | Region |Stock Firmware **7.17.2.406** | Vendor Firmware **7.17.2.406** | Checksum (MD5) |
-|---------|---------|--------|------------------------------|--------------------------------|----------------|
+| Product | Chipset | Region | Stock Firmware **7.17.2.406** | Vendor Firmware **7.17.2.406** | Checksum (MD5) |
+|---------|---------|:------:|:-----------------------------:|:------------------------------:|----------------|
 | Aeotec Z-Pi 7 / Z-Stick 7 | EFR32ZG14 | EU | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl) | [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6147396512) | `46ce88e5e61db37b9e96d906dcbc48a8` |
 | Aeotec Z-Pi 7 / Z-Stick 7 | EFR32ZG14 | US | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) | [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6147396511) | `d88e9e94d3df62c0c4d5c591fd88f5b6` |
 | Silicon Labs UZB7 (SLUSB001A) | EFR32ZG14 | EU | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl) | | `46ce88e5e61db37b9e96d906dcbc48a8` |
 | Silicon Labs UZB7 (SLUSB001A) | EFR32ZG14 | US | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) | | `d88e9e94d3df62c0c4d5c591fd88f5b6` |
+||
+| Everspring SA370 | ZGM130S | US | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) | | `6cc0961168d209221869bdfd64d5a138` |
 | Zooz ZST10 700 | ZGM130S | US | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) | [Download](https://www.getzooz.com/firmware/ZST10_700_7_17_2_US.zip) | `6cc0961168d209221869bdfd64d5a138` |
 
 The two current chipsets for 700-series Z-Wave modules for gateways and controllers are the EFR32ZG14 and ZGM130S. The firmware file must match the chipset, otherwise the update will fail, so choose the file that is listed for your device.
