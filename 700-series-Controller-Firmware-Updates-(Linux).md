@@ -29,7 +29,7 @@ Confirmed to work with:
 - Apple Silicon and MacOS, using homebrew installed [lrzsz](https://formulae.brew.sh/formula/lrzsz) and [minicom](https://formulae.brew.sh/formula/minicom) [[*]](https://github.com/kpine/zwave-js-server-docker/issues/14#issuecomment-1144506555)
 - Synology NAS with a Debian 10.9 Docker container [[*]](https://github.com/kpine/zwave-js-server-docker/issues/21#issue-1294600160)
 
-## References and Other How-Tos
+## Other How-Tos
 
 - Silicon Labs
   - [Z-Wave 700: OTW of Controller](https://community.silabs.com/s/article/z-wave-700-otw-of-controller)
@@ -39,7 +39,8 @@ Confirmed to work with:
   - [Update Z-Stick 7 with Raspian OS / RPi](https://aeotec.freshdesk.com/support/solutions/articles/6000252997-update-z-stick-7-through-raspian-os)
 - Zooz
   - [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#)
-- node-zwave-js GitHub: [OTW Upgrade Issue](https://github.com/zwave-js/node-zwave-js/issues/2545)
+- HomeSeer
+  - [Updating SmartStick+ Firmware](https://docs.homeseer.com/pages/viewpage.action?pageId=46763470)
 
 # Firmware Downloads
 
@@ -57,6 +58,7 @@ Locate your controller and region in this table and click the Download link to d
 | Silicon Labs UZB7 (SLUSB001A) | EFR32ZG14 | US | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) | | `d88e9e94d3df62c0c4d5c591fd88f5b6` |
 ||
 | Everspring SA370 | ZGM130S | US | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) | | `6cc0961168d209221869bdfd64d5a138` |
+| HomeSeer SmartStick+ | ZGM130S | US | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) | [Download](https://homeseer.com/updates4/ZW_SerialAPI_Controller_7_17_2.zip) <br /> (PC Controller Software Bundled) | `6cc0961168d209221869bdfd64d5a138` |
 | Zooz ZST10 700 | ZGM130S | US | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) | [Download](https://www.getzooz.com/firmware/ZST10_700_7_17_2_US.zip) | `6cc0961168d209221869bdfd64d5a138` |
 
 The two current chipsets for 700-series Z-Wave modules for gateways and controllers are the EFR32ZG14 and ZGM130S. The firmware file must match the chipset, otherwise the update will fail, so choose the file that is listed for your device.
