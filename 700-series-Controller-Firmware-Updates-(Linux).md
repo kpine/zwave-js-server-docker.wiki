@@ -4,7 +4,7 @@ This guide describes how to perform Over-The-Wire (OTW) firmware upgrades for Z-
 
 Other options:
 
-- Temporarily relocate your USB controller to a Windows PC and use the Silicon Labs PC-Controller software
+- Temporarily relocate your USB controller to a Windows PC and use the Silicon Labs PC Controller software
 - `zw_programmer`: The Z/IP Gateway software includes this CLI utility to program the controller firmware. This requires obtaining access to the Z/IP Gateway SDK download and the ability to compile it, which will be difficult for most.
 - `zpc`: The `zpc` service provided by the Silicon Labs [Unify SDK](https://siliconlabs.github.io/UnifySDK/userguide/html/index.html) has the ability to program the controller firmware. This requires obtaining access to a private GitHub project and the ability to compile it, which will be difficult for most.
 
