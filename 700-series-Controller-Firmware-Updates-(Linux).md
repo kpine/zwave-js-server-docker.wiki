@@ -57,14 +57,14 @@ See [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutio
 ### US Region
 
 - [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6147396511) from Aeotec
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) from Silicon Labs
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) from Silicon Labs
 
 MD5 checksum: `d88e9e94d3df62c0c4d5c591fd88f5b6`
 
 ### EU Region
 
 - [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6147396512) from Aeotec
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl) from Silicon Labs
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl) from Silicon Labs
 
 MD5 checksum: `46ce88e5e61db37b9e96d906dcbc48a8`
 
@@ -76,13 +76,13 @@ See [Z-Wave 700: OTW of Controller](https://community.silabs.com/s/article/z-wav
 
 ### US Region
 
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) from Silicon Labs
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) from Silicon Labs
 
 MD5 checksum: `d88e9e94d3df62c0c4d5c591fd88f5b6`
 
 ### EU Region
 
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl) from Silicon Labs
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl) from Silicon Labs
 
 MD5 checksum: `46ce88e5e61db37b9e96d906dcbc48a8`
 
@@ -93,7 +93,7 @@ The Zooz ZST10 700 controller uses the ZGM130S. Only the US region is officially
 See [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#) for the official Zooz update instructions.
 
 - [Download](https://www.getzooz.com/firmware/ZST10_700_7_17_2_US.zip) from Zooz
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) from Silicon Labs
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) from Silicon Labs
 
 MD5 checksum: `6cc0961168d209221869bdfd64d5a138`
 
@@ -101,7 +101,7 @@ MD5 checksum: `6cc0961168d209221869bdfd64d5a138`
 
 The Everspring SA370 controller uses the ZGM130S. Only the US region is officially supported. No vendor download is known.
 
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) from Silicon Labs
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) from Silicon Labs
 
 MD5 checksum: `6cc0961168d209221869bdfd64d5a138`
 
@@ -112,7 +112,7 @@ The SmartStick+ G3 controller uses the ZGM130S chipset. Note that the vendor pro
 See [Updating SmartStick+ Firmware](https://docs.homeseer.com/pages/viewpage.action?pageId=46763470) for the official HomeSeer update instructions.
 
 - [Download](https://homeseer.com/updates4/ZW_SerialAPI_Controller_7_17_2.zip) from HomeSeer
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/gsdk_4.0/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) from Silicon Labs
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) from Silicon Labs
 
 MD5 checksum: `6cc0961168d209221869bdfd64d5a138`
 
