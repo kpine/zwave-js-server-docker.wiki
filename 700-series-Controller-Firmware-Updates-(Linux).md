@@ -1,6 +1,6 @@
 # Overview
 
-This guide describes how to perform Over-The-Wire (OTW) firmware upgrades for Z-Wave 700-series controllers, in a Linux (and MacOS) environment, using feely available tools.
+This guide describes how to perform Over-The-Wire (OTW) firmware upgrades for Z-Wave 700-series controllers in a Linux environment, using freely available tools.
 
 If using command line tools does not appeal to you, stop now and follow your vendor's official instructions, or contact them directly for support. See [Disclaimer](#disclaimer).
 
@@ -20,14 +20,17 @@ The following hardware and software were used in the creation of this guide:
 - minicom version 2.7.1
 - lrzsz version 0.12.21
 
-Any Unix-like OS (Linux, MacOS) that supports USB serial devices, minicom and lrzsz should work with this guide, although some tweaks may be necessary.
+Other Unix-like OS that support USB serial devices, minicom and lrzsz may work with this guide.
 
 Confirmed to work with:
 
 - Raspberry Pi4 and Ubuntu 20.04 64-bit [[*]](https://github.com/kpine/zwave-js-server-docker/issues/12#issue-1121260115)
 - Raspberry Pi2 Model B and Raspberry Pi OS 32-bit
-- Apple Silicon and MacOS, using homebrew installed [lrzsz](https://formulae.brew.sh/formula/lrzsz) and [minicom](https://formulae.brew.sh/formula/minicom) [[*]](https://github.com/kpine/zwave-js-server-docker/issues/14#issuecomment-1144506555)
 - Synology NAS with a Debian 10.9 Docker container [[*]](https://github.com/kpine/zwave-js-server-docker/issues/21#issue-1294600160)
+
+Confirmed not working:
+
+- Apple Silicon and MacOS, using homebrew installed [lrzsz](https://formulae.brew.sh/formula/lrzsz) and [minicom](https://formulae.brew.sh/formula/minicom) [[*]](https://github.com/kpine/zwave-js-server-docker/issues/14#issuecomment-1144506555). Update seems to have no effect.
 
 # Firmware Downloads
 
