@@ -36,7 +36,7 @@ Confirmed not working:
 
 The latest certified release is **7.18.1**.
 
-Most controllers use stock firmware images distributed by Silicon Labs via the Z-Wave SDKs. Some vendors also distribute their own files, but usually these are identical to the Silicon Labs versions. Links both downloads are provided when available. If in doubt, choose the vendor's download.
+Most controllers use stock firmware images distributed by Silicon Labs via the Z-Wave SDKs. Some vendors also distribute their own files, but usually these are identical to the Silicon Labs versions. Links to both files are provided when available. If in doubt, choose the vendor's file.
 
 Select your product to continue:
 
@@ -47,7 +47,7 @@ Select your product to continue:
 - [HomeSeer SmartStick+ G3](#homeseer-smartstick-g3)
 - [Z-Wave.Me RaZberry 7](#z-waveme-razberry-7)
 
-For other download options, see [Alternative Downloads](#alternative-downloads).
+For other download options, see [alternative downloads](#alternative-downloads).
 
 Missing a product? Let us know by [submitting an issue](https://github.com/kpine/zwave-js-server-docker/issues/new).
 
