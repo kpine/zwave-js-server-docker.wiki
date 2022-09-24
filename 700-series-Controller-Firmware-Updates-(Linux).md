@@ -1,6 +1,6 @@
 # Overview
 
-This guide describes how to perform Over-The-Wire (OTW) firmware upgrades for Z-Wave 700-series controllers in a Linux environment, using freely available tools.
+This guide describes how to perform Over-The-Wire (OTW) firmware upgrades for Z-Wave 700-series (or later) controllers in a Linux environment, using freely available tools.
 
 If using command line tools does not appeal to you, stop now and follow your vendor's official instructions, or contact them directly for support. See [Disclaimer](#disclaimer).
 
@@ -8,7 +8,7 @@ Other options:
 
 - Temporarily relocate your USB controller to a Windows PC and use the Silicon Labs PC Controller software
 - `zw_programmer`: The Z/IP Gateway software includes this CLI utility to program the controller firmware. This requires obtaining access to the Z/IP Gateway SDK download and the ability to compile it, which will be difficult for most.
-- `zpc`: The `zpc` service provided by the Silicon Labs [Unify SDK](https://siliconlabs.github.io/UnifySDK/userguide/html/index.html) has the ability to program the controller firmware. This requires obtaining access to a private GitHub project and the ability to compile it, which will be difficult for most.
+- `zpc`: The `zpc` service provided by the Silicon Labs [Unify SDK](https://siliconlabs.github.io/UnifySDK/doc/introduction.html) has the ability to program the controller firmware. This requires obtaining access to a private GitHub project and the ability to compile it, which will be difficult for most.
 
 ## Equipment Used
 
@@ -20,7 +20,7 @@ The following hardware and software were used in the creation of this guide:
 - minicom version 2.7.1
 - lrzsz version 0.12.21
 
-Other Unix-like OS that support USB serial devices, minicom and lrzsz may work with this guide.
+Other Unix-like OS may work with this guide if they support USB serial devices, minicom, and lrzsz.
 
 Confirmed to work with:
 
@@ -30,129 +30,93 @@ Confirmed to work with:
 
 Confirmed not working:
 
-- Apple Silicon and MacOS, using homebrew installed [lrzsz](https://formulae.brew.sh/formula/lrzsz) and [minicom](https://formulae.brew.sh/formula/minicom) [[*]](https://github.com/kpine/zwave-js-server-docker/issues/14#issuecomment-1144506555). Update seems to have no effect.
+- Apple Silicon and MacOS, using homebrew installed [lrzsz](https://formulae.brew.sh/formula/lrzsz) and [minicom](https://formulae.brew.sh/formula/minicom). Update seems to have no effect [[*]](https://github.com/kpine/zwave-js-server-docker/issues/14#issuecomment-1232009785).
 
 # Firmware Downloads
 
-The latest recommended firmware version is **7.17.2**.
+The latest certified release is **7.18.1**.
 
-Most controllers use stock firmware images distributed by Silicon Labs via the Z-Wave SDKs. Some vendors also distribute their own files, but these are identical to the Silicon Labs versions.
+Most controllers use stock firmware images distributed by Silicon Labs via the Z-Wave SDKs. Some vendors also distribute their own files, but usually these are identical to the Silicon Labs versions. Links both downloads are provided when available. If in doubt, choose the vendor's download.
 
-Select your product to view the available downloads:
+Select your product to continue:
 
 - [Aeotec Z-Stick 7 or Z-Pi 7](#aeotec-z-stick-7-or-z-pi-7)
-- [Silicon Labs UZB7](#silicon-labs-uzb7)
+- [Silicon Labs UZB-7](#silicon-labs-uzb-7)
 - [Zooz ZST10 700](#zooz-zst10-700)
 - [Everspring SA370](#everspring-sa370)
 - [HomeSeer SmartStick+ G3](#homeseer-smartstick-g3)
 - [Z-Wave.Me RaZberry 7](#z-waveme-razberry-7)
 
-See [Alternative Downloads](#by-chipset) for other download options.
+For other download options, see [Alternative Downloads](#alternative-downloads).
 
-Missing a product? Let me know by [submitting an issue](https://github.com/kpine/zwave-js-server-docker/issues/new).
+Missing a product? Let us know by [submitting an issue](https://github.com/kpine/zwave-js-server-docker/issues/new).
 
 ## Aeotec Z-Stick 7 or Z-Pi 7
 
-The Z-Stick 7 and Z-Pi 7 controllers use the EFR32ZG14 chipset.
+The Z-Stick 7 and Z-Pi 7 controllers are a BRD4206A radio board (EFR32ZG14 chipset).
 
-See [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutions/articles/6000252296-update-z-stick-7-sdk-7-15) or [Update Z-Stick 7 with Raspian OS / RPi](https://aeotec.freshdesk.com/support/solutions/articles/6000252997-update-z-stick-7-through-raspian-os) for official Aeotec update instructions.
+See [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutions/articles/6000252296-update-z-stick-7-with-windows) or [Update Z-Stick 7 with Raspian OS / RPi](https://aeotec.freshdesk.com/support/solutions/articles/6000252997-update-z-stick-7-through-raspian-os) for the official Aeotec update instructions.
 
-### US Region
+- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6161386743) from Aeotec
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) from Silicon Labs
 
-- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6147396511) from Aeotec
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) from Silicon Labs
+MD5 checksum: `abbc9a40ab1eaaef0b3cc4fa1daed366`
 
-MD5 checksum: `d88e9e94d3df62c0c4d5c591fd88f5b6`
+## Silicon Labs UZB-7
 
-### EU Region
-
-- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6147396512) from Aeotec
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl) from Silicon Labs
-
-MD5 checksum: `46ce88e5e61db37b9e96d906dcbc48a8`
-
-## Silicon Labs UZB7
-
-The UZB7 controller uses the EFR32ZG14 chipset.
+The UZB-7 controller is a BRD4206A radio board (EFR32ZG14 chipset).
 
 See [Z-Wave 700: OTW of Controller](https://community.silabs.com/s/article/z-wave-700-otw-of-controller) or [Z-Wave 700: Programming UZB7 Controller Stick](https://community.silabs.com/s/article/z-wave-700-programming-uzb7-controller-stick) for official Silicon Labs update instructions.
 
-### US Region
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) from Silicon Labs
 
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) from Silicon Labs
-
-MD5 checksum: `d88e9e94d3df62c0c4d5c591fd88f5b6`
-
-### EU Region
-
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl) from Silicon Labs
-
-MD5 checksum: `46ce88e5e61db37b9e96d906dcbc48a8`
+MD5 checksum: `abbc9a40ab1eaaef0b3cc4fa1daed366`
 
 ## Zooz ZST10 700
 
-The Zooz ZST10 700 controller uses the ZGM130S. Only the US region is officially supported.
+The Zooz ZST10 700 controller is the ZGM130S module but the radio board is currently unknown. It may be a BRD4202A or BRD4207A. _Use those files at your own risk._
 
 See [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#) for the official Zooz update instructions.
 
-- [Download](https://www.getzooz.com/firmware/ZST10_700_7_17_2_US.zip) from Zooz
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) from Silicon Labs
+This section will be updated when the correct firmware files are known, and/or Zooz produces updated instructions and downloads.
 
-MD5 checksum: `6cc0961168d209221869bdfd64d5a138`
+Refer to the [7.17.2 instructions](https://github.com/kpine/zwave-js-server-docker/wiki/700-series-Controller-Firmware-Updates-(Linux)/9dc49af6c6e4afc6e4e11653bdc2424c8a908d9f#zooz-zst10-700) otherwise.
 
 ## Everspring SA370
 
-The Everspring SA370 controller uses the ZGM130S. Only the US region is officially supported. No vendor download is known.
+The Zooz Everspring SA370 controller is the ZGM130S module but the radio board is currently unknown. It may be a BRD4202A or BRD4207A. _Use those files at your own risk._
 
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) from Silicon Labs
+There are no official update instructions or downloads.
 
-MD5 checksum: `6cc0961168d209221869bdfd64d5a138`
+This section will be updated when the correct firmware files are known, and/or Everspring produces official instructions and downloads.
+
+Refer to the [7.17.2 instructions](https://github.com/kpine/zwave-js-server-docker/wiki/700-series-Controller-Firmware-Updates-(Linux)/9dc49af6c6e4afc6e4e11653bdc2424c8a908d9f#everspring-sa370) otherwise.
 
 ## HomeSeer SmartStick+ G3
 
-The SmartStick+ G3 controller uses the ZGM130S chipset. Note that the vendor provided download is a bundle that contains both the firmware file and the Windows PC Controller software.
+The SmartStick+ G3 controller is a BRD4202A radio board (ZGM130S module).
 
-See [Updating SmartStick+ Firmware](https://docs.homeseer.com/pages/viewpage.action?pageId=46763470) for the official HomeSeer update instructions.
+See [Updating SmartStick+ Firmware](https://docs.homeseer.com/products/interfaces/smartstick+/updating-smartstick+-firmware) for the official HomeSeer update instructions.
 
-- [Download](https://homeseer.com/updates4/ZW_SerialAPI_Controller_7_17_2.zip) from HomeSeer
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) from Silicon Labs
+The SmartStick+ G3 controller does not yet officially support the 7.18 firmware, but testing is in progress. Refer to this [forum post](https://forums.homeseer.com/forum/homeseer-products-services/homeseer-z-wave-products/smartstick/1566956-smartstick-g3-firmware-update-7-18-1-for-testing#post1566956) for details. This section will be updated once the upgrade is out of testing.
 
-MD5 checksum: `6cc0961168d209221869bdfd64d5a138`
+Refer to the [7.17.2 instructions](https://github.com/kpine/zwave-js-server-docker/wiki/700-series-Controller-Firmware-Updates-(Linux)/9dc49af6c6e4afc6e4e11653bdc2424c8a908d9f#homeseer-smartstick-g3) otherwise.
 
 ## Z-Wave.Me RaZberry 7
 
-:warning: The RaZberry 7 controllers use custom firmware. Do not follow this guide or use any of the referenced firmware files. Contact the vendor for support.
+:warning: The RaZberry 7 controllers use custom firmware. Do not follow this guide or use any of the referenced firmware files. Visit [UZB/RaZberry Firmwares](https://z-wave.me/support/uzbrazberry-firmwares/) for firmware and support.
 
 ## Alternative Downloads
 
-### By Chipset
+### By Radio Board
 
-If you know your device's chipset, you can directly download the Silicon Labs files here.
+If you know your device's radio board identifier you can download the file directory from Silicon Labs files on GitHub, from the [gbl directory](https://github.com/SiliconLabs/gecko_sdk/tree/v4.1.1/protocol/z-wave/Apps/bin/gbl).
 
-| Chipset   | Region  | Firmware **7.17.2.406** | Checksum (MD5)                |
-|-----------|---------|:-----------------------:|:-----------------------------:|
-| EFR32ZG14 | US | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_US.gbl) | `d88e9e94d3df62c0c4d5c591fd88f5b6` |
-| ZGM130S   | US | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl)   | `6cc0961168d209221869bdfd64d5a138` |
-| EFR32ZG14 | EU | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_EFR32ZG14_REGION_EU.gbl) | `46ce88e5e61db37b9e96d906dcbc48a8` |
-| ZGM130S   | EU | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_EU.gbl)   | `496d22f219b764277a88ba592b43c5a6` |
-
-### GitHub Directory Tree
-
-If you are in a region besides EU or US, you can download those region files by navigating to the GitHub SDK project's [gbl directory](https://github.com/SiliconLabs/gecko_sdk/tree/v4.0.2/protocol/z-wave/Apps/bin/gbl) and searching for  the appropriate file. The listing may be truncated, so use GitHub's "Go to file" button to search for the file. See [Chipset Information](#chipset-information) for details on the filename formats.
+With the 7.18 SDK, firmware files are no longer designated by chipset or module identifiers. Instead, the files are specific to radio boards. There are a variety of chipsets and radio boards a manufacturer can choose from. Verify with the vendor which radio board and firmware file is correct for your controller.
 
 ### Zip Archive Download
 
-Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.0.2/demo-applications.zip) release artifict file. This contains all firmware files for all devices and regions.
-
-## Chipset Information
-
-The two current chipsets for 700-series Z-Wave modules for gateways and controllers are the EFR32ZG14 and ZGM130S. The firmware file must match the chipset, otherwise the update will fail, so choosing the file that is specific to your device is important.
-
-The firmware files have a `.gbl` file extension (Gecko Bootloader) and are named using the following format: `ZW_SerialAPI_Controller_<VERSION>_<EFR32ZG14|ZGM130S>_REGION_<REGION>.gbl`.
-
-:warning: The file naming convention for v7.18.0.0 (SDK v4.1.0) has changed, so the above information will not be correct. See [this discussion](https://github.com/zwave-js/node-zwave-js/discussions/2544#discussioncomment-3028723) for details on the new naming schemes.
-
-As of SDK v7.17.00, Silicon Labs distributes the firmware files along with the [Gecko SDK](https://github.com/SiliconLabs/gecko_sdk) on GitHub. These files are public and can be downloaded without requiring a developer account or using the Silicon Labs [Simplicity Studio](https://www.silabs.com/developers/simplicity-studio) application.
+Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.1.1/demo-applications.zip) archive to download all firmware files at once.
 
 # Preparation
 
