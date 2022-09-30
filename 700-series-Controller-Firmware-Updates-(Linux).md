@@ -41,11 +41,11 @@ Most controllers use stock firmware images distributed by Silicon Labs via the Z
 Select your product to continue:
 
 - [Aeotec Z-Stick 7 or Z-Pi 7](#aeotec-z-stick-7-or-z-pi-7)
-- [Silicon Labs UZB-7](#silicon-labs-uzb-7)
-- [Zooz ZST10 700](#zooz-zst10-700)
 - [Everspring SA370](#everspring-sa370)
 - [HomeSeer SmartStick+ G3](#homeseer-smartstick-g3)
+- [Silicon Labs UZB-7](#silicon-labs-uzb-7)
 - [Z-Wave.Me RaZberry 7](#z-waveme-razberry-7)
+- [Zooz ZST10 700](#zooz-zst10-700)
 
 For other download options, see [alternative downloads](#alternative-downloads).
 
@@ -61,26 +61,6 @@ See [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutio
 - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) from Silicon Labs
 
 MD5 checksum: `abbc9a40ab1eaaef0b3cc4fa1daed366`
-
-## Silicon Labs UZB-7
-
-The UZB-7 controller is a BRD4206A radio board (EFR32ZG14 chipset).
-
-See [Z-Wave 700: OTW of Controller](https://community.silabs.com/s/article/z-wave-700-otw-of-controller) or [Z-Wave 700: Programming UZB7 Controller Stick](https://community.silabs.com/s/article/z-wave-700-programming-uzb7-controller-stick) for official Silicon Labs update instructions.
-
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) from Silicon Labs
-
-MD5 checksum: `abbc9a40ab1eaaef0b3cc4fa1daed366`
-
-## Zooz ZST10 700
-
-The Zooz ZST10 700 controller is the ZGM130S module but the radio board is currently unknown. It may be a BRD4202A or BRD4207A. _Use those files at your own risk._
-
-See [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#) for the official Zooz update instructions.
-
-This section will be updated when the correct firmware files are known, and/or Zooz produces updated instructions and downloads.
-
-Refer to the [7.17.2 instructions](https://github.com/kpine/zwave-js-server-docker/wiki/700-series-Controller-Firmware-Updates-(Linux)/9dc49af6c6e4afc6e4e11653bdc2424c8a908d9f#zooz-zst10-700) otherwise.
 
 ## Everspring SA370
 
@@ -102,9 +82,29 @@ The SmartStick+ G3 controller does not yet officially support the 7.18 firmware,
 
 Refer to the [7.17.2 instructions](https://github.com/kpine/zwave-js-server-docker/wiki/700-series-Controller-Firmware-Updates-(Linux)/9dc49af6c6e4afc6e4e11653bdc2424c8a908d9f#homeseer-smartstick-g3) otherwise.
 
+## Silicon Labs UZB-7
+
+The UZB-7 controller is a BRD4206A radio board (EFR32ZG14 chipset).
+
+See [Z-Wave 700: OTW of Controller](https://community.silabs.com/s/article/z-wave-700-otw-of-controller) or [Z-Wave 700: Programming UZB7 Controller Stick](https://community.silabs.com/s/article/z-wave-700-programming-uzb7-controller-stick) for official Silicon Labs update instructions.
+
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) from Silicon Labs
+
+MD5 checksum: `abbc9a40ab1eaaef0b3cc4fa1daed366`
+
 ## Z-Wave.Me RaZberry 7
 
 :warning: The RaZberry 7 controllers use custom firmware. Do not follow this guide or use any of the referenced firmware files. Visit [UZB/RaZberry Firmwares](https://z-wave.me/support/uzbrazberry-firmwares/) for firmware and support.
+
+## Zooz ZST10 700
+
+The Zooz ZST10 700 controller is the ZGM130S module but the radio board is currently unknown. It may be a BRD4202A or BRD4207A. _Use those files at your own risk._
+
+See [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#) for the official Zooz update instructions.
+
+This section will be updated when the correct firmware files are known, and/or Zooz produces updated instructions and downloads.
+
+Refer to the [7.17.2 instructions](https://github.com/kpine/zwave-js-server-docker/wiki/700-series-Controller-Firmware-Updates-(Linux)/9dc49af6c6e4afc6e4e11653bdc2424c8a908d9f#zooz-zst10-700) otherwise.
 
 ## Alternative Downloads
 
