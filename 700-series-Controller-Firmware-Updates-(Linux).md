@@ -16,7 +16,7 @@ The following hardware and software were used in the creation of this guide:
 
 - Platform: Raspberry Pi4
 - OS: Raspberry Pi OS 64-bit (Debian 10)
-- Silicon Labs UZB7 USB controller (SLUSB001A)
+- Silicon Labs UZB-7 USB controller (SLUSB001A)
 - minicom version 2.7.1
 - lrzsz version 0.12.21
 
@@ -120,30 +120,39 @@ Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/re
 
 # Preparation
 
-All commands listed here are being executed as the `root` user, to avoid any problems with permissions.
+The preparation phase only needs to be performed once. Subsequent firmware updates can skip directly to [installation](#installation). You can use the `root` user or any user that is a member of the `dialout` (or equivalent) group.
 
-1. Install minicom and file transfer utilities.
+1. Install minicom and file transfer utilities. Requires `root` user or `sudo`.
+
+   Debian or Ubuntu:
 
    ```shell
    apt install -y minicom lrzsz
    ```
 
-1. Determine the path to the Z-Wave controller's serial device. For a UZB7 and other 700-series USB controllers, this will typically be `/dev/ttyUSB0`.
+   Alpine:
 
-1. Set an environment variable for the USB path. This is used in commands below for easy copy and paste.
+   ```shell
+   apk add --no-cache minicom && \
+   apk add --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing lrzsz
+   ```
+
+1. Determine the path to the Z-Wave controller's serial device. For a UZB-7 and other 700-series USB controllers, this will typically be `/dev/ttyUSB0`. You can also use the unique path in `/dev/serial/by-id`.
+
+1. Set an environment variable for the USB path. This is used in the next step for your copy and paste convenience.
 
    ```shell
    export USBPATH=/dev/ttyUSB0
    ```
 
-1. Create a minicom profile named `zwave` that configures the serial port for FW upload. This configures the following settings:
+1. Create a minicom configuration named `zwave` that configures the serial port for firmware uploads. This configures the following settings:
 
-   - Set serial port speed.
-   - Disable hardware flow control.
-   - Hide all file transfer choices except xmodem upload.
+   - Serial port speed.
+   - Hardware flow control disabled.
+   - Hides all file transfer choices except xmodem upload.
 
    ```shell
-   cat << EOF > /etc/minicom/minirc.zwave
+   cat << EOF | tee ~/.minirc.zwave
    # Machine-generated file - use "minicom -s" to change parameters.
    pu pname1           YUNYY
    pu pname2           YUNYY
@@ -163,41 +172,36 @@ All commands listed here are being executed as the `root` user, to avoid any pro
    EOF
    ```
 
-   This is a one time setting and isn't necessary for future upgrades. The profile settings are stored in `/etc/minicom/minirc.zwave`.
+   The configuration file is stored in your home directory. Ensure the `port` setting has your actual serial device path. If it shows `$USBPATH`, you skipped the export step above.
 
-1. Download or copy the controller firmware file to `/tmp`.
+1. Create the minicom bootloader script. This script activates the controller's bootloader, which is where the firmware update process is started.
 
-1. Stop zwavejs2mqtt or other zwave-js application so it doesn't interfere. Some users have reported that this step isn't necessary.
+   ```shell
+   cat << EOF | tee ~/zwave-bootloader
+   print Activating the controller's bootloader. It will appear in about 10 seconds...\n
+   # soft-reset
+   send "\1\3\0\10\364"
+   sleep 10
+   # activate the bootloader
+   send "\1\3\0\47\333"
+   EOF
+   ```
 
 # Installation
 
-All commands listed here are being executed as the `root` user, to avoid any problems with permissions.
+These commands must be run as the same user the preparation phase was completed with, since the process uses the minicom config file that was saved to the home directory. Non-root users must be a member of the `dialout` (or equivalent) group to write to the device.
 
-1. Configure the serial port speed. minicom would normally do this, but we issue a couple commands from the shell.
+1. Download or copy the controller firmware file to the `/tmp` directory.
 
-   ```shell
-   stty 115200 cs8 -cstopb -F $USBPATH
-   ```
+1. Stop any running Z-Wave JS application so it doesn't interfere with the update process. Some users have reported that this step isn't necessary.
 
-1. Soft-reset the controller and wait long enough for it to recover.
+1. Start minicom with the bootloader script.
 
    ```shell
-   printf '\x01\x03\x00\x08\xf4' > $USBPATH && sleep 10
+   minicom -S ~/zwave-bootloader zwave
    ```
 
-1. Drop the controller into the bootloader.
-
-   ```shell
-   printf '\x01\x03\x00\x27\xDB' > $USBPATH && sleep 1
-   ```
-
-1. Start minicom to connect to the device console. Be sure to use the profile configured previously.
-
-   ```shell
-   minicom -o zwave
-   ```
-
-1. Press ENTER (one or more times) and you'll see the bootloader prompt. Enter `1` to upload the firmware. The letter `C` will be printed repeatedly to indicate that the controller is waiting for an upload.
+1. Approximately 10 seconds later the bootloader menu will display. Enter `1` to upload the firmware. The letter `C` will print repeatedly to indicate that the controller is waiting for an upload.
 
    ```shell
    Gecko Bootloader v1.5.1
@@ -209,11 +213,11 @@ All commands listed here are being executed as the `root` user, to avoid any pro
    CCCC
    ```
 
-1. Enter `CTRL-A s` to open the file upload dialog. `xmodem` will be the only option, so select it. Navigate the menu so the firmware file is highlighted and select it with Spacebar, then press Enter to upload.
+1. Enter `CTRL-A s` to open the file upload dialog. `xmodem` will be the only option, so select it. Navigate the file chooser menu so that firmware file is highlighted and select it with Spacebar, then press Enter to upload.
 
 1. When the upload finishes, select option `2` in the bootloader menu to run the new firmware. Some garbage characters will appear, meaning the firmware is running. Exit minicom with `CTRL-A q` and select `Yes` to exit.
 
-1. Start zwavejs2mqtt or other zwave-js application. If for some reason you have soft-reset disabled in zwave-js (not recommended), be sure to issue a soft-reset prior to starting the application. Confirm the controller firmware has changed to the expected version.
+1. Start the Z-Wave-JS application. If for some reason you have soft-reset disabled in zwave-js (not recommended), be sure to issue a soft-reset prior to starting the application. Confirm the controller firmware version has changed to the expected version.
 
 ## Disclaimer
 
