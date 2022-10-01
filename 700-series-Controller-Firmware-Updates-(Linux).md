@@ -1,34 +1,45 @@
+<!-- omit in toc -->
 # Overview
 
 This guide describes how to perform Over-The-Wire (OTW) firmware upgrades for Z-Wave 700-series (or later) controllers in a Linux environment, using freely available tools.
 
 If using command line tools does not appeal to you, stop now and follow your vendor's official instructions, or contact them directly for support. See [Disclaimer](#disclaimer).
 
-Other options:
+<!-- omit in toc -->
+## Table of Contents
 
-- Temporarily relocate your USB controller to a Windows PC and use the Silicon Labs PC Controller software
-- `zw_programmer`: The Z/IP Gateway software includes this CLI utility to program the controller firmware. This requires obtaining access to the Z/IP Gateway SDK download and the ability to compile it, which will be difficult for most.
-- `zpc`: The `zpc` service provided by the Silicon Labs [Unify SDK](https://siliconlabs.github.io/UnifySDK/doc/introduction.html) has the ability to program the controller firmware. This requires obtaining access to a private GitHub project and the ability to compile it, which will be difficult for most.
+- [Disclaimer](#disclaimer)
+- [Known Working Platforms](#known-working-platforms)
+- [Firmware Downloads](#firmware-downloads)
+  - [Aeotec Z-Stick 7 or Z-Pi 7](#aeotec-z-stick-7-or-z-pi-7)
+  - [Everspring SA370](#everspring-sa370)
+  - [HomeSeer SmartStick+ G3](#homeseer-smartstick-g3)
+  - [Silicon Labs UZB-7](#silicon-labs-uzb-7)
+  - [Z-Wave.Me RaZberry 7](#z-waveme-razberry-7)
+  - [Zooz ZST10 700](#zooz-zst10-700)
+  - [Other Downloads](#other-downloads)
+- [Firmware Update Instructions](#firmware-update-instructions)
+  - [Docker Update Method](#docker-update-method)
+  - [Host Update Method](#host-update-method)
+  - [HAOS Instructions](#haos-instructions)
+  - [Bootloader Update Process](#bootloader-update-process)
 
-## Equipment Used
+# Disclaimer
 
-The following hardware and software were used in the creation of this guide:
+:warning: While much effort has been made to provide accurate and up-to-date information and instructions, use this guide at your own risk. No warranty is implied nor will the author be liable for any damages arising from the use of this guide.
 
-- Platform: Raspberry Pi4
-- OS: Raspberry Pi OS 64-bit (Debian 10)
-- Silicon Labs UZB-7 USB controller (SLUSB001A)
-- minicom version 2.7.1
-- lrzsz version 0.12.21
+# Known Working Platforms
 
-Other Unix-like OS may work with this guide if they support USB serial devices, minicom, and lrzsz.
+Confirmed working with:
 
-Confirmed to work with:
-
+- Debian 11 amd64
+- Virtualized amd64 Home Assistant OS (HAOS) 9.0 / VirtualBox 6.1.36 / Windows 10 hypervisor
+- Raspberry Pi4 and Raspberry Pi OS 64-bit (Debian 10)
 - Raspberry Pi4 and Ubuntu 20.04 64-bit [[*]](https://github.com/kpine/zwave-js-server-docker/issues/12#issue-1121260115)
 - Raspberry Pi2 Model B and Raspberry Pi OS 32-bit
 - Synology NAS with a Debian 10.9 Docker container [[*]](https://github.com/kpine/zwave-js-server-docker/issues/21#issue-1294600160)
 
-Confirmed not working:
+:warning: Confirmed not working:
 
 - Apple Silicon and MacOS, using homebrew installed [lrzsz](https://formulae.brew.sh/formula/lrzsz) and [minicom](https://formulae.brew.sh/formula/minicom). Update seems to have no effect [[*]](https://github.com/kpine/zwave-js-server-docker/issues/14#issuecomment-1232009785).
 
@@ -40,6 +51,7 @@ Most controllers use stock firmware images distributed by Silicon Labs via the Z
 
 Select your product to continue:
 
+<!-- no toc -->
 - [Aeotec Z-Stick 7 or Z-Pi 7](#aeotec-z-stick-7-or-z-pi-7)
 - [Everspring SA370](#everspring-sa370)
 - [HomeSeer SmartStick+ G3](#homeseer-smartstick-g3)
@@ -47,7 +59,7 @@ Select your product to continue:
 - [Z-Wave.Me RaZberry 7](#z-waveme-razberry-7)
 - [Zooz ZST10 700](#zooz-zst10-700)
 
-For other download options, see [alternative downloads](#alternative-downloads).
+For alternative download options, see [other downloads](#other-downloads).
 
 Missing a product? Let us know by [submitting an issue](https://github.com/kpine/zwave-js-server-docker/issues/new).
 
@@ -72,7 +84,7 @@ Latest version: **7.18.2**
 
 ## Everspring SA370
 
-The Zooz Everspring SA370 controller is the ZGM130S module but the radio board is currently unknown. It may be a BRD4202A or BRD4207A. _Use those files at your own risk._
+The Zooz Everspring SA370 controller is the ZGM130S module but the radio board is currently unknown. It may be a BRD4202A or BRD4207A. *Use those files at your own risk.*
 
 There are no official update instructions or downloads.
 
@@ -117,7 +129,7 @@ Latest version: **7.18.2**
 
 ## Zooz ZST10 700
 
-The Zooz ZST10 700 controller is the ZGM130S module but the radio board is currently unknown. It may be a BRD4202A or BRD4207A. _Use those files at your own risk._
+The Zooz ZST10 700 controller is the ZGM130S module but the radio board is currently unknown. It may be a BRD4202A or BRD4207A. *Use those files at your own risk.*
 
 See [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#) for the official Zooz update instructions.
 
@@ -128,8 +140,7 @@ Supported version: **7.17.2**
 
 *MD5 checksum:* `6cc0961168d209221869bdfd64d5a138`
 
-
-## Alternative Downloads
+## Other Downloads
 
 ### By Radio Board
 
@@ -141,107 +152,115 @@ With the 7.18 SDK, firmware files are no longer designated by chipset or module 
 
 Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.1.2/demo-applications.zip) archive to download all firmware files at once.
 
-# Preparation
+# Firmware Update Instructions
 
-The preparation phase only needs to be performed once. Subsequent firmware updates can skip directly to [installation](#installation). You can use the `root` user or any user that is a member of the `dialout` (or equivalent) group.
+The firmware can be updated using a Docker container or manually on the controller host. Choose an update method:
 
-1. Install minicom and file transfer utilities. Requires `root` user or `sudo`.
+1. [Docker](#docker-update-method)
+1. [Host](#host-update-method)
 
-   Debian or Ubuntu:
+If you use Home Assistant OS (HAOS), see the [special instructions](#haos-instructions).
 
-   ```shell
-   apt install -y minicom lrzsz
-   ```
+Or skip directly to the [bootloader upload instructions](#bootloader-update-process).
 
-   Alpine:
+## Docker Update Method
 
-   ```shell
-   apk add --no-cache minicom && \
-   apk add --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing lrzsz
-   ```
+The [`kpine/zwave-js-server`](https://github.com/kpine/zwave-js-server-docker/pkgs/container/zwave-js-server) Docker image provides a configuration-free method to update the controller firmware.
 
-1. Determine the path to the Z-Wave controller's serial device. For a UZB-7 and other 700-series USB controllers, this will typically be `/dev/ttyUSB0`. You can also use the unique path in `/dev/serial/by-id`.
+1. Download or copy the controller firmware file into the `/tmp/fw` directory on the host, or any other preferred location.
 
-1. Set an environment variable for the USB path. This is used in the next step for your copy and paste convenience.
+2. Stop any running Z-Wave JS application so it doesn't interfere with the update process. Some users have reported that this step isn't necessary.
+
+3. Run the `update-firmware` command via Docker:
 
    ```shell
-   export USBPATH=/dev/ttyUSB0
+   docker pull ghcr.io/kpine/zwave-js-server:latest
+
+   docker run --rm -it \
+      --device /dev/ttyUSB0:/dev/zwave \
+      --volume /tmp/fw:/fw \
+      ghcr.io/kpine/zwave-js-server:latest \
+      update-firmware
    ```
 
-1. Create a minicom configuration named `zwave` that configures the serial port for firmware uploads. This configures the following settings:
+4. Approximately 10 seconds after the container starts, the bootloader menu will display. After it is displayed, continue to the [bootloader update process](#bootloader-update-process) instructions.
 
-   - Serial port speed.
-   - Hardware flow control disabled.
-   - Hides all file transfer choices except xmodem upload.
+*Notes:*
+
+- The USB controller host device path must be mapped to `/dev/zwave` in the container (`--device /dev/ttyUSB0:/dev/zwave`).
+- The directory that contains the firmware file should be mapped to the `/fw` directory in the container (`--volume /tmp/fw:/fw`).
+- The `update-firmware` command uses minicom to connect to the controller's bootloader console
+- The `docker run` command must be interactive (`-it`) in order to interact with minicom and upload the firmware file.
+- The `--rm` argument deletes the container after the process is finished.
+
+## Host Update Method
+
+The update can be performed with a script on the controller host using locally installed minicom and lrzsz packages. The script requires Bash.
+
+1. Download the firmware update script
 
    ```shell
-   cat << EOF | tee ~/.minirc.zwave
-   # Machine-generated file - use "minicom -s" to change parameters.
-   pu pname1           YUNYY
-   pu pname2           YUNYY
-   pu pname4           NDNYY
-   pu pname5           NDNYY
-   pu pname6           YDNYN
-   pu pname7           YUYNN
-   pu pname8           NDYNN
-   pu pname9           YUNYN
-   pu updir            /tmp
-   pu port             $USBPATH
-   pu baudrate         115200
-   pu bits             8
-   pu parity           N
-   pu stopbits         1
-   pu rtscts           No
-   EOF
+   curl -sLO https://github.com/kpine/zwave-js-server-docker/raw/d46d19f9088a11f739a35f30968c7c466d54445d/scripts/zfw-update.sh
    ```
 
-   The configuration file is stored in your home directory. Ensure the `port` setting has your actual serial device path. If it shows `$USBPATH`, you skipped the export step above.
+1. Download or copy the controller firmware file to the `/tmp/fw` directory, or any other preferred location.
 
-1. Create the minicom bootloader script. This script activates the controller's bootloader, which is where the firmware update process is started.
+1. Run the `zfw-update.sh` script with the appropriate options. Use `bash zfw-update.sh -h` for help.
 
    ```shell
-   cat << EOF | tee ~/zwave-bootloader
-   print Activating the controller's bootloader. It will appear in about 10 seconds...\n
-   # soft-reset
-   send "\1\3\0\10\364"
-   sleep 10
-   # activate the bootloader
-   send "\1\3\0\47\333"
-   EOF
+   # update /dev/ttyUSB0 with upload path /tmp/fw
+   bash zfw-update.sh
+
+   # update /dev/ttyACM0 with upload path $HOME/fw
+   bash zfw-update.sh -d /dev/ttyACM0 -f $HOME/fw
    ```
 
-# Installation
+1. Approximately 10 seconds after the script starts, the bootloader menu will display. After it is displayed, continue to the [bootloader update process](#bootloader-update-process) instructions.
 
-These commands must be run as the same user the preparation phase was completed with, since the process uses the minicom config file that was saved to the home directory. Non-root users must be a member of the `dialout` (or equivalent) group to write to the device.
+*Notes:*
 
-1. Download or copy the controller firmware file to the `/tmp` directory.
+- The script must be run as the root user, or a regular user that has read/write access to the serial device (e.g. a member of the `dialout` group).
+- The script generates a minicom configuration file and saves it as `$HOME/.minirc.zwave`. This file is re-created everytime the script is run. minicom does not support non-file configurations, so it is required to use this file.
+- The xmodem binary (provided by lrzsz) is named differently depending on the OS. On Debian and Ubuntu it is called `sx`. On Alpine Linux and MacOS it is called `lsx`. The script attempts auto-detect one of these binaries and if not found, will report an error. In that case, be sure to install `lrzsz`, and provide one of `sx` or `lsx` in your `PATH`.
 
-1. Stop any running Z-Wave JS application so it doesn't interfere with the update process. Some users have reported that this step isn't necessary.
+## HAOS Instructions
 
-1. Start minicom with the bootloader script.
+If you are using Home Assistant OS (HAOS) with one of the Z-Wave JS add-ons you will still be able to update the firmware. To do so requires installing the [SSH & Web Terminal](https://github.com/hassio-addons/addon-ssh) community add-on (not to be confused with the Core Terminal add-on). This add-on allows access to USB serial devices and installing packages, but in order to do these you must disable Protection mode.
 
-   ```shell
-   minicom -S ~/zwave-bootloader zwave
-   ```
+1. Install and configure the SSH & Web Terminal add-on
+1. Disable Protection mode
+1. Start the add-on
+1. SSH into the add-on or use the Web UI
+1. Stop the Core Z-Wave JS or community Z-Wave JS UI add-ons
 
-1. Approximately 10 seconds later the bootloader menu will display. Enter `1` to upload the firmware. The letter `C` will print repeatedly to indicate that the controller is waiting for an upload.
+:warning: If you use the SSH & Terminal Web UI, be aware that it starts tmux. Tmux and minicom both use `CTRL-A` to send commands. If you are updating inside tmux, you must send `CTRL-A CTRL-A` to execute any minicom commands. When you SSH from an external client, tmux is not started.
 
-   ```shell
-   Gecko Bootloader v1.5.1
-   1. upload gbl
-   2. run
-   3. ebl info
-   BL >
-   begin upload
-   CCCC
-   ```
+Once logged in, you should see your USB controller's device path, usually `/dev/ttyUSB0`. If not, you'll need to troubleshoot and determine why. Ensure protection mode is disabled.
 
-1. Enter `CTRL-A s` to open the file upload dialog. `xmodem` will be the only option, so select it. Navigate the file chooser menu so that firmware file is highlighted and select it with Spacebar, then press Enter to upload.
+Go back to the [host update instructions](#host-update-method) to continue, the instructions are the same. Note that when the SSH add-on restarts, any file outside of the `/config` directory is lost. If you want the script or firmware files to persist, save them in `/config`.
 
-1. When the upload finishes, select option `2` in the bootloader menu to run the new firmware. Some garbage characters will appear, meaning the firmware is running. Exit minicom with `CTRL-A q` and select `Yes` to exit.
+It is recommended to re-enable Protection mode once you are done with the update.
 
-1. Start the Z-Wave-JS application. If for some reason you have soft-reset disabled in zwave-js (not recommended), be sure to issue a soft-reset prior to starting the application. Confirm the controller firmware version has changed to the expected version.
+*Notes:*
 
-## Disclaimer
+- The update script automatically detects when it is running inside the community add-on and will silently install the necessary software (minicom and lrzsz)
 
-:warning: While the author has strived to provide accurate and up-to-date information and instructions, use this guide at your own risk. No warranty is implied nor will the author be liable for any damages arising from the use of this guide.
+## Bootloader Update Process
+
+Once the bootloader menu is displayed it is time to upload the firmware file. If the menu is not visible, try pressing Enter a few times. The menu will look something like this:
+
+```text
+Gecko Bootloader v1.5.1
+1. upload gbl
+2. run
+3. ebl info
+BL >
+```
+
+1. Press `1` to upload the firmware. The text `begin upload` will be printed followed by the letter `C` repeatedly, which indicates that the controller is waiting for an upload. Pressing any key will abort the upload.
+
+2. Press `CTRL-A s` to open the file upload dialog. Select `xmodem` and press Enter. Navigate the file selector so that firmware file is highlighted and select it with Spacebar, then press Enter to upload.
+
+3. When the upload finishes, Press `2` in the bootloader menu to run the new firmware. Some garbage characters will appear, meaning the firmware is running. Exit minicom with `CTRL-A q` and select `Yes` to exit.
+
+4. Start the Z-Wave-JS application. Confirm the controller firmware version has changed to the expected version, either in the application UI or driver logs.
