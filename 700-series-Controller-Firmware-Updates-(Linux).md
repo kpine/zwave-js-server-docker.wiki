@@ -197,7 +197,7 @@ The [`kpine/zwave-js-server`](https://github.com/kpine/zwave-js-server-docker/pk
 
 The update can be performed with a script on the controller host using locally installed minicom and lrzsz packages. The script requires Bash.
 
-1. Download the firmware update script
+1. Download the [firmware update script](https://github.com/kpine/zwave-js-server-docker/raw/d46d19f9088a11f739a35f30968c7c466d54445d/scripts/zfw-update.sh).
 
    ```shell
    curl -sLO https://github.com/kpine/zwave-js-server-docker/raw/d46d19f9088a11f739a35f30968c7c466d54445d/scripts/zfw-update.sh
