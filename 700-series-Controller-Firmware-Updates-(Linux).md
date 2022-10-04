@@ -219,6 +219,21 @@ The update can be performed with a script on the controller host using locally i
 
 *Notes:*
 
+- `minicom` and `lrzsz` packags are required and must be installed first. For example:
+
+   Debian or Ubuntu:
+
+   ```shell
+   apt install -y minicom lrzsz
+   ```
+
+   Alpine:
+
+   ```shell
+   apk add minicom --no-cache && \
+   apk add lrzsz --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing
+   ```
+
 - The script must be run as the root user, or a regular user that has read/write access to the serial device (e.g. a member of the `dialout` group).
 - The script generates a minicom configuration file and saves it as `$HOME/.minirc.zwave`. This file is re-created everytime the script is run. minicom does not support non-file configurations, so it is required to use this file.
 - The xmodem binary (provided by lrzsz) is named differently depending on the OS. On Debian and Ubuntu it is called `sx`. On Alpine Linux and MacOS it is called `lsx`. The script attempts auto-detect one of these binaries and if not found, will report an error. In that case, be sure to install `lrzsz`, and provide one of `sx` or `lsx` in your `PATH`.
