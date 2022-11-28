@@ -100,16 +100,16 @@ Known working version: **7.17.2**
 
 The SmartStick+ G3 controller is a BRD4202A radio board (ZGM130S module).
 
-See [Updating SmartStick+ Firmware](https://docs.homeseer.com/products/interfaces/smartstick+/updating-smartstick+-firmware) for the official HomeSeer update instructions.
+See [Updating SmartStick+ Firmware](https://docs.homeseer.com/products/interfaces/smartstick+/updating-smartstick+-firmware) for the official HomeSeer update instructions. The latest versions are always available at [Firmware Downloads](https://homeseer.com/current-downloads/).
 
-The SmartStick+ G3 controller does not yet officially support the 7.18 firmware, but testing is in progress. Refer to this [forum post](https://forums.homeseer.com/forum/homeseer-products-services/homeseer-z-wave-products/smartstick/1566956-smartstick-g3-firmware-update-7-18-1-for-testing#post1566956) for details. This section will be updated once the upgrade is out of testing.
+Supported version: **7.18.2**
 
-Supported version: **7.17.2**
+- [Download](https://homeseer.com/updates4/zwave_ncp_serial_api_controller_BRD4202A_7_18_2.gbl) from HomeSeer
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.2/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4202A.gbl) from Silicon Labs
 
-- [Download](https://homeseer.com/updates4/ZW_SerialAPI_Controller_7_17_2.zip) from HomeSeer
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) from Silicon Labs
+*MD5 checksum:* `a39fe3dbe638e1d021c2049d9f450e4a`
 
-*MD5 checksum:* `6cc0961168d209221869bdfd64d5a138`
+A bundle containing the latest firmware file and the PC Controller software is also available for [download](https://homeseer.com/updates4/PC-Controller-SmartStick-G3.zip). This is an easy alternative for Windows.
 
 ## Silicon Labs UZB-7
 
