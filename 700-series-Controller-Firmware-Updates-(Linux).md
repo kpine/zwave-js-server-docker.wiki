@@ -269,9 +269,9 @@ Gecko Bootloader v1.5.1
 BL >
 ```
 
-1. Press `1` to upload the firmware. The text `begin upload` will be printed followed by the letter `C` repeatedly, which indicates that the controller is waiting for an upload. Pressing any key will abort the upload.
+1. Press `1` to upload the firmware. The text `begin upload` will be printed followed by the character `C` repeatedly (`CCCC...`), which indicates that the controller is waiting for an upload. If you would like to abort the upload and return to the menu, press Enter.
 
-2. Press `CTRL-A s` to open the file upload dialog. Select `xmodem` and press Enter. Navigate the file selector so that firmware file is highlighted and select it with Spacebar, then press Enter to upload.
+2. While the `C` character is being printed repeatedly, press `CTRL-A s` to open the file upload dialog. Select `xmodem` and press Enter. Navigate the file selector so that firmware file is highlighted and select it with Spacebar, then press Enter to upload.
 
 3. When the upload finishes, Press `2` in the bootloader menu to run the new firmware. Some garbage characters will appear, meaning the firmware is running. Exit minicom with `CTRL-A q` and select `Yes` to exit.
 
