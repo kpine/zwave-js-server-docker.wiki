@@ -72,7 +72,6 @@ See [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutio
 Supported version: **7.18.1**
 
 - [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6161386743) from Aeotec
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) from Silicon Labs
 
 *MD5 checksum:* `abbc9a40ab1eaaef0b3cc4fa1daed366`
 
@@ -97,7 +96,6 @@ See [Updating SmartStick+ Firmware](https://docs.homeseer.com/products/interface
 Supported version: **7.18.2**
 
 - [Download](https://homeseer.com/updates4/zwave_ncp_serial_api_controller_BRD4202A_7_18_2.gbl) from HomeSeer
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.2/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4202A.gbl) from Silicon Labs
 
 *MD5 checksum:* `a39fe3dbe638e1d021c2049d9f450e4a`
 
@@ -121,16 +119,17 @@ Latest version: **7.18.3**
 
 ## Zooz ZST10 700
 
-The Zooz ZST10 700 controller is the ZGM130S module but the radio board is currently unknown. It may be a BRD4202A or BRD4207A. *Use those files at your own risk.*
+The Zooz ZST10 700 controller is a BRD4202A radio board (ZGM130S module).
 
 See [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#) for the official Zooz update instructions.
 
-Supported version: **7.17.2**
+Supported version: **7.18.1**
 
-- [Download](https://www.getzooz.com/firmware/ZST10_700_7_17_2_US.zip) from Zooz
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) from Silicon Labs
+- [Download](https://www.getzooz.com/firmware/ZST10_700_7_18_1_US.zip) from Zooz
 
-*MD5 checksum:* `6cc0961168d209221869bdfd64d5a138`
+Don't forget to unzip the download, which contains the actual `gbl` file.
+
+*MD5 checksum:* `03b6939d350b14289ce7fdee250cfeca`
 
 ## Other Downloads
 
