@@ -274,4 +274,4 @@ BL >
 
 3. When the upload finishes, Press `2` in the bootloader menu to run the new firmware. Some garbage characters will appear, meaning the firmware is running. Exit minicom with `CTRL-A q` and select `Yes` to exit.
 
-4. Start the Z-Wave-JS application. Confirm the controller firmware version has changed to the expected version, either in the application UI or driver logs.
+4. Start your Z-Wave JS application. Confirm the controller firmware version has changed to the expected version, either in the application UI or driver logs.
