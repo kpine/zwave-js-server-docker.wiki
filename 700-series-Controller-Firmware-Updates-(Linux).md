@@ -45,7 +45,7 @@ Confirmed working with:
 
 # Firmware Downloads
 
-The latest certified release is **7.18.3** via the [Gecko SDK v4.1.3](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.3). Not all manufacturers support the latest version. There is no difference between 7.18.2 and 7.18.3, so if you have 7.18.2 installed, there is no reason to upgrade.
+The latest certified release is **7.18.4** via the [Gecko SDK v4.1.4](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.4). Not all manufacturers support the latest version.
 
 Most controllers use the stock firmware images distributed by Silicon Labs via the Gecko SDK. Some vendors also distribute their own files, but usually these are identical to the Silicon Labs versions. Links to both files are provided when available. We recommend using the vendor provided files.
 
@@ -107,11 +107,11 @@ The UZB-7 controller is a BRD4206A radio board (EFR32ZG14 chipset).
 
 See [Z-Wave 700: OTW of Controller](https://community.silabs.com/s/article/z-wave-700-otw-of-controller) or [Z-Wave 700: Programming UZB7 Controller Stick](https://community.silabs.com/s/article/z-wave-700-programming-uzb7-controller-stick) for official Silicon Labs update instructions. As this is a developer reference board with no official support, the latest version of firmware is listed.
 
-Latest version: **7.18.3**
+Latest version: **7.18.4**
 
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) from Silicon Labs
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) from Silicon Labs
 
-*MD5 checksum:* `713e99c94d5d0eabe40554f90bfc6b38`
+*MD5 checksum:* `243e8f3b99ee636c893694fbb6291dac`
 
 ## Z-Wave.Me RaZberry 7
 
@@ -135,18 +135,18 @@ Don't forget to unzip the download, which contains the actual `gbl` file.
 
 ### By Radio Board
 
-If you know your device's radio board identifier you can download the file directory from Silicon Labs on GitHub, from the [gbl directory](https://github.com/SiliconLabs/gecko_sdk/tree/v4.1.3/protocol/z-wave/Apps/bin/gbl). Use the file filter and filter by string `zwave_ncp_serial_api_controller_.gbl`. Do not use the files ending in `v255`, these are for developer testing purposes only.
+If you know your device's radio board identifier you can download the file directory from Silicon Labs on GitHub, from the [gbl directory](https://github.com/SiliconLabs/gecko_sdk/tree/v4.1.4/protocol/z-wave/Apps/bin/gbl). Use the file filter and filter by string `zwave_ncp_serial_api_controller_.gbl`. Do not use the files ending in `v255`, these are for developer testing purposes only.
 
 With the 7.18 SDK, firmware files are no longer designated by chipset or module identifiers. Instead, the files are specific to radio boards. There are a variety of chipsets and radio boards a manufacturer can choose from. Verify with the vendor of your controller which radio board and firmware file is the correct one.
 
-Latest (7.18.3) firmware downloads for common board IDs:
+Latest firmware downloads for common board IDs:
 
-- [BRD4202A](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4202A.gbl) - *MD5 checksum:* `d6fb7ca2f16a8884a4a92fcbd3e65e61`
-- [BRD4206A](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) - *MD5 checksum:* `713e99c94d5d0eabe40554f90bfc6b38`
+- [BRD4202A](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4202A.gbl) - *MD5 checksum:* `a9bde521d27c065f7a867b7ff94b0c05`
+- [BRD4206A](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) - *MD5 checksum:* `243e8f3b99ee636c893694fbb6291dac`
 
 ### Zip Archive Download
 
-Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.1.3/demo-applications.zip) archive for all of the firmware files.
+Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.1.4/demo-applications.zip) archive for all of the firmware files.
 
 # Firmware Update Instructions
 
