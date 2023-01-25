@@ -1,9 +1,9 @@
 <!-- omit in toc -->
 # Overview
 
-This guide describes how to perform Over-The-Wire (OTW) firmware upgrades for Z-Wave 700-series (or later) controllers in a Linux environment, using freely available tools.
+This guide describes where to download Over-The-Wire (OTW) firmware upgrade files for Z-Wave 700-series controllers, and how to perform the updates using freely available tools.
 
-If using command line tools does not appeal to you, stop now and follow your vendor's official instructions, or contact them directly for support. See [Disclaimer](#disclaimer).
+If using unofficial tools does not appeal to you, stop now and follow your vendor's official instructions, or contact them directly for support. See [Disclaimer](#disclaimer).
 
 <!-- omit in toc -->
 ## Table of Contents
@@ -27,21 +27,6 @@ If using command line tools does not appeal to you, stop now and follow your ven
 # Disclaimer
 
 :warning: While much effort has been made to provide accurate and up-to-date information and instructions, use this guide at your own risk. No warranty is implied nor will the author be liable for any damages arising from the use of this guide.
-
-# Known Working Platforms
-
-Confirmed working with:
-
-- Debian 11 amd64
-- Virtualized amd64 Home Assistant OS (HAOS) 9.0 / VirtualBox 6.1.36 / Windows 10 hypervisor
-- Raspberry Pi4 and Raspberry Pi OS 64-bit (Debian 10)
-- Raspberry Pi4 and Ubuntu 20.04 64-bit [[*]](https://github.com/kpine/zwave-js-server-docker/issues/12#issue-1121260115)
-- Raspberry Pi2 Model B and Raspberry Pi OS 32-bit
-- Synology NAS with a Debian 10.9 Docker container [[*]](https://github.com/kpine/zwave-js-server-docker/issues/21#issue-1294600160)
-
-:warning: Confirmed not working:
-
-- Apple Silicon and MacOS, using homebrew installed [lrzsz](https://formulae.brew.sh/formula/lrzsz) and [minicom](https://formulae.brew.sh/formula/minicom). Update seems to have no effect [[*]](https://github.com/kpine/zwave-js-server-docker/issues/14#issuecomment-1232009785).
 
 # Firmware Downloads
 
