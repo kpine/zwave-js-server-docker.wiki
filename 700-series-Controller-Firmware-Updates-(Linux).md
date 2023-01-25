@@ -9,7 +9,6 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 ## Table of Contents
 
 - [Disclaimer](#disclaimer)
-- [Known Working Platforms](#known-working-platforms)
 - [Firmware Downloads](#firmware-downloads)
   - [Aeotec Z-Stick 7 or Z-Pi 7](#aeotec-z-stick-7-or-z-pi-7)
   - [Everspring SA370](#everspring-sa370)
@@ -19,9 +18,8 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
   - [Zooz ZST10 700](#zooz-zst10-700)
   - [Other Downloads](#other-downloads)
 - [Firmware Update Instructions](#firmware-update-instructions)
-  - [Docker Update Method](#docker-update-method)
-  - [Host Update Method](#host-update-method)
-  - [HAOS Instructions](#haos-instructions)
+  - [Z-Wave JS UI Update Method](#z-wave-js-ui-update-method)
+  - [Manual Update Methods](#manual-update-methods)
   - [Bootloader Update Process](#bootloader-update-process)
 
 # Disclaimer
@@ -135,16 +133,30 @@ Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/re
 
 # Firmware Update Instructions
 
-The firmware can be updated using a Docker container or manually on the controller host. Choose an update method:
+The easiest and recommended way to update the controller firmware is with [Z-Wave JS UI](https://zwave-js.github.io/zwave-js-ui/) (ZUI).
+
+## Z-Wave JS UI Update Method
+
+1. Navigate to the ZUI control panel UI.
+2. Expand the controller node panel.
+3. Select the "ADVANCED" button at the top of the node panel.
+4. Click the "UPDATE" button under "Firmware update OTW".
+5. Read the warning messages.
+6. Click "File" to open the file selector, and choose the firmware file you downloaded from a source above.
+7. Click "UPDATE" to being the OTW update. Progress will be displayed in the message box on the top right of the UI.
+
+## Manual Update Methods
+
+If you are not using Z-Wave JS UI, then choose one of the following manual methods:
 
 1. [Docker](#docker-update-method)
-1. [Host](#host-update-method)
+2. [Host](#host-update-method)
 
 If you use Home Assistant OS (HAOS), see the [special instructions](#haos-instructions).
 
 Or skip directly to the [bootloader upload instructions](#bootloader-update-process).
 
-## Docker Update Method
+### Docker Update Method
 
 The [`kpine/zwave-js-server`](https://github.com/kpine/zwave-js-server-docker/pkgs/container/zwave-js-server) Docker image provides a configuration-free method to update the controller firmware.
 
@@ -174,7 +186,7 @@ The [`kpine/zwave-js-server`](https://github.com/kpine/zwave-js-server-docker/pk
 - The `docker run` command must be interactive (`-it`) in order to interact with minicom and upload the firmware file.
 - The `--rm` argument deletes the container after the process is finished.
 
-## Host Update Method
+### Host Update Method
 
 The update can be performed with a script on the controller host using locally installed minicom and lrzsz packages. The script requires Bash.
 
@@ -219,7 +231,7 @@ The update can be performed with a script on the controller host using locally i
 - The script generates a minicom configuration file and saves it as `$HOME/.minirc.zwave`. This file is re-created everytime the script is run. minicom does not support non-file configurations, so it is required to use this file.
 - The xmodem binary (provided by lrzsz) is named differently depending on the OS. On Debian and Ubuntu it is called `sx`. On Alpine Linux and MacOS it is called `lsx`. The script attempts auto-detect one of these binaries and if not found, will report an error. In that case, be sure to install `lrzsz`, and provide one of `sx` or `lsx` in your `PATH`.
 
-## HAOS Instructions
+### HAOS Instructions
 
 If you are using Home Assistant OS (HAOS) with one of the Z-Wave JS add-ons you will still be able to update the firmware. To do so requires installing the [SSH & Web Terminal](https://github.com/hassio-addons/addon-ssh) community add-on (not to be confused with the Core Terminal add-on). This add-on allows access to USB serial devices and installing packages, but in order to do these you must disable Protection mode.
 
