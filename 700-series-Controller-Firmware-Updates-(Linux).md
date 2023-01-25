@@ -143,7 +143,7 @@ The easiest and recommended way to update the controller firmware is with [Z-Wav
 4. Click the "UPDATE" button under "Firmware update OTW".
 5. Read the warning messages.
 6. Click "File" to open the file selector, and choose the firmware file you downloaded from a source above.
-7. Click "UPDATE" to being the OTW update. Progress will be displayed in the message box on the top right of the UI.
+7. Click "UPDATE" to start the OTW update. Progress will be displayed in the message box on the top right of the UI.
 
 ## Manual Update Methods
 
