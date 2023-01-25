@@ -133,7 +133,7 @@ Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/re
 
 # Firmware Update Instructions
 
-The easiest and recommended way to update the controller firmware is with [Z-Wave JS UI](https://zwave-js.github.io/zwave-js-ui/) (ZUI).
+The easiest way to update the controller firmware is with [Z-Wave JS UI](https://zwave-js.github.io/zwave-js-ui/) (ZUI). This is new and unproven functionality (as of v8.8.0), so keep that in mind when you choose a method.
 
 ## Z-Wave JS UI Update Method
 
