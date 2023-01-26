@@ -1,7 +1,7 @@
 <!-- omit in toc -->
 # Overview
 
-This guide describes where to download Over-The-Wire (OTW) firmware upgrade files for Z-Wave 700-series controllers, and how to perform the updates using freely available tools.
+This guide describes where to download Over-The-Wire (OTW) firmware upgrade files for Z-Wave 700 and 800-series controllers, and how to flash the controllers using freely available tools.
 
 If using unofficial tools does not appeal to you, stop now and follow your vendor's official instructions, or contact them directly for support. See [Disclaimer](#disclaimer).
 
@@ -15,7 +15,8 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
   - [HomeSeer SmartStick+ G3](#homeseer-smartstick-g3)
   - [Silicon Labs UZB-7 (SLUSB001A)](#silicon-labs-uzb-7-slusb001a)
   - [Z-Wave.Me RaZberry 7](#z-waveme-razberry-7)
-  - [Zooz ZST10 700](#zooz-zst10-700)
+  - [Zooz ZST10 700 Z-Wave Stick](#zooz-zst10-700-z-wave-stick)
+  - [Zooz ZST39 800 Long Range Z-Wave Stick](#zooz-zst39-800-long-range-z-wave-stick)
   - [Other Downloads](#other-downloads)
 - [Firmware Update Instructions](#firmware-update-instructions)
   - [Z-Wave JS UI Update Method](#z-wave-js-ui-update-method)
@@ -30,9 +31,25 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 The latest certified release is **7.18.4** via the [Gecko SDK v4.1.4](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.4). Not all manufacturers support the latest version.
 
-Most controllers use the stock firmware images distributed by Silicon Labs via the Gecko SDK. Some vendors also distribute their own files, but usually these are identical to the Silicon Labs versions. Links to both files are provided when available. We recommend using the vendor provided files.
+Most controllers use the stock firmware images distributed by Silicon Labs via the Gecko SDK, and vendors may distribute these identical files on their own websites. The Gecko SDK firmware may be newer than what some vendors officially provide, and in many cases you can just install these newer versions without issue. However, contact your vendor's support before installing an unsupported version from a newer Gecko SDK, there may be reasons why they haven't updated to the latest.
 
-Select your product to continue:
+Some controllers use custom firmware that is not the same as the Gecko SDK firmware. Be sure to confirm whether your device uses a custom firmware or not before downloading and installing files from other sources.
+
+We recommend always using the vendor provided files and versions to reduce the risk of bricking your controller. Use other versions and files at your own risk.
+
+The following are the officially supported firmware versions and download links for well known controllers:
+
+| Products | Version | Download URL | md5sum |
+|---|---|---|---|
+| Aeotec Z-Stick 7<br>Aeotec Z-Pi 7 | 7.18.1 | [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6161386743) | `abbc9a40ab1eaaef0b3cc4fa1daed366` |
+| HomeSeer SmartStick+ G3 | 7.18.2 | [Download](https://homeseer.com/updates4/zwave_ncp_serial_api_controller_BRD4202A_7_18_2.gbl) | `a39fe3dbe638e1d021c2049d9f450e4a` |
+| Silicon Labs UZB-7 (SLUSB001A) | 7.18.4 | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) | `243e8f3b99ee636c893694fbb6291dac` |
+| Zooz ZST10 700 Z-Wave Stick | 7.18.1 | [Download](https://www.getzooz.com/firmware/ZST10_700_7_18_1_US.zip) | `03b6939d350b14289ce7fdee250cfeca` |
+| Zooz ZST39 800 Long Range Z-Wave Stick | 7.18.3 | [Download](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) | `239008bb7111b323b29dcedbdcde372c` |
+
+Before flashing any firmware, verify the checksum of the downloaded file with the `md5sum` utility and compare with the values listed here.
+
+For further details, select your product:
 
 <!-- no toc -->
 - [Aeotec Z-Stick 7 or Z-Pi 7](#aeotec-z-stick-7-or-z-pi-7)
@@ -40,11 +57,12 @@ Select your product to continue:
 - [HomeSeer SmartStick+ G3](#homeseer-smartstick-g3)
 - [Silicon Labs UZB-7 (SLUSB001A)](#silicon-labs-uzb-7-slusb001a)
 - [Z-Wave.Me RaZberry 7](#z-waveme-razberry-7)
-- [Zooz ZST10 700](#zooz-zst10-700)
+- [Zooz ZST10 700 Z-Wave Stick](#zooz-zst10-700-z-wave-stick)
+- [Zooz ZST39 800 Long Range Z-Wave Stick](#zooz-zst39-800-long-range-z-wave-stick)
 
 For alternative download options, see [other downloads](#other-downloads).
 
-Missing a product? Let us know by [submitting an issue](https://github.com/kpine/zwave-js-server-docker/issues/new).
+Missing a product? Is a version out of date? Let us know by [submitting an issue](https://github.com/kpine/zwave-js-server-docker/issues/new).
 
 ## Aeotec Z-Stick 7 or Z-Pi 7
 
@@ -100,9 +118,9 @@ Latest version: **7.18.4**
 
 :warning: The RaZberry 7 controllers use custom firmware. Do not follow this guide or use any of the referenced firmware files. Visit [UZB/RaZberry Firmwares](https://z-wave.me/support/uzbrazberry-firmwares/) for firmware and support.
 
-## Zooz ZST10 700
+## Zooz ZST10 700 Z-Wave Stick
 
-The Zooz ZST10 700 controller is a BRD4202A radio board (ZGM130S module).
+The Zooz ZST10 700 Z-Wave Stick controller is a BRD4202A radio board (ZGM130S module).
 
 See [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#) for the official Zooz update instructions.
 
@@ -113,6 +131,20 @@ Supported version: **7.18.1**
 Don't forget to unzip the download, which contains the actual `gbl` file.
 
 *MD5 checksum:* `03b6939d350b14289ce7fdee250cfeca`
+
+## Zooz ZST39 800 Long Range Z-Wave Stick
+
+The Zooz ZST39 800 Long Range Z-Wave Stick is an 800-series controller, with an unknown radio board (EFR32ZG23A chipset).
+
+This device uses a custom firmware, so you should not use any of the generic Silicon Labs firmware.
+
+The firmware file is not posted publicly. You must sign up for a [support account](https://www.support.getzooz.com/?login=1) and register your device. Once approved, you will have access to the [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) page where the firmware can be downloaded.
+
+Supported version: **7.18.3**
+
+- [Download](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) from Zooz
+
+*MD5 checksum:* `239008bb7111b323b29dcedbdcde372c`
 
 ## Other Downloads
 
