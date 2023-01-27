@@ -170,12 +170,11 @@ The easiest way to update the controller firmware is with [Z-Wave JS UI](https:/
 ## Z-Wave JS UI Update Method
 
 1. Navigate to the ZUI control panel UI.
-2. Expand the controller node panel.
-3. Select the "ADVANCED" button at the top of the node panel.
-4. Click the "UPDATE" button under "Firmware update OTW".
-5. Read the warning messages.
-6. Click "File" to open the file selector, and choose the firmware file you downloaded from a source above.
-7. Click "UPDATE" to start the OTW update. Progress will be displayed in the message box on the top right of the UI.
+2. Select "ACTIONS" in the top right, then Select "ADVANCED ACTIONS"
+3. Select the "UPDATE" button under "Firmware update OTW".
+4. Read the warning messages.
+5. Select "File" to open the file selector, and choose the firmware file you downloaded from a source above.
+6. Select "UPDATE" to start the OTW update. Progress will be displayed in the message box on the top right of the UI.
 
 ## Manual Update Methods
 
