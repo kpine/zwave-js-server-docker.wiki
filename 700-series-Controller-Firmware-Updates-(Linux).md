@@ -19,9 +19,10 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
   - [Zooz ZST39 800 Long Range Z-Wave Stick](#zooz-zst39-800-long-range-z-wave-stick)
   - [Other Downloads](#other-downloads)
 - [Firmware Update Instructions](#firmware-update-instructions)
-  - [Z-Wave JS UI Update Method](#z-wave-js-ui-update-method)
-  - [Manual Update Methods](#manual-update-methods)
-  - [Bootloader Update Process](#bootloader-update-process)
+  - [Z-Wave JS UI Update](#z-wave-js-ui-update)
+  - [Home Assistant Z-Wave Integration Update](#home-assistant-z-wave-integration-update)
+  - [Z-Wave JS Flash Utility Update](#z-wave-js-flash-utility-update)
+  - [Docker Flash Update](#docker-flash-update)
 
 # Disclaimer
 
@@ -165,11 +166,11 @@ Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/re
 
 # Firmware Update Instructions
 
-The easiest way to update the controller firmware is with [Z-Wave JS UI](https://zwave-js.github.io/zwave-js-ui/) (ZUI). This is new and unproven functionality (as of v8.8.0), so keep that in mind when you choose a method.
+There are several ways to update the controller firmware. Choose the method most convenient for you.
 
-## Z-Wave JS UI Update Method
+## Z-Wave JS UI Update
 
-:warning: Avoid ZUI until issue https://github.com/zwave-js/node-zwave-js/issues/5360 is fixed.
+You can use the controller OTW functionality of [Z-Wave JS UI](https://zwave-js.github.io/zwave-js-ui/) (version 8.8.2 or later).
 
 1. Navigate to the ZUI control panel UI.
 2. Select "ACTIONS" in the top right, then Select "ADVANCED ACTIONS"
@@ -178,130 +179,34 @@ The easiest way to update the controller firmware is with [Z-Wave JS UI](https:/
 5. Select "File" to open the file selector, and choose the firmware file you downloaded from a source above.
 6. Select "UPDATE" to start the OTW update. Progress will be displayed in the message box on the top right of the UI.
 
-## Manual Update Methods
+## Home Assistant Z-Wave Integration Update
 
-If you are not using Z-Wave JS UI, then choose one of the following manual methods:
+Not yet supported, but coming soon. Expect support hopefully by version 2023.3.
 
-1. [Docker](#docker-update-method)
-2. [Host](#host-update-method)
+## Z-Wave JS Flash Utility Update
 
-If you use Home Assistant OS (HAOS), see the [special instructions](#haos-instructions).
+Z-Wave JS provides a flash command line utility, [@zwave-js/flash](https://www.npmjs.com/package/@zwave-js/flash). It requires Node.js and NPM:
 
-Or skip directly to the [bootloader upload instructions](#bootloader-update-process).
-
-### Docker Update Method
-
-The [`kpine/zwave-js-server`](https://github.com/kpine/zwave-js-server-docker/pkgs/container/zwave-js-server) Docker image provides a configuration-free method to update the controller firmware.
-
-1. Download or copy the controller firmware file into the `/tmp/fw` directory on the host, or any other preferred location.
-
-2. Stop any running Z-Wave JS application so it doesn't interfere with the update process. Some users have reported that this step isn't necessary.
-
-3. Run the `update-firmware` command via Docker:
-
-   ```shell
-   docker pull ghcr.io/kpine/zwave-js-server:latest
-
-   docker run --rm -it \
-      --device /dev/ttyUSB0:/dev/zwave \
-      --volume /tmp/fw:/fw \
-      ghcr.io/kpine/zwave-js-server:latest \
-      update-firmware
-   ```
-
-4. Approximately 10 seconds after the container starts, the bootloader menu will display. After it is displayed, continue to the [bootloader update process](#bootloader-update-process) instructions.
-
-*Notes:*
-
-- The USB controller host device path must be mapped to `/dev/zwave` in the container (`--device /dev/ttyUSB0:/dev/zwave`).
-- The directory that contains the firmware file should be mapped to the `/fw` directory in the container (`--volume /tmp/fw:/fw`).
-- The `update-firmware` command uses minicom to connect to the controller's bootloader console
-- The `docker run` command must be interactive (`-it`) in order to interact with minicom and upload the firmware file.
-- The `--rm` argument deletes the container after the process is finished.
-
-### Host Update Method
-
-The update can be performed with a script on the controller host using locally installed minicom and lrzsz packages. The script requires Bash.
-
-1. Download the [firmware update script](https://github.com/kpine/zwave-js-server-docker/raw/d46d19f9088a11f739a35f30968c7c466d54445d/scripts/zfw-update.sh).
-
-   ```shell
-   curl -sLO https://github.com/kpine/zwave-js-server-docker/raw/d46d19f9088a11f739a35f30968c7c466d54445d/scripts/zfw-update.sh
-   ```
-
-1. Download or copy the controller firmware file to the `/tmp/fw` directory, or any other preferred location.
-
-1. Run the `zfw-update.sh` script with the appropriate options. Use `bash zfw-update.sh -h` for help.
-
-   ```shell
-   # update /dev/ttyUSB0 with upload path /tmp/fw
-   bash zfw-update.sh
-
-   # update /dev/ttyACM0 with upload path $HOME/fw
-   bash zfw-update.sh -d /dev/ttyACM0 -f $HOME/fw
-   ```
-
-1. Approximately 10 seconds after the script starts, the bootloader menu will display. After it is displayed, continue to the [bootloader update process](#bootloader-update-process) instructions.
-
-*Notes:*
-
-- `minicom` and `lrzsz` packags are required and must be installed first. For example:
-
-   Debian or Ubuntu:
-
-   ```shell
-   apt install -y minicom lrzsz
-   ```
-
-   Alpine:
-
-   ```shell
-   apk add minicom --no-cache && \
-   apk add lrzsz --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing
-   ```
-
-- The script must be run as the root user, or a regular user that has read/write access to the serial device (e.g. a member of the `dialout` group).
-- The script generates a minicom configuration file and saves it as `$HOME/.minirc.zwave`. This file is re-created everytime the script is run. minicom does not support non-file configurations, so it is required to use this file.
-- The xmodem binary (provided by lrzsz) is named differently depending on the OS. On Debian and Ubuntu it is called `sx`. On Alpine Linux and MacOS it is called `lsx`. The script attempts auto-detect one of these binaries and if not found, will report an error. In that case, be sure to install `lrzsz`, and provide one of `sx` or `lsx` in your `PATH`.
-
-### HAOS Instructions
-
-If you are using Home Assistant OS (HAOS) with one of the Z-Wave JS add-ons you will still be able to update the firmware. To do so requires installing the [SSH & Web Terminal](https://github.com/hassio-addons/addon-ssh) community add-on (not to be confused with the Core Terminal add-on). This add-on allows access to USB serial devices and installing packages, but in order to do these you must disable Protection mode.
-
-1. Install and configure the SSH & Web Terminal add-on
-1. Disable Protection mode
-1. Start the add-on
-1. SSH into the add-on or use the Web UI
-1. Stop the Core Z-Wave JS or community Z-Wave JS UI add-ons
-
-:warning: If you use the SSH & Terminal Web UI, be aware that it starts tmux. Tmux and minicom both use `CTRL-A` to send commands. If you are updating inside tmux, you must send `CTRL-A CTRL-A` to execute any minicom commands. When you SSH from an external client, tmux is not started.
-
-Once logged in, you should see your USB controller's device path, usually `/dev/ttyUSB0`. If not, you'll need to troubleshoot and determine why. Ensure protection mode is disabled.
-
-Go back to the [host update instructions](#host-update-method) to continue, the instructions are the same. Note that when the SSH add-on restarts, any file outside of the `/config` directory is lost. If you want the script or firmware files to persist, save them in `/config`.
-
-It is recommended to re-enable Protection mode once you are done with the update.
-
-*Notes:*
-
-- The update script automatically detects when it is running inside the community add-on and will silently install the necessary software (minicom and lrzsz)
-
-## Bootloader Update Process
-
-Once the bootloader menu is displayed it is time to upload the firmware file. If the menu is not visible, try pressing Enter a few times. The menu will look something like this:
-
-```text
-Gecko Bootloader v1.5.1
-1. upload gbl
-2. run
-3. ebl info
-BL >
+```shell
+npx -y @zwave-js/flash /dev/ttyUSB0 /path/to/fw/fw.gbl
 ```
 
-1. Press `1` to upload the firmware. The text `begin upload` will be printed followed by the character `C` repeatedly (`CCCC...`), which indicates that the controller is waiting for an upload. If you would like to abort the upload and return to the menu, press Enter.
+Use the `--verbose` command line option to see detailed logging.
 
-2. While the `C` character is being printed repeatedly, press `CTRL-A s` to open the file upload dialog. Select `xmodem` and press Enter. Navigate the file selector so that firmware file is highlighted and select it with Spacebar, then press Enter to upload.
+:warning: Be sure to stop any other Z-Wave JS applications prior to running the above. Otherwise, the update can fail and the controller will be hung at the bootloader.
 
-3. When the upload finishes, Press `2` in the bootloader menu to run the new firmware. Some garbage characters will appear, meaning the firmware is running. Exit minicom with `CTRL-A q` and select `Yes` to exit.
+## Docker Flash Update
 
-4. Start your Z-Wave JS application. Confirm the controller firmware version has changed to the expected version, either in the application UI or driver logs.
+The [`kpine/zwave-js-server`](https://github.com/kpine/zwave-js-server-docker/pkgs/container/zwave-js-server) Docker image includes the above Z-Wave JS flash utility:
+
+```shell
+docker run --rm -it \
+  --device /dev/ttyUSB0:/dev/zwave \
+  --volume /path/to/fw:/fw \
+  ghcr.io/kpine/zwave-js-server:latest \
+  flash /fw/fw.gbl
+```
+
+Use the `--verbose` command line option to see detailed logging.
+
+:warning: Be sure to stop any other Z-Wave JS applications prior to running the above. Otherwise, the update can fail and the controller will be hung at the bootloader.
