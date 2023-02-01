@@ -32,9 +32,7 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 The latest certified release is **7.18.4** via the [Gecko SDK v4.1.4](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.4). Not all manufacturers support the latest version.
 
-Most controllers use the stock firmware images distributed by Silicon Labs via the Gecko SDK, and vendors may distribute these identical files on their own websites. The Gecko SDK firmware may be newer than what some vendors officially provide, and in many cases you can just install these newer versions without issue. However, contact your vendor's support before installing an unsupported version from a newer Gecko SDK, there may be reasons why they haven't updated to the latest.
-
-Some controllers use custom firmware that is not the same as the Gecko SDK firmware. Be sure to confirm whether your device uses a custom firmware or not before downloading and installing files from other sources.
+Some vendors use the same firmware files included with the Gecko SDK, but this is not guaranteed. Do not assume that you can install a Gecko SDK firmware on your device. Contact your vendor's support before installing an unsupported version from a newer Gecko SDK, as there may be reasons why they haven't updated to the latest or they may be using their own custom firmware.
 
 We recommend always using the vendor provided files and versions to reduce the risk of bricking your controller. Use other versions and files at your own risk.
 
@@ -45,10 +43,10 @@ The following are the officially supported firmware versions and download links 
 | Aeotec Z-Stick 7<br>Aeotec Z-Pi 7 | 7.18.1 | [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6161386743) | `abbc9a40ab1eaaef0b3cc4fa1daed366` |
 | HomeSeer SmartStick+ G3 | 7.18.2 | [Download](https://homeseer.com/updates4/zwave_ncp_serial_api_controller_BRD4202A_7_18_2.gbl) | `a39fe3dbe638e1d021c2049d9f450e4a` |
 | Silicon Labs UZB-7 (SLUSB001A) | 7.18.4 | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) | `243e8f3b99ee636c893694fbb6291dac` |
-| Zooz ZST10 700 Z-Wave Stick | 7.18.1 | [Download](https://www.getzooz.com/firmware/ZST10_700_7_18_1_US.zip) | `03b6939d350b14289ce7fdee250cfeca` |
+| Zooz ZST10 700 Z-Wave Stick | 7.18.3 | [Download](https://www.getzooz.com/firmware/ZST10_700_7_18_3_US.zip) | `0518a72f97eef268820fe41299d1b118` |
 | Zooz ZST39 800 Long Range Z-Wave Stick | 7.18.3 | [Download](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) | `239008bb7111b323b29dcedbdcde372c` |
 
-Before flashing any firmware, verify the checksum of the downloaded file with the `md5sum` utility and compare with the values listed here.
+Before flashing any firmware, verify the checksum of the downloaded file with the `md5sum` utility and compare with the values listed here. If the values do not match, try downloading again or submit an issue.
 
 For further details, select your product:
 
@@ -125,13 +123,13 @@ The Zooz ZST10 700 Z-Wave Stick controller is a BRD4202A radio board (ZGM130S mo
 
 See [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#) for the official Zooz update instructions.
 
-Supported version: **7.18.1**
+Supported version: **7.18.3**
 
-- [Download](https://www.getzooz.com/firmware/ZST10_700_7_18_1_US.zip) from Zooz
+- [Download](https://www.getzooz.com/firmware/ZST10_700_7_18_3_US.zip) from Zooz
 
 Don't forget to unzip the download, which contains the actual `gbl` file.
 
-*MD5 checksum:* `03b6939d350b14289ce7fdee250cfeca`
+*MD5 checksum:* `0518a72f97eef268820fe41299d1b118`
 
 ## Zooz ZST39 800 Long Range Z-Wave Stick
 
