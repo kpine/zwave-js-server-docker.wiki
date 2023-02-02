@@ -30,7 +30,7 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 # Firmware Downloads
 
-The latest certified release is **7.18.4** via the [Gecko SDK v4.1.4](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.4). Not all manufacturers support the latest version.
+The latest certified release is **7.19.1** via the [Gecko SDK v4.2.1](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.1). Not all manufacturers support the latest version.
 
 Some vendors use the same firmware files included with the Gecko SDK, but this is not guaranteed. Do not assume that you can install a Gecko SDK firmware on your device. Contact your vendor's support before installing an unsupported version from a newer Gecko SDK, as there may be reasons why they haven't updated to the latest or they may be using their own custom firmware.
 
@@ -42,7 +42,7 @@ The following are the officially supported firmware versions and download links 
 |---|---|---|---|
 | Aeotec Z-Stick 7<br>Aeotec Z-Pi 7 | 7.18.1 | [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6161386743) | `abbc9a40ab1eaaef0b3cc4fa1daed366` |
 | HomeSeer SmartStick+ G3 | 7.18.2 | [Download](https://homeseer.com/updates4/zwave_ncp_serial_api_controller_BRD4202A_7_18_2.gbl) | `a39fe3dbe638e1d021c2049d9f450e4a` |
-| Silicon Labs UZB-7 (SLUSB001A) | 7.18.4 | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) | `243e8f3b99ee636c893694fbb6291dac` |
+| Silicon Labs UZB-7 (SLUSB001A) | 7.19.1 | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) | `f0627b0aa8e3103a00e92ed3cb0d00d4` |
 | Zooz ZST10 700 Z-Wave Stick | 7.18.3 | [Download](https://www.getzooz.com/firmware/ZST10_700_7_18_3_US.zip) | `0518a72f97eef268820fe41299d1b118` |
 | Zooz ZST39 800 Long Range Z-Wave Stick | 7.18.3 | [Download](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) | `239008bb7111b323b29dcedbdcde372c` |
 
@@ -107,11 +107,11 @@ The UZB-7 controller is a BRD4206A radio board (EFR32ZG14 chipset).
 
 See [Z-Wave 700: OTW of Controller](https://community.silabs.com/s/article/z-wave-700-otw-of-controller) or [Z-Wave 700: Programming UZB7 Controller Stick](https://community.silabs.com/s/article/z-wave-700-programming-uzb7-controller-stick) for official Silicon Labs update instructions. As this is a developer reference board with no official support, the latest version of firmware is listed.
 
-Latest version: **7.18.4**
+Latest version: **7.19.1**
 
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) from Silicon Labs
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) from Silicon Labs
 
-*MD5 checksum:* `243e8f3b99ee636c893694fbb6291dac`
+*MD5 checksum:* `f0627b0aa8e3103a00e92ed3cb0d00d4`
 
 ## Z-Wave.Me RaZberry 7
 
@@ -147,20 +147,9 @@ Supported version: **7.18.3**
 
 ## Other Downloads
 
-### By Radio Board
-
-If you know your device's radio board identifier you can download the file directory from Silicon Labs on GitHub, from the [gbl directory](https://github.com/SiliconLabs/gecko_sdk/tree/v4.1.4/protocol/z-wave/Apps/bin/gbl). Use the file filter and filter by string `zwave_ncp_serial_api_controller_.gbl`. Do not use the files ending in `v255`, these are for developer testing purposes only.
-
-With the 7.18 SDK, firmware files are no longer designated by chipset or module identifiers. Instead, the files are specific to radio boards. There are a variety of chipsets and radio boards a manufacturer can choose from. Verify with the vendor of your controller which radio board and firmware file is the correct one.
-
-Latest firmware downloads for common board IDs:
-
-- [BRD4202A](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4202A.gbl) - *MD5 checksum:* `a9bde521d27c065f7a867b7ff94b0c05`
-- [BRD4206A](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) - *MD5 checksum:* `243e8f3b99ee636c893694fbb6291dac`
-
 ### Zip Archive Download
 
-Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.1.4/demo-applications.zip) archive for all of the firmware files.
+Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.2.1/demo-applications.zip) archive for all of the firmware files.
 
 # Firmware Update Instructions
 
