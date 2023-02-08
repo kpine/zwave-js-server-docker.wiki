@@ -38,13 +38,15 @@ We recommend always using the vendor provided files and versions to reduce the r
 
 The following are the officially supported firmware versions and download links for well known controllers:
 
+<!-- markdownlint-disable MD033 -->
 | Products | Version | Download URL | md5sum |
 |---|---|---|---|
-| Aeotec Z-Stick 7<br>Aeotec Z-Pi 7 | 7.18.1 | [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6161386743) | `abbc9a40ab1eaaef0b3cc4fa1daed366` |
+| Aeotec Z-Stick 7<br>Aeotec Z-Pi 7 | 7.17.2 | [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6161386743) for US Region | `d88e9e94d3df62c0c4d5c591fd88f5b6` |
 | HomeSeer SmartStick+ G3 | 7.18.2 | [Download](https://homeseer.com/updates4/zwave_ncp_serial_api_controller_BRD4202A_7_18_2.gbl) | `a39fe3dbe638e1d021c2049d9f450e4a` |
 | Silicon Labs UZB-7 (SLUSB001A) | 7.19.1 | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) | `f0627b0aa8e3103a00e92ed3cb0d00d4` |
 | Zooz ZST10 700 Z-Wave Stick | 7.18.3 | [Download](https://www.getzooz.com/firmware/ZST10_700_7_18_3_US.zip) | `0518a72f97eef268820fe41299d1b118` |
 | Zooz ZST39 800 Long Range Z-Wave Stick | 7.18.3 | [Download](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) | `239008bb7111b323b29dcedbdcde372c` |
+<!-- markdownlint-enable MD033 -->
 
 Before flashing any firmware, verify the checksum of the downloaded file with the `md5sum` utility and compare with the values listed here. If the values do not match, try downloading again or submit an issue.
 
@@ -69,11 +71,17 @@ The Z-Stick 7 and Z-Pi 7 controllers are a BRD4206A radio board (EFR32ZG14 chips
 
 See [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutions/articles/6000252296-update-z-stick-7-with-windows) or [Update Z-Stick 7 with Raspian OS / RPi](https://aeotec.freshdesk.com/support/solutions/articles/6000252997-update-z-stick-7-through-raspian-os) for the official Aeotec update instructions.
 
-Supported version: **7.18.1**
+:warning: Aeotec previously support 7.19.1 and 7.18.1, but have reverted to 7.17.2 as of Feb. 8, 2023.
 
-- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6161386743) from Aeotec
+Supported version: **7.17.2**
 
-*MD5 checksum:* `abbc9a40ab1eaaef0b3cc4fa1daed366`
+- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6171738382) US Region from Aeotec
+- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6171738384) EU Region from Aeotec
+- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6171738383) AU Region from Aeotec
+
+*MD5 checksum* (US): `d88e9e94d3df62c0c4d5c591fd88f5b6`
+*MD5 checksum* (EU): `46ce88e5e61db37b9e96d906dcbc48a8`
+*MD5 checksum* (AU): `f9d8a329bac75a4680105fbab4003a2f`
 
 ## Everspring SA370
 
