@@ -36,21 +36,9 @@ Some vendors use the same firmware files included with the Gecko SDK, but this i
 
 We recommend always using the vendor provided files and versions to reduce the risk of bricking your controller. Use other versions and files at your own risk.
 
-The following are the officially supported firmware versions and download links for well known controllers:
+Before flashing any firmware, verify the checksum of the downloaded file with the `md5sum` utility and compare with the values listed. If the values do not match, try downloading again or submit an issue.
 
-<!-- markdownlint-disable MD033 -->
-| Products | Version | Download URL | md5sum |
-|---|---|---|---|
-| Aeotec Z-Stick 7<br>Aeotec Z-Pi 7 | 7.17.2 | [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6161386743) for US Region | `d88e9e94d3df62c0c4d5c591fd88f5b6` |
-| HomeSeer SmartStick+ G3 | 7.18.2 | [Download](https://homeseer.com/updates4/zwave_ncp_serial_api_controller_BRD4202A_7_18_2.gbl) | `a39fe3dbe638e1d021c2049d9f450e4a` |
-| Silicon Labs UZB-7 (SLUSB001A) | 7.19.1 | [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) | `f0627b0aa8e3103a00e92ed3cb0d00d4` |
-| Zooz ZST10 700 Z-Wave Stick | 7.18.3 | [Download](https://www.getzooz.com/firmware/ZST10_700_7_18_3_US.zip) | `0518a72f97eef268820fe41299d1b118` |
-| Zooz ZST39 800 Long Range Z-Wave Stick | 7.18.3 | [Download](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) | `239008bb7111b323b29dcedbdcde372c` |
-<!-- markdownlint-enable MD033 -->
-
-Before flashing any firmware, verify the checksum of the downloaded file with the `md5sum` utility and compare with the values listed here. If the values do not match, try downloading again or submit an issue.
-
-For further details, select your product:
+Select a product:
 
 <!-- no toc -->
 - [Aeotec Z-Stick 7 or Z-Pi 7](#aeotec-z-stick-7-or-z-pi-7)
@@ -67,21 +55,20 @@ Missing a product? Is a version out of date? Let us know by [submitting an issue
 
 ## Aeotec Z-Stick 7 or Z-Pi 7
 
-The Z-Stick 7 and Z-Pi 7 controllers are a BRD4206A radio board (EFR32ZG14 chipset).
+The Z-Stick 7 and Z-Pi 7 controllers are based on the EFR32ZG14 chipset.
 
 See [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutions/articles/6000252296-update-z-stick-7-with-windows) or [Update Z-Stick 7 with Raspian OS / RPi](https://aeotec.freshdesk.com/support/solutions/articles/6000252997-update-z-stick-7-through-raspian-os) for the official Aeotec update instructions.
 
-:warning: Aeotec previously support 7.19.1 and 7.18.1, but have reverted to 7.17.2 as of Feb. 8, 2023.
+:warning: Aeotec previously supported 7.19.1 and 7.18.1, but have reverted to 7.17.2 as of Feb. 8, 2023.
 
 Supported version: **7.17.2**
 
-- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6171738382) US Region from Aeotec
-- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6171738384) EU Region from Aeotec
-- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6171738383) AU Region from Aeotec
-
-*MD5 checksum* (US): `d88e9e94d3df62c0c4d5c591fd88f5b6`
-*MD5 checksum* (EU): `46ce88e5e61db37b9e96d906dcbc48a8`
-*MD5 checksum* (AU): `f9d8a329bac75a4680105fbab4003a2f`
+- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6171738382) US Region
+  - *MD5 checksum*: `d88e9e94d3df62c0c4d5c591fd88f5b6`
+- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6171738384) EU Region
+  - *MD5 checksum*: `46ce88e5e61db37b9e96d906dcbc48a8`
+- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6171738383) AU Region
+  - *MD5 checksum*: `f9d8a329bac75a4680105fbab4003a2f`
 
 ## Everspring SA370
 
@@ -89,7 +76,7 @@ The Everspring SA370 controller uses a ZGM130S module. There are currently no of
 
 Known working version: **7.17.2**
 
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) from Silicon Labs
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl)
 
 *MD5 checksum:* `6cc0961168d209221869bdfd64d5a138`
 
@@ -97,13 +84,13 @@ This device may use the same files as the HomeSeer SmartStick+ G3 and Zooz ZST10
 
 ## HomeSeer SmartStick+ G3
 
-The SmartStick+ G3 controller is a BRD4202A radio board (ZGM130S module).
+The SmartStick+ G3 controller is based on the ZGM130S module.
 
 See [Updating SmartStick+ Firmware](https://docs.homeseer.com/products/interfaces/smartstick+/updating-smartstick+-firmware) for the official HomeSeer update instructions. The latest versions are always available at [Firmware Downloads](https://homeseer.com/current-downloads/).
 
 Supported version: **7.18.2**
 
-- [Download](https://homeseer.com/updates4/zwave_ncp_serial_api_controller_BRD4202A_7_18_2.gbl) from HomeSeer
+- [Download](https://homeseer.com/updates4/zwave_ncp_serial_api_controller_BRD4202A_7_18_2.gbl)
 
 *MD5 checksum:* `a39fe3dbe638e1d021c2049d9f450e4a`
 
@@ -111,15 +98,21 @@ A bundle containing the latest firmware file and the PC Controller software is a
 
 ## Silicon Labs UZB-7 (SLUSB001A)
 
-The UZB-7 controller is a BRD4206A radio board (EFR32ZG14 chipset).
+The UZB-7 controller is based on the EFR32ZG14 chipset.
 
 See [Z-Wave 700: OTW of Controller](https://community.silabs.com/s/article/z-wave-700-otw-of-controller) or [Z-Wave 700: Programming UZB7 Controller Stick](https://community.silabs.com/s/article/z-wave-700-programming-uzb7-controller-stick) for official Silicon Labs update instructions. As this is a developer reference board with no official support, the latest GA version of firmware is always listed. New versions of firmware may introduce new bugs, so take care if you are using this in a production system, and consider waiting until the firmware is vetted by others.
 
+The firmware file to install depends on your requirements:
+
+- BRD4201A: +14dBm, with SAW filters
+- BRD4206A: +14dBm, Z-Wave Long Range
+
 Latest version: **7.19.1**
 
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) from Silicon Labs
-
-*MD5 checksum:* `f0627b0aa8e3103a00e92ed3cb0d00d4`
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A
+  - *MD5 checksum:* `93f58360aec3e76b6c953e37c97e7b38`
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A
+  - *MD5 checksum:* `f0627b0aa8e3103a00e92ed3cb0d00d4`
 
 ## Z-Wave.Me RaZberry 7
 
@@ -127,21 +120,20 @@ Latest version: **7.19.1**
 
 ## Zooz ZST10 700 Z-Wave Stick
 
-The Zooz ZST10 700 Z-Wave Stick controller is a BRD4202A radio board (ZGM130S module).
+The Zooz ZST10 700 Z-Wave Stick controller is  is based on the ZGM130S module.
 
 See [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#) for the official Zooz update instructions.
 
 Supported version: **7.18.3**
 
-- [Download](https://www.getzooz.com/firmware/ZST10_700_7_18_3_US.zip) from Zooz
+- [Download](https://www.getzooz.com/firmware/ZST10_700_7_18_3_US.zip)
+  - *MD5 checksum:* `0518a72f97eef268820fe41299d1b118`
 
 Don't forget to unzip the download, which contains the actual `gbl` file.
 
-*MD5 checksum:* `0518a72f97eef268820fe41299d1b118`
-
 ## Zooz ZST39 800 Long Range Z-Wave Stick
 
-The Zooz ZST39 800 Long Range Z-Wave Stick is an 800-series controller, with an unknown radio board (EFR32ZG23A chipset).
+The Zooz ZST39 800 Long Range Z-Wave Stick is an 800-series controller based on the EFR32ZG23A chipset.
 
 This device uses a custom firmware, so you should not use any of the generic Silicon Labs firmware.
 
@@ -149,9 +141,8 @@ The firmware file is not posted publicly. You must sign up for a [support accoun
 
 Supported version: **7.18.3**
 
-- [Download](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) from Zooz
-
-*MD5 checksum:* `239008bb7111b323b29dcedbdcde372c`
+- [Download](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/)
+  - *MD5 checksum:* `239008bb7111b323b29dcedbdcde372c`
 
 ## Other Downloads
 
