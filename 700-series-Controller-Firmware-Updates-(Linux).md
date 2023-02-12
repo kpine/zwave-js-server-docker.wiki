@@ -26,7 +26,7 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 # Disclaimer
 
-:warning: While much effort has been made to provide accurate and up-to-date information and instructions, use this guide at your own risk. No warranty is implied nor will the author be liable for any damages arising from the use of this guide.
+:warning: While much effort has been made to provide accurate and up-to-date information and instructions, the information here may become out-of-date or contain mistakes. We provide this information on an "as-is" basis and make no warranty regarding any information provided on or through it, and disclaim liability for damages resulting from using it. See [License](https://github.com/kpine/zwave-js-server-docker/blob/main/LICENSE) for details.
 
 # Firmware Downloads
 
