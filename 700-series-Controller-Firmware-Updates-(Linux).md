@@ -167,7 +167,14 @@ You can use the controller OTW functionality of [Z-Wave JS UI](https://zwave-js.
 
 ## Home Assistant Z-Wave Integration Update
 
-Not yet supported, but coming soon. Expect support hopefully by version 2023.3.
+You can use the device update functionality provided by the [Z-Wave integration](https://www.home-assistant.io/integrations/zwave_js/) in Home Assistant (version 2023.3 or later).
+
+1. Navigate to Settings -> Devices & Services -> Devices
+2. Select your Z-Wave controller Device
+3. Select "UPDATE" in the Device info panel.
+4. Select "YES" if you agree to the warning prompt.
+5. Select the "Upload Firmware" field to open the file selector, and choose the firmware file you downloaded from a source above.
+6. Select "BEGIN FIRMWARE UPDATE" to start the OTW update. Progress will be displayed in the dialog.
 
 ## Z-Wave JS Flash Utility Update
 
