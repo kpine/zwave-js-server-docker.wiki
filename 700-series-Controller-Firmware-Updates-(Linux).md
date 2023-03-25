@@ -155,11 +155,12 @@ There are several ways to update the controller firmware. Choose the method most
 You can use the controller OTW functionality of [Z-Wave JS UI](https://zwave-js.github.io/zwave-js-ui/) (version 8.8.2 or later).
 
 1. Navigate to the ZUI control panel UI.
-2. Select "ACTIONS" in the top right, then Select "ADVANCED ACTIONS"
-3. Select the "UPDATE" button under "Firmware update OTW".
-4. Read the warning messages.
-5. Select "File" to open the file selector, and choose the firmware file you downloaded from a source above.
-6. Select "UPDATE" to start the OTW update. Progress will be displayed in the message box on the top right of the UI.
+2. Select the blue FAB (floating action button), which is a floating round plus sign at the buttom of the screen.
+3. Select the "Advanced Actions" button, which looks like a magic wand.
+4. Select "Update" under "Firmware update OTW"
+5. Read the warning message.
+6. Select "File" to open the file selector, and choose the firmware file you downloaded from a source above.
+7. Select "UPDATE" to start the OTW update. Progress will be displayed in the message box on the top right of the UI.
 
 ## Home Assistant Z-Wave Integration Update
 
