@@ -83,7 +83,7 @@ This device may use the same files as the HomeSeer SmartStick+ G3 and Zooz ZST10
 
 The SmartStick+ G3 controller is based on the ZGM130S module.
 
-See [Updating SmartStick+ Firmware](https://docs.homeseer.com/products/interfaces/smartstick+/updating-smartstick+-firmware) for the official HomeSeer update instructions. The latest versions are always available at [Firmware Downloads](https://homeseer.com/current-downloads/).
+See [Updating SmartStick+ Firmware (7.18.2)](https://docs.homeseer.com/products/interfaces/smartstick+/updating-smartstick+-firmware-7-18-2) for the official HomeSeer update instructions. The latest versions are always available at [Firmware Downloads](https://homeseer.com/current-downloads/).
 
 Supported version: **7.18.2**
 
