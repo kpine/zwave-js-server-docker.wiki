@@ -57,18 +57,16 @@ Missing a product? Is a version out of date? Let us know by [submitting an issue
 
 The Z-Stick 7 and Z-Pi 7 controllers are based on the EFR32ZG14 chipset.
 
-See [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutions/articles/6000252296-update-z-stick-7-with-windows) or [Update Z-Stick 7 with Raspian OS / RPi](https://aeotec.freshdesk.com/support/solutions/articles/6000252997-update-z-stick-7-through-raspian-os) for the official Aeotec update instructions.
+Official Aeotec update instructions:
 
-:warning: Aeotec previously supported 7.19.1 and 7.18.1, but have reverted to 7.17.2 as of Feb. 8, 2023.
+- [Update Z-Stick 7 with Z-Wave JS UI](https://aeotec.freshdesk.com/support/solutions/articles/6000263744-update-z-stick-7-with-z-wavejs-ui)
+- [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutions/articles/6000252296-update-z-stick-7-with-windows)
+- [Update Z-Stick 7 with Raspian OS / RPi](https://aeotec.freshdesk.com/support/solutions/articles/6000252997-update-z-stick-7-through-raspian-os)
 
-Supported version: **7.17.2**
+Supported version: **7.19.2**
 
-- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6171738382) US Region
-  - *MD5 checksum*: `d88e9e94d3df62c0c4d5c591fd88f5b6`
-- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6171738384) EU Region
-  - *MD5 checksum*: `46ce88e5e61db37b9e96d906dcbc48a8`
-- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6171738383) AU Region
-  - *MD5 checksum*: `f9d8a329bac75a4680105fbab4003a2f`
+- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6174117156)
+  - *MD5 checksum*: `c1debfb4682b6ee48dbb0573bc0e189a`
 
 ## Everspring SA370
 
@@ -77,8 +75,7 @@ The Everspring SA370 controller uses a ZGM130S module. There are currently no of
 Known working version: **7.17.2**
 
 - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl)
-
-*MD5 checksum:* `6cc0961168d209221869bdfd64d5a138`
+  - *MD5 checksum:* `6cc0961168d209221869bdfd64d5a138`
 
 This device may use the same files as the HomeSeer SmartStick+ G3 and Zooz ZST10 700 since it shares the same Z-Wave module. *Use those files at your own risk!*
 
@@ -91,8 +88,7 @@ See [Updating SmartStick+ Firmware](https://docs.homeseer.com/products/interface
 Supported version: **7.18.2**
 
 - [Download](https://homeseer.com/updates4/zwave_ncp_serial_api_controller_BRD4202A_7_18_2.gbl)
-
-*MD5 checksum:* `a39fe3dbe638e1d021c2049d9f450e4a`
+  - *MD5 checksum:* `a39fe3dbe638e1d021c2049d9f450e4a`
 
 A bundle containing the latest firmware file and the PC Controller software is also available for [download](https://homeseer.com/updates4/PC-Controller-SmartStick-G3.zip). This is an easy alternative if a Windows PC is available.
 
