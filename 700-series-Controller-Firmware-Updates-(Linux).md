@@ -135,7 +135,7 @@ This device uses a custom firmware, so you should not use any of the generic Sil
 
 The firmware file is not posted publicly. You must sign up for a [support account](https://www.support.getzooz.com/?login=1) and register your device. Once approved, you will have access to the [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) page where the firmware can be downloaded.
 
-Supported version: **7.18.3**
+Supported version: **1.04 (SDK 7.18.3)**
 
 - [Download](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/)
   - *MD5 checksum:* `239008bb7111b323b29dcedbdcde372c`
