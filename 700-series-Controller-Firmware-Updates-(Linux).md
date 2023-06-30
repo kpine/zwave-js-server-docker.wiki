@@ -30,7 +30,7 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 # Firmware Downloads
 
-The latest certified release is **7.19.2** via the [Gecko SDK v4.2.2](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.2). Not all manufacturers support the latest version.
+The latest certified releases are **7.19.3** ([Gecko SDK v4.2.3](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.3)) and **7.18.6** ([Gecko SDK v4.1.5](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.5)). Not all manufacturers support the latest versions.
 
 Some vendors use the same firmware files included with the Gecko SDK, but this is not guaranteed. Do not assume that you can install a Gecko SDK firmware on your device. Contact your vendor's support before installing an unsupported version from a newer Gecko SDK, as there may be reasons why they haven't updated to the latest or they may be using their own custom firmware.
 
@@ -103,12 +103,12 @@ The firmware file to install depends on your requirements:
 - BRD4201A: +14dBm, with SAW filters
 - BRD4206A: +14dBm, Z-Wave Long Range
 
-Latest version: **7.19.2**
+Latest version: **7.19.3**
 
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.2/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A
-  - *MD5 checksum:* `99d6e6cac35c28102b41e284404693a2`
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.2/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A
-  - *MD5 checksum:* `c1debfb4682b6ee48dbb0573bc0e189a`
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A
+  - *MD5 checksum:* `e33e07d03cd206afd7af1180a7f2a08b`
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A
+  - *MD5 checksum:* `4737067cde218cba9a8dac4f01fbdb20`
 
 ## Z-Wave.Me RaZberry 7
 
@@ -144,7 +144,7 @@ Supported version: **1.04 (SDK 7.18.3)**
 
 ### Zip Archive Download
 
-Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.2.2/demo-applications.zip) archive for all of the firmware files.
+Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.2.3/demo-applications.zip) archive for all of the firmware files.
 
 # Firmware Update Instructions
 
