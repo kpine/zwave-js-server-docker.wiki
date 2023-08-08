@@ -30,13 +30,19 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 # Firmware Downloads
 
-The latest certified releases are **7.19.3** ([Gecko SDK v4.2.3](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.3)) and **7.18.6** ([Gecko SDK v4.1.5](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.5)). Not all manufacturers support the latest versions.
+There are multiple certified releases being maintained at this time. The latest of these are:
 
-Some vendors use the same firmware files included with the Gecko SDK, but this is not guaranteed. Do not assume that you can install a Gecko SDK firmware on your device. Contact your vendor's support before installing an unsupported version from a newer Gecko SDK, as there may be reasons why they haven't updated to the latest or they may be using their own custom firmware.
+- **7.20.1** based on [Gecko SDK v4.3.1](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.3.1)
+- **7.19.3** based on [Gecko SDK v4.2.3](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.3)
+- **7.18.6** based on [Gecko SDK v4.1.5](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.5)
+
+:warning: Downgrading versions is not possible. For example, if you update to a 7.20 version you cannot later downgrade to 7.19 or 7.18, etc.
+
+:warning: Not all vendors support the latest versions. Some vendors use the same firmware files included with the Gecko SDK, but this is not guaranteed. Do not assume that you can install a Gecko SDK firmware on your device. Contact your vendor's support before installing an unsupported version from a newer Gecko SDK, as there may be reasons why they haven't updated to the latest or they may be using their own custom firmware.
 
 We recommend always using the vendor provided files and versions to reduce the risk of bricking your controller. Use other versions and files at your own risk.
 
-Before flashing any firmware, verify the checksum of the downloaded file with the `md5sum` utility and compare with the values listed. If the values do not match, try downloading again or submit an issue.
+Before flashing any firmware, verify the checksum of the downloaded file with the `md5sum` utility and compare with the values listed. If the values do not match, try downloading again or submit an issue if you believe there is a problem with the checksums listed.
 
 Select a product:
 
@@ -103,12 +109,23 @@ The firmware file to install depends on your requirements:
 - BRD4201A: +14dBm, with SAW filters
 - BRD4206A: +14dBm, Z-Wave Long Range
 
-Latest version: **7.19.3**
+Latest versions:
 
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A
-  - *MD5 checksum:* `e33e07d03cd206afd7af1180a7f2a08b`
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A
-  - *MD5 checksum:* `4737067cde218cba9a8dac4f01fbdb20`
+- **7.20.1**
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A
+    - *MD5 checksum:* `0bd996e1540dc3fd8ddcc183a45e1bf6`
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A
+    - *MD5 checksum:* `972b02dbb8232cff2f499d52e9e27a2e`
+- **7.19.3**
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A
+    - *MD5 checksum:* `e33e07d03cd206afd7af1180a7f2a08b`
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A
+    - *MD5 checksum:* `4737067cde218cba9a8dac4f01fbdb20`
+- **7.18.6**
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A
+    - *MD5 checksum:* `677e8fc31e84a538541899e6cf0cbaa5`
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A
+    - *MD5 checksum:* `0e0a6606e9bb01339e256293dc3130a1`
 
 ## Z-Wave.Me RaZberry 7
 
