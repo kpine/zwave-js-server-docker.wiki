@@ -71,8 +71,7 @@ Official Aeotec update instructions:
 
 Supported version: **7.19.2**
 
-- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6174117156)
-  - *MD5 checksum*: `c1debfb4682b6ee48dbb0573bc0e189a`
+- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6174117156) - *MD5 checksum*: `c1debfb4682b6ee48dbb0573bc0e189a`
 
 ## Everspring SA370
 
@@ -80,8 +79,7 @@ The Everspring SA370 controller uses a ZGM130S module. There are currently no of
 
 Known working version: **7.17.2**
 
-- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl)
-  - *MD5 checksum:* `6cc0961168d209221869bdfd64d5a138`
+- [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl) - *MD5 checksum:* `6cc0961168d209221869bdfd64d5a138`
 
 This device may use the same files as the HomeSeer SmartStick+ G3 and Zooz ZST10 700 since it shares the same Z-Wave module. *Use those files at your own risk!*
 
@@ -93,8 +91,7 @@ See [Updating Z-Wave Firmware for SmartStick+ or Z-NET](https://docs.homeseer.co
 
 Supported version: **7.18.2**
 
-- [Download](https://homeseer.com/updates4/zwave_ncp_serial_api_controller_BRD4202A_7_18_2.gbl)
-  - *MD5 checksum:* `a39fe3dbe638e1d021c2049d9f450e4a`
+- [Download](https://homeseer.com/updates4/zwave_ncp_serial_api_controller_BRD4202A_7_18_2.gbl) - *MD5 checksum:* `a39fe3dbe638e1d021c2049d9f450e4a`
 
 A bundle containing the latest firmware file and the PC Controller software is also available for [download](https://homeseer.com/updates4/PC-Controller-SmartStick-G3.zip). This is an easy alternative if a Windows PC is available.
 
@@ -112,20 +109,14 @@ The firmware file to install depends on your requirements:
 Latest versions:
 
 - **7.20.1**
-  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A
-    - *MD5 checksum:* `0bd996e1540dc3fd8ddcc183a45e1bf6`
-  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A
-    - *MD5 checksum:* `972b02dbb8232cff2f499d52e9e27a2e`
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A - *MD5 checksum:* `0bd996e1540dc3fd8ddcc183a45e1bf6`
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A - *MD5 checksum:* `972b02dbb8232cff2f499d52e9e27a2e`
 - **7.19.3**
-  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A
-    - *MD5 checksum:* `e33e07d03cd206afd7af1180a7f2a08b`
-  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A
-    - *MD5 checksum:* `4737067cde218cba9a8dac4f01fbdb20`
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A - *MD5 checksum:* `e33e07d03cd206afd7af1180a7f2a08b`
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A - *MD5 checksum:* `4737067cde218cba9a8dac4f01fbdb20`
 - **7.18.6**
-  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A
-    - *MD5 checksum:* `677e8fc31e84a538541899e6cf0cbaa5`
-  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A
-    - *MD5 checksum:* `0e0a6606e9bb01339e256293dc3130a1`
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A - *MD5 checksum:* `677e8fc31e84a538541899e6cf0cbaa5`
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A - *MD5 checksum:* `0e0a6606e9bb01339e256293dc3130a1`
 
 ## Z-Wave.Me RaZberry 7
 
@@ -139,8 +130,7 @@ See [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https
 
 Supported version: **7.18.3**
 
-- [Download](https://www.getzooz.com/firmware/ZST10_700_7_18_3_US.zip)
-  - *MD5 checksum:* `0518a72f97eef268820fe41299d1b118`
+- [Download](https://www.getzooz.com/firmware/ZST10_700_7_18_3_US.zip) - *MD5 checksum:* `0518a72f97eef268820fe41299d1b118`
 
 Don't forget to unzip the download, which contains the actual `gbl` file.
 
@@ -154,8 +144,7 @@ The firmware file is not posted publicly. You must sign up for a [support accoun
 
 Supported version: **1.04 (SDK 7.18.3)**
 
-- [Download](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/)
-  - *MD5 checksum:* `239008bb7111b323b29dcedbdcde372c`
+- [Download](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) - *MD5 checksum:* `239008bb7111b323b29dcedbdcde372c`
 
 ## Other Downloads
 
