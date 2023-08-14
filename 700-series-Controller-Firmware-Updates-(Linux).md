@@ -106,19 +106,19 @@ The firmware file to install depends on your requirements:
 - BRD4201A: +14dBm, with SAW filters
 - BRD4206A: +14dBm, Z-Wave Long Range
 
-🚨 🚨 If you are using the BRD4206A firmware, be aware that revisions 7.19 and 7.20 appear to be broken and can result in severely reduced RF range, even in the US region. Using the BRD4201A variant with the same versions works OK, however you lose Long Range capabilities. See [1](https://github.com/zwave-js/node-zwave-js/discussions/6161), [2](https://github.com/zwave-js/node-zwave-js/discussions/2544#discussioncomment-4884988) and [3](https://community.silabs.com/s/question/0D58Y0000ATI2q8SQD/upgraded-firmware-completely-lost-all-range?language=en_US) for details.
+🚨 🚨 **v7.18.6** is the recommended version for the **BRD4206A** variant. Versions 7.19 and 7.20 appear to be broken and can result in severely reduced RF range, even for the US region. The 7.19/7.20 BRD4201A variant works OK, however you lose Long Range capabilities. See [1](https://github.com/zwave-js/node-zwave-js/discussions/6161), [2](https://github.com/zwave-js/node-zwave-js/discussions/2544#discussioncomment-4884988) and [3](https://community.silabs.com/s/question/0D58Y0000ATI2q8SQD/upgraded-firmware-completely-lost-all-range?language=en_US) for details.
 
 Latest versions:
 
-- **7.20.1**
-  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A - *MD5 checksum:* `0bd996e1540dc3fd8ddcc183a45e1bf6`
-  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A - *MD5 checksum:* `972b02dbb8232cff2f499d52e9e27a2e`
+- **7.18.6** (Recommended for BRD4206A)
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A - *MD5 checksum:* `677e8fc31e84a538541899e6cf0cbaa5`
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A - *MD5 checksum:* `0e0a6606e9bb01339e256293dc3130a1`
 - **7.19.3**
   - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A - *MD5 checksum:* `e33e07d03cd206afd7af1180a7f2a08b`
   - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.3/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A - *MD5 checksum:* `4737067cde218cba9a8dac4f01fbdb20`
-- **7.18.6**
-  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A - *MD5 checksum:* `677e8fc31e84a538541899e6cf0cbaa5`
-  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A - *MD5 checksum:* `0e0a6606e9bb01339e256293dc3130a1`
+- **7.20.1**
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A - *MD5 checksum:* `0bd996e1540dc3fd8ddcc183a45e1bf6`
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A - *MD5 checksum:* `972b02dbb8232cff2f499d52e9e27a2e`
 
 ## Z-Wave.Me RaZberry 7
 
