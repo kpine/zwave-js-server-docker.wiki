@@ -69,9 +69,9 @@ Official Aeotec update instructions:
 - [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutions/articles/6000252296-update-z-stick-7-with-windows)
 - [Update Z-Stick 7 with Raspian OS / RPi](https://aeotec.freshdesk.com/support/solutions/articles/6000252997-update-z-stick-7-through-raspian-os)
 
-Supported version: **7.19.2**
+Supported version: **7.19.3**
 
-- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6174117156) - *MD5 checksum*: `c1debfb4682b6ee48dbb0573bc0e189a`
+- [Download](https://aeotec.freshdesk.com/helpdesk/attachments/6182284427) - *MD5 checksum*: `4737067cde218cba9a8dac4f01fbdb20`
 
 ## Everspring SA370
 
