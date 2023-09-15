@@ -215,7 +215,7 @@ Official Zooz update instructions and downloads:
 
 ### Zip Archive Download
 
-Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.2.4/demo-applications.zip) archive for all of the firmware files.
+Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.3.1/demo-applications.zip) archive for all of the firmware files.
 
 # Firmware Update Instructions
 
