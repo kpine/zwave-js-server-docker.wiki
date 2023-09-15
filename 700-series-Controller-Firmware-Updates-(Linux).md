@@ -140,13 +140,18 @@ Don't forget to unzip the download, which contains the actual `gbl` file.
 
 The Zooz ZST39 800 Long Range Z-Wave Stick is an 800-series controller based on the EFR32ZG23A chipset.
 
-This device uses a custom firmware, so you should not use any of the generic Silicon Labs firmware.
+This device uses a custom firmware, so you should not use any of the generic Silicon Labs firmware. See [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) for list of current downloads.
 
-The firmware file is not posted publicly. You must sign up for a [support account](https://www.support.getzooz.com/?login=1) and register your device. Once approved, you will have access to the [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) page where the firmware can be downloaded.
+Latest versions:
 
-Supported version: **1.04 (SDK 7.18.3)**
-
-- [Download](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) - *MD5 checksum:* `239008bb7111b323b29dcedbdcde372c`
+- **1.20** (based on SDK **7.19.3**)
+  - Download [ZST39_SDK_7.19.3_US-LR_V01R20.zip](https://www.getzooz.com/firmware/ZST39_SDK_7.19.3_US-LR_V01R20.zip)
+  - Unzip and install file `ZST39_SDK_7.19.3_US-LR_V01R20.gbl`
+  - *MD5 checksum:* `a951c09411dd48080c2770788ac17613`
+- **1.10** (based on SDK **7.18.3**)
+  - Download [ZST39_SDK_7.18.3_US-LR_V01R10.zip](https://www.getzooz.com/firmware/ZST39_SDK_7.18.3_US-LR_V01R10.zip)
+  - Unzip and install file `ZST39_SDK_7.18.3_US-LR_V01R10.gbl`
+  - *MD5 checksum:* `ba939aeab89736e082e7e069b462bcf4`
 
 ## Other Downloads
 
