@@ -34,9 +34,9 @@ There are multiple certified releases being maintained at this time. The latest 
 
 - **7.20.1** based on [Gecko SDK v4.3.1](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.3.1)
 - **7.19.4** based on [Gecko SDK v4.2.4](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.4)
-- **7.18.6** based on [Gecko SDK v4.1.5](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.5)
+- **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6)
 
-:warning: Downgrading versions is not possible. For example, if you update to a 7.20 version you cannot later downgrade to 7.19 or 7.18, etc.
+:warning: Downgrading versions is usually not possible. For example, if you update to a 7.20 version you cannot later downgrade to 7.19 or 7.18, etc.
 
 :warning: Not all vendors support the latest versions. Some vendors use the same firmware files included with the Gecko SDK, but this is not guaranteed. Do not assume that you can install a Gecko SDK firmware on your device. Contact your vendor's support before installing an unsupported version from a newer Gecko SDK, as there may be reasons why they haven't updated to the latest or they may be using their own custom firmware.
 
@@ -110,9 +110,9 @@ The firmware file to install depends on your requirements:
 
 Latest versions:
 
-- **7.18.6**
-  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A - *MD5 checksum:* `677e8fc31e84a538541899e6cf0cbaa5`
-  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A - *MD5 checksum:* `0e0a6606e9bb01339e256293dc3130a1`
+- **7.18.8**
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A - *MD5 checksum:* `38df5ac73299169c957f257f2d8c3cff`
+  - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A - *MD5 checksum:* `496924733c76a82eadef0ca4a848ea54`
 - **7.19.4**
   - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A - *MD5 checksum:* `683613f3aae74496eb7a997a4ed40c26`
   - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A - *MD5 checksum:* `5370776f2984bb5c104a13d70c7351eb`
@@ -163,7 +163,7 @@ There are several ways to update the controller firmware. Choose the method most
 You can use the controller OTW functionality of [Z-Wave JS UI](https://zwave-js.github.io/zwave-js-ui/) (version 8.8.2 or later).
 
 1. Navigate to the ZUI control panel UI.
-2. Select the blue FAB (floating action button), which is a floating round plus sign at the buttom of the screen.
+2. Select the blue FAB (floating action button), which is a floating round plus sign at the bottom of the screen.
 3. Select the "Advanced Actions" button, which looks like a magic wand.
 4. Select "Update" under "Firmware update OTW"
 5. Read the warning message.
