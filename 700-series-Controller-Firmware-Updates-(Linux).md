@@ -89,11 +89,11 @@ The SmartStick+ G3 controller is based on the ZGM130S module.
 
 See [Updating Z-Wave Firmware for SmartStick+ or Z-NET](https://docs.homeseer.com/products/interfaces/smartstick+/updating-z-wave-firmware-for-smartstick+-or-z-net) for the official HomeSeer update instructions. The latest versions are always available at [Firmware Downloads](https://homeseer.com/current-downloads/).
 
-Supported version: **7.18.2**
+Supported version: **7.20.0**
 
-- [Download](https://homeseer.com/updates4/zwave_ncp_serial_api_controller_BRD4202A_7_18_2.gbl) - *MD5 checksum:* `a39fe3dbe638e1d021c2049d9f450e4a`
+- [Download](https://homeseer.com/updates4/PCControllerForUpdatingZSTICKG3Firmware_7_20.zip) - *MD5 checksum:* `7b1c9dd9d2aaa5f6a909d2a30a4e8381` (gbl file)
 
-A bundle containing the latest firmware file and the PC Controller software is also available for [download](https://homeseer.com/updates4/PC-Controller-SmartStick-G3.zip). This is an easy alternative if a Windows PC is available.
+This download is a zip file containing the firmware file (`zwave_ncp_serial_api_controller_BRD4202A_7_20_0.gbl`) and the PC Controller software.
 
 ## Silicon Labs UZB-7 (SLUSB001A)
 
@@ -106,11 +106,11 @@ The firmware file to install depends on your requirements:
 - BRD4201A: +14dBm, with SAW filters
 - BRD4206A: +14dBm, Z-Wave Long Range
 
-🚨 🚨 **v7.18.6** is the recommended version for the **BRD4206A** variant. Versions 7.19 and 7.20 are broken for some users and can result in severely reduced RF range, even for US region. The 7.19/7.20 BRD4201A variant works OK, however you lose Long Range capabilities. See [1](https://github.com/zwave-js/node-zwave-js/discussions/6161), [2](https://github.com/zwave-js/node-zwave-js/discussions/2544#discussioncomment-4884988) and [3](https://community.silabs.com/s/question/0D58Y0000ATI2q8SQD/upgraded-firmware-completely-lost-all-range?language=en_US) for details.
+🚨 🚨 Some users have reported problems with versions 7.19 and 7.20 for the the **BRD4206A** variant. These versions  can result in severely reduced RF range The 7.19/7.20 BRD4201A variant works OK, however you lose Long Range capabilities. See [1](https://github.com/zwave-js/node-zwave-js/discussions/6161), [2](https://github.com/zwave-js/node-zwave-js/discussions/2544#discussioncomment-4884988) and [3](https://community.silabs.com/s/question/0D58Y0000ATI2q8SQD/upgraded-firmware-completely-lost-all-range?language=en_US) for details.
 
 Latest versions:
 
-- **7.18.6** (Recommended for BRD4206A)
+- **7.18.6**
   - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) BRD4201A - *MD5 checksum:* `677e8fc31e84a538541899e6cf0cbaa5`
   - [Download](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.5/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl) BRD4206A - *MD5 checksum:* `0e0a6606e9bb01339e256293dc3130a1`
 - **7.19.4**
@@ -126,7 +126,7 @@ Latest versions:
 
 ## Zooz ZST10 700 Z-Wave Stick
 
-The Zooz ZST10 700 Z-Wave Stick controller is  is based on the ZGM130S module.
+The Zooz ZST10 700 Z-Wave Stick controller is based on the ZGM130S module.
 
 See [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#) for the official Zooz update instructions.
 
