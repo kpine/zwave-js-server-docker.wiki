@@ -52,6 +52,7 @@ Select a product:
 - [HomeSeer SmartStick+ G3](#homeseer-smartstick-g3)
 - [Silicon Labs UZB-7 (SLUSB001A)](#silicon-labs-uzb-7-slusb001a)
 - [Z-Wave.Me RaZberry 7](#z-waveme-razberry-7)
+- [Zooz ZAC93 800 Long Range GPIO Module](#zooz-zac93-800-long-range-gpio-module)
 - [Zooz ZST10 700 Z-Wave Stick](#zooz-zst10-700-z-wave-stick)
 - [Zooz ZST39 800 Long Range Z-Wave Stick](#zooz-zst39-800-long-range-z-wave-stick)
 
@@ -123,6 +124,23 @@ Latest versions:
 ## Z-Wave.Me RaZberry 7
 
 :warning: The RaZberry 7 controllers use custom firmware. Do not follow this guide or use any of the referenced firmware files. Visit [UZB/RaZberry Firmwares](https://z-wave.me/support/uzbrazberry-firmwares/) for firmware and support.
+
+## Zooz ZAC93 800 Long Range GPIO module
+
+The Zooz ZST39 800 Long Range GPIO module is an 800-series controller based on the EFR32ZG23A chipset.
+
+This device uses a custom firmware, so you should not use any of the generic Silicon Labs firmware. See [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/) for list of current downloads.
+
+Latest versions:
+
+- **1.20** (based on SDK **7.19.3**)
+  - Download [ZAC93_SDK_7.19.3_US-LR_V01R20.zip](https://www.getzooz.com/firmware/ZAC93_SDK_7.19.3_US-LR_V01R20.zip)
+  - Unzip and install file `ZAC93_SDK_7.19.3_US-LR_V01R20.gbl`
+  - *MD5 checksum:* `32df1202b4a600946dc21c06f87cc4dc`
+- **1.10** (based on SDK **7.18.3**)
+  - Download [ZAC93_SDK_7.18.3_US-LR_V01R10.zip](https://www.getzooz.com/firmware/ZAC93_SDK_7.18.3_US-LR_V01R10.zip)
+  - Unzip and install file `ZAC93_SDK_7.18.3_US-LR_V01R10.gbl`
+  - *MD5 checksum:* `2fea2b4800d1f335ac5ea10ced6644cf`
 
 ## Zooz ZST10 700 Z-Wave Stick
 
