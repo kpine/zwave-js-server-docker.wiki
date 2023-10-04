@@ -104,7 +104,7 @@ This download also includes the PC Controller software which can be used to inst
 Official HomeSeer update instructions and downloads:
 
 - [Updating Z-Wave Firmware for SmartStick+ or Z-NET](https://docs.homeseer.com/products/interfaces/smartstick+/updating-z-wave-firmware-for-smartstick+-or-z-net)
-- [Firmware Downloads](https://homeseer.com/current-downloads/).
+- [Firmware Downloads](https://homeseer.com/current-downloads/)
 
 ## Silicon Labs UZB-7 (SLUSB001A)
 
