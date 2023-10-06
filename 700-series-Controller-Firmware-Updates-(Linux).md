@@ -36,7 +36,7 @@ There are multiple certified releases being maintained at this time. The latest 
 - **7.19.4** based on [Gecko SDK v4.2.4](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.4)
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6)
 
-:warning: Z-Wave JS has reported an issue to Silicon Labs for a possible 7.19 firmware bug, see [here](https://community.silabs.com/s/question/0D58Y0000ArDLnLSQW/sdk-719x-controller-locks-up-during-transmission-not-acknowledging-incoming-frames-missing-senddata-callback?language=en_US) for details.
+:rotating_light: Z-Wave JS has reported an issue to Silicon Labs for a possible 7.19 firmware bug, see [here](https://community.silabs.com/s/question/0D58Y0000ArDLnLSQW/sdk-719x-controller-locks-up-during-transmission-not-acknowledging-incoming-frames-missing-senddata-callback?language=en_US) for details.
 
 :warning: Downgrading versions is usually not possible. For example, if you update to a 7.20 version you cannot later downgrade to 7.19 or 7.18, etc.
 
@@ -66,7 +66,7 @@ Missing a product? Is a version out of date? Let us know by [submitting an issue
 
 The Z-Stick 7 and Z-Pi 7 controllers are based on the EFR32ZG14 chipset.
 
-:warning: Aeotec previously supported v7.19.3 but as of 2023/10/04 has reverted their support documents to refer to firmware v7.17.2. Presumably this is because of the issue reported by Z-Wave JS in the v7.19 firmware. Visit their support site for downloads. Unfortunately, you cannot downgrade to 7.17 from a later version.
+:rotating_light: Aeotec previously supported v7.19.3 but as of 2023/10/04 has reverted their support documents to refer to firmware v7.17.2. Presumably this is because of the issue reported by Z-Wave JS in the v7.19 firmware. Visit their support site for downloads. Unfortunately, you cannot downgrade to 7.17 from a later version.
 
 Official Aeotec update instructions:
 
