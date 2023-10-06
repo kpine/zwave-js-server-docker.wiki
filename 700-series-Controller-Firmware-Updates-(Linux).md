@@ -161,7 +161,7 @@ Supported versions:
   - Download [ZAC93_SDK_7.19.3_US-LR_V01R20.zip](https://www.getzooz.com/firmware/ZAC93_SDK_7.19.3_US-LR_V01R20.zip)
   - Unzip and install file `ZAC93_SDK_7.19.3_US-LR_V01R20.gbl`
   - *MD5 checksum:* `32df1202b4a600946dc21c06f87cc4dc`
-- **1.10** (based on SDK **7.18.3**)
+- **1.10** (based on SDK **7.18.3**) :star: recommended
   - Download [ZAC93_SDK_7.18.3_US-LR_V01R10.zip](https://www.getzooz.com/firmware/ZAC93_SDK_7.18.3_US-LR_V01R10.zip)
   - Unzip and install file `ZAC93_SDK_7.18.3_US-LR_V01R10.gbl`
   - *MD5 checksum:* `2fea2b4800d1f335ac5ea10ced6644cf`
@@ -199,7 +199,7 @@ Supported versions:
   - Download [ZST39_SDK_7.19.3_US-LR_V01R20.zip](https://www.getzooz.com/firmware/ZST39_SDK_7.19.3_US-LR_V01R20.zip)
   - Unzip and install file `ZST39_SDK_7.19.3_US-LR_V01R20.gbl`
   - *MD5 checksum:* `a951c09411dd48080c2770788ac17613`
-- **1.10** (based on SDK **7.18.3**)
+- **1.10** (based on SDK **7.18.3**) :star: recommended
   - Download [ZST39_SDK_7.18.3_US-LR_V01R10.zip](https://www.getzooz.com/firmware/ZST39_SDK_7.18.3_US-LR_V01R10.zip)
   - Unzip and install file `ZST39_SDK_7.18.3_US-LR_V01R10.gbl`
   - *MD5 checksum:* `ba939aeab89736e082e7e069b462bcf4`
@@ -207,7 +207,6 @@ Supported versions:
 Official Zooz update instructions and downloads:
 
 - [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/)
-
 
 ## Other Downloads
 
