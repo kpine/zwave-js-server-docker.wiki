@@ -32,7 +32,7 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 There are multiple certified releases being maintained at this time. The latest of these are:
 
-- **7.20.1** based on [Gecko SDK v4.3.1](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.3.1)
+- **7.20.2** based on [Gecko SDK v4.3.2](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.3.2)
 - **7.19.4** based on [Gecko SDK v4.2.4](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.4)
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6)
 
@@ -120,9 +120,9 @@ The firmware file to install depends on your requirements:
 Latest versions:
 
 - BRD4201A
-  - **7.20.1**
-    - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl)
-    - *MD5 checksum:* `0bd996e1540dc3fd8ddcc183a45e1bf6`
+  - **7.20.2**
+    - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.2/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl)
+    - *MD5 checksum:* `6699dbe201a1fc0bab952a54a0a52826`
   - **7.19.4**
     - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl)
     - *MD5 checksum:* `683613f3aae74496eb7a997a4ed40c26`
@@ -130,9 +130,9 @@ Latest versions:
     - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) (BRD4201A)
     - *MD5 checksum:* `38df5ac73299169c957f257f2d8c3cff`
 - BRD4206A
-  - **7.20.1**
-    - Download [zwave_ncp_serial_api_controller_BRD4206A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.1/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl)
-    - *MD5 checksum:* `972b02dbb8232cff2f499d52e9e27a2e`
+  - **7.20.2**
+    - Download [zwave_ncp_serial_api_controller_BRD4206A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.2/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl)
+    - *MD5 checksum:* `d2f5c7278598b3e63e92396b547a6a87`
   - **7.19.4**
     - Download [zwave_ncp_serial_api_controller_BRD4206A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl)
     - *MD5 checksum:* `5370776f2984bb5c104a13d70c7351eb`
@@ -212,7 +212,7 @@ Official Zooz update instructions and downloads:
 
 ### Zip Archive Download
 
-Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.3.1/demo-applications.zip) archive for all of the firmware files.
+Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.3.2/demo-applications.zip) archive for all of the firmware files.
 
 # Firmware Update Instructions
 
