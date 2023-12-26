@@ -15,6 +15,7 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
   - [HomeSeer SmartStick+ G3](#homeseer-smartstick-g3)
   - [Silicon Labs UZB-7 (SLUSB001A)](#silicon-labs-uzb-7-slusb001a)
   - [Z-Wave.Me RaZberry 7](#z-waveme-razberry-7)
+  - [Zooz ZAC93 800 Long Range GPIO module](#zooz-zac93-800-long-range-gpio-module)
   - [Zooz ZST10 700 Z-Wave Stick](#zooz-zst10-700-z-wave-stick)
   - [Zooz ZST39 800 Long Range Z-Wave Stick](#zooz-zst39-800-long-range-z-wave-stick)
   - [Other Downloads](#other-downloads)
@@ -22,7 +23,7 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
   - [Z-Wave JS UI Update](#z-wave-js-ui-update)
   - [Home Assistant Z-Wave Integration Update](#home-assistant-z-wave-integration-update)
   - [Z-Wave JS Flash Utility Update](#z-wave-js-flash-utility-update)
-  - [Docker Flash Update](#docker-flash-update)
+  - [Container Flash Update](#container-flash-update)
 
 # Disclaimer
 
@@ -32,11 +33,12 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 There are multiple certified releases being maintained at this time. The latest of these are:
 
+- **7.21.0** based on [Gecko SDK v4.4.0](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.4.0) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.0.0.pdf))
 - **7.20.2** based on [Gecko SDK v4.3.2](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.3.2) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.20.2.0.pdf))
 - **7.19.4** based on [Gecko SDK v4.2.4](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.4) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14910-7.19.4.0.pdf))
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf))
 
-:rotating_light: Z-Wave JS has reported an issue to Silicon Labs for a possible 7.19 firmware bug, see [here](https://community.silabs.com/s/question/0D58Y0000ArDLnLSQW/sdk-719x-controller-locks-up-during-transmission-not-acknowledging-incoming-frames-missing-senddata-callback?language=en_US) for details. v7.18 or earlier is recommended at this time.
+:rotating_light: Z-Wave JS has reported an issue to Silicon Labs for a possible 7.19 firmware bug, see [here](https://community.silabs.com/s/question/0D58Y0000ArDLnLSQW/sdk-719x-controller-locks-up-during-transmission-not-acknowledging-incoming-frames-missing-senddata-callback?language=en_US) for details. v7.18 or earlier is recommended at this time. This is *probably* issue 1227385 "The 700/800 controller can lock itself up. The controller is not able to send acknowledgements and the data transmitted is corrupted" added to the 7.21.0 release known issues.
 
 :warning: Downgrading versions is usually not possible. For example, if you update to a 7.20 version you cannot later downgrade to 7.19 or 7.18, etc.
 
@@ -101,8 +103,8 @@ This download also includes the PC Controller software which can be used to inst
 
 Official HomeSeer update instructions and downloads:
 
-- [Updating Z-Wave Firmware for SmartStick+ or Z-NET](https://docs.homeseer.com/products/interfaces/smartstick+/updating-z-wave-firmware-for-smartstick+-or-z-net)
-- [Firmware Downloads](https://homeseer.com/current-downloads/)
+- [Updating Z-Wave Firmware for Z-NET or SmartStick](https://docs.homeseer.com/products/interfaces/z-net/updating-z-wave-firmware-for-z-net-or-smartstick)
+
 
 ## Silicon Labs UZB-7 (SLUSB001A)
 
@@ -117,26 +119,20 @@ The firmware file to install depends on your requirements:
 
 :rotating_light: Some users have reported problems with versions 7.19 and 7.20 for the the **BRD4206A** variant. These versions can result in severely reduced RF range The 7.19/7.20 BRD4201A variant works OK, however you lose Long Range capabilities. See [1](https://github.com/zwave-js/node-zwave-js/discussions/6161), [2](https://github.com/zwave-js/node-zwave-js/discussions/2544#discussioncomment-4884988) and [3](https://community.silabs.com/s/question/0D58Y0000ATI2q8SQD/upgraded-firmware-completely-lost-all-range?language=en_US) for details.
 
-Latest versions:
+Latest and stable releases:
 
 - BRD4201A
-  - **7.20.2**
-    - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.2/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl)
-    - *MD5 checksum:* `6699dbe201a1fc0bab952a54a0a52826`
-  - **7.19.4**
-    - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl)
-    - *MD5 checksum:* `683613f3aae74496eb7a997a4ed40c26`
-  - **7.18.8**
-    - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl) (BRD4201A)
+  - **7.21.0** (latest)
+    - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.4.0/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl)
+    - *MD5 checksum:* `4926272d8d1b3caf345fc9ced826b600`
+  - **7.18.8** (stable)
+    - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl)
     - *MD5 checksum:* `38df5ac73299169c957f257f2d8c3cff`
 - BRD4206A
-  - **7.20.2**
-    - Download [zwave_ncp_serial_api_controller_BRD4206A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.3.2/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl)
-    - *MD5 checksum:* `d2f5c7278598b3e63e92396b547a6a87`
-  - **7.19.4**
-    - Download [zwave_ncp_serial_api_controller_BRD4206A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.2.4/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl)
-    - *MD5 checksum:* `5370776f2984bb5c104a13d70c7351eb`
-  - **7.18.8**
+  - **7.21.0** (latest)
+    - Download [zwave_ncp_serial_api_controller_BRD4206A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.4.0/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl)
+    - *MD5 checksum:* `5404f6b31aa112b5bacc9b6014357a79`
+  - **7.18.8** (stable)
     - Download [zwave_ncp_serial_api_controller_BRD4206A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl)
     - *MD5 checksum:* `496924733c76a82eadef0ca4a848ea54`
 
@@ -210,13 +206,11 @@ Official Zooz update instructions and downloads:
 
 ## Other Downloads
 
-### Zip Archive Download
-
-Download the [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.3.2/demo-applications.zip) archive for all of the firmware files.
+Download the v4.4.0 [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.0/demo-applications.zip) archive for all of the firmware files.
 
 # Firmware Update Instructions
 
-There are several ways to update the controller firmware. Choose the method most convenient for you.
+There are several ways to update the controller firmware. Choose the most convenient method.
 
 ## Z-Wave JS UI Update
 
@@ -243,7 +237,7 @@ You can use the device update functionality provided by the [Z-Wave integration]
 
 ## Z-Wave JS Flash Utility Update
 
-Z-Wave JS provides a flash command line utility, [@zwave-js/flash](https://www.npmjs.com/package/@zwave-js/flash). It requires Node.js and NPM:
+Z-Wave JS provides a flash command line utility, [@zwave-js/flash](https://www.npmjs.com/package/@zwave-js/flash). It requires Node.js and npm:
 
 ```shell
 npx -y @zwave-js/flash /dev/ttyUSB0 /path/to/fw/fw.gbl
@@ -253,9 +247,9 @@ Use the `--verbose` command line option to see detailed logging.
 
 :warning: Be sure to stop any other Z-Wave JS applications prior to running the above. Otherwise, the update can fail and the controller will be hung at the bootloader.
 
-## Docker Flash Update
+## Container Flash Update
 
-The [`kpine/zwave-js-server`](https://github.com/kpine/zwave-js-server-docker/pkgs/container/zwave-js-server) Docker image includes the above Z-Wave JS flash utility:
+The [`kpine/zwave-js-server`](https://github.com/kpine/zwave-js-server-docker/pkgs/container/zwave-js-server) container image includes the above Z-Wave JS flash utility:
 
 ```shell
 docker run --rm -it \
