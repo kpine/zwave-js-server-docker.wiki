@@ -123,15 +123,15 @@ Latest and stable releases:
 
 - BRD4201A
   - **7.21.0** (latest)
-    - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.4.0/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl)
-    - *MD5 checksum:* `4926272d8d1b3caf345fc9ced826b600`
+    - Direct downloads from GitHub are not working at this time. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.0/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4201A.gbl` file manually.
+    - *MD5 checksum:* `e22c060234ff4c9e5c40fcc0d9eea53b`
   - **7.18.8** (stable)
     - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl)
     - *MD5 checksum:* `38df5ac73299169c957f257f2d8c3cff`
 - BRD4206A
   - **7.21.0** (latest)
-    - Download [zwave_ncp_serial_api_controller_BRD4206A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.4.0/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl)
-    - *MD5 checksum:* `5404f6b31aa112b5bacc9b6014357a79`
+    - Direct downloads from GitHub are not working at this time. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.0/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4206A.gbl` file manually.
+    - *MD5 checksum:* `b36b3f9a02272fe0055df2da5ab5bcda`
   - **7.18.8** (stable)
     - Download [zwave_ncp_serial_api_controller_BRD4206A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl)
     - *MD5 checksum:* `496924733c76a82eadef0ca4a848ea54`
