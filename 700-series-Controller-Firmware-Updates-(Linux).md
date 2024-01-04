@@ -92,6 +92,8 @@ Known working versions:
 
 The SmartStick+ G3 controller is based on the ZGM130S module.
 
+⚠️ It seems HomeSeer has been doing maintenance on their support website, as the update instructions URL keep changing and any firmware download links are missing. As of now, the direct link below is still working.
+
 Supported versions:
 
 - **7.20.0**
@@ -103,7 +105,7 @@ This download also includes the PC Controller software which can be used to inst
 
 Official HomeSeer update instructions and downloads:
 
-- [Updating Z-Wave Firmware for Z-NET or SmartStick](https://docs.homeseer.com/products/interfaces/z-net/updating-z-wave-firmware-for-z-net-or-smartstick)
+- [Updating Z-Wave Firmware for SmartStick+ or Z-NET](https://docs.homeseer.com/products/updating-z-wave-firmware-for-smartstick-or-z-net)
 
 
 ## Silicon Labs UZB-7 (SLUSB001A)
