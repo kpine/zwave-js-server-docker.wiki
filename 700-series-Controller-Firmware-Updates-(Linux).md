@@ -34,7 +34,7 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 There are multiple certified releases being maintained at this time. The latest of these are:
 
 - **7.21.1** based on [Gecko SDK v4.4.1](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.4.1) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.1.0.pdf))
-- **7.20.2** based on [Gecko SDK v4.3.2](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.3.2) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.20.2.0.pdf))
+- **7.20.3** based on [Gecko SDK v4.3.3](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.3.3) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.20.3.0.pdf))
 - **7.19.5** based on [Gecko SDK v4.2.5](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.5) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14910-7.19.5.0.pdf))
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf))
 
