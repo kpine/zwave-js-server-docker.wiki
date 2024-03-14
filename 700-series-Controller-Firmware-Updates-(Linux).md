@@ -35,7 +35,7 @@ There are multiple certified releases being maintained at this time. The latest 
 
 - **7.21.0** based on [Gecko SDK v4.4.0](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.4.0) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.0.0.pdf))
 - **7.20.2** based on [Gecko SDK v4.3.2](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.3.2) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.20.2.0.pdf))
-- **7.19.4** based on [Gecko SDK v4.2.4](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.4) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14910-7.19.4.0.pdf))
+- **7.19.5** based on [Gecko SDK v4.2.5](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.5) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14910-7.19.5.0.pdf))
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf))
 
 :rotating_light: Z-Wave JS has reported an issue to Silicon Labs for a possible 7.19 firmware bug, see [here](https://community.silabs.com/s/question/0D58Y0000ArDLnLSQW/sdk-719x-controller-locks-up-during-transmission-not-acknowledging-incoming-frames-missing-senddata-callback?language=en_US) for details. v7.18 or earlier is recommended at this time. This is *probably* issue 1227385 "The 700/800 controller can lock itself up. The controller is not able to send acknowledgements and the data transmitted is corrupted" added to the 7.21.0 release known issues.
