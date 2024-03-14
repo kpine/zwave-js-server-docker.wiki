@@ -12,7 +12,7 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 - [Firmware Downloads](#firmware-downloads)
   - [Aeotec Z-Stick 7 or Z-Pi 7](#aeotec-z-stick-7-or-z-pi-7)
   - [Everspring SA370](#everspring-sa370)
-  - [HomeSeer SmartStick+ G3](#homeseer-smartstick-g3)
+  - [HomeSeer SmartStick+ G3 or Z-NET G3](#homeseer-smartstick-g3-or-z-net-g3)
   - [Silicon Labs UZB-7 (SLUSB001A)](#silicon-labs-uzb-7-slusb001a)
   - [Z-Wave.Me RaZberry 7](#z-waveme-razberry-7)
   - [Zooz ZAC93 800 Long Range GPIO module](#zooz-zac93-800-long-range-gpio-module)
@@ -38,7 +38,9 @@ There are multiple certified releases being maintained at this time. The latest 
 - **7.19.5** based on [Gecko SDK v4.2.5](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.5) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14910-7.19.5.0.pdf))
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf))
 
-:rotating_light: Z-Wave JS has reported an issue to Silicon Labs for a possible 7.19 firmware bug, see [here](https://community.silabs.com/s/question/0D58Y0000ArDLnLSQW/sdk-719x-controller-locks-up-during-transmission-not-acknowledging-incoming-frames-missing-senddata-callback?language=en_US) for details. v7.18 or earlier is recommended at this time. This is *probably* issue 1227385 "The 700/800 controller can lock itself up. The controller is not able to send acknowledgements and the data transmitted is corrupted" added to the 7.21.0 release known issues.
+:rotating_light: Z-Wave JS has reported an issue to Silicon Labs for a possible 7.19 firmware bug, see [here](https://community.silabs.com/s/question/0D58Y0000ArDLnLSQW/sdk-719x-controller-locks-up-during-transmission-not-acknowledging-incoming-frames-missing-senddata-callback?language=en_US) for details. v7.18 or earlier is recommended at this time. This is *might* be issue 1227385 "The 700/800 controller can lock itself up. The controller is not able to send acknowledgements and the data transmitted is corrupted" added to the 7.21.0 release known issues, but Silicon Labs has not publicly acknowledged it.
+
+:warning: If your controller is using a version earlier than v7.18.8, **do not** upgrade straight to v7.20 or later. Upgrade to v7.18.8 first, then to v7.20+.
 
 :warning: Downgrading versions is usually not possible. For example, if you update to a 7.20 version you cannot later downgrade to 7.19 or 7.18, etc.
 
@@ -53,7 +55,7 @@ Select a product:
 <!-- no toc -->
 - [Aeotec Z-Stick 7 or Z-Pi 7](#aeotec-z-stick-7-or-z-pi-7)
 - [Everspring SA370](#everspring-sa370)
-- [HomeSeer SmartStick+ G3](#homeseer-smartstick-g3)
+- [HomeSeer SmartStick+ G3 or Z-NET G3](#homeseer-smartstick-g3-or-z-net-g3)
 - [Silicon Labs UZB-7 (SLUSB001A)](#silicon-labs-uzb-7-slusb001a)
 - [Z-Wave.Me RaZberry 7](#z-waveme-razberry-7)
 - [Zooz ZAC93 800 Long Range GPIO Module](#zooz-zac93-800-long-range-gpio-module)
@@ -62,25 +64,20 @@ Select a product:
 
 For alternative download options, see [other downloads](#other-downloads).
 
-Missing a product? Is a version out of date? Let us know by [submitting an issue](https://github.com/kpine/zwave-js-server-docker/issues/new).
+Missing a product? Let us know by [submitting an issue](https://github.com/kpine/zwave-js-server-docker/issues/new).
 
 ## Aeotec Z-Stick 7 or Z-Pi 7
 
-The Z-Stick 7 and Z-Pi 7 controllers are based on the EFR32ZG14 chipset.
+The *Z-Stick 7* and *Z-Pi 7* are 700-series controllers based on the EFR32ZG14 chipset.
 
-:rotating_light: Aeotec previously supported v7.19.3 but as of 2023/10/04 has reverted their support documents to refer to firmware v7.17.2. Presumably this is because of the issue reported by Z-Wave JS in the v7.19 firmware. Visit their support site for downloads.
-
-Official Aeotec update instructions:
+Refer to official Aeotec update instructions:
 
 - [Update Z-Stick 7 with Z-Wave JS UI](https://aeotec.freshdesk.com/support/solutions/articles/6000263744-update-z-stick-7-with-z-wavejs-ui)
 - [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutions/articles/6000252296-update-z-stick-7-with-windows)
-- [Update Z-Stick 7 with Raspian OS / RPi](https://aeotec.freshdesk.com/support/solutions/articles/6000252997-update-z-stick-7-through-raspian-os)
 
 ## Everspring SA370
 
-The Everspring SA370 controller uses a ZGM130S module. There are currently no official update instructions or downloads available.
-
-This device may work with other ZGM130S based firmware files, but *use those files at your own risk!*
+The *SA370* is a 700-series controller based on the ZGM130S module. There are currently no official update instructions or downloads available.
 
 Known working versions:
 
@@ -88,29 +85,17 @@ Known working versions:
   - Download [ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl)
   - *MD5 checksum:* `6cc0961168d209221869bdfd64d5a138`
 
-## HomeSeer SmartStick+ G3
+## HomeSeer SmartStick+ G3 or Z-NET G3
 
-The SmartStick+ G3 controller is based on the ZGM130S module.
+The *SmartStick+ G3* and *Z-NET G3* are 700-series controllers; the SmartStick is based on the ZGM130S module.
 
-⚠️ It seems HomeSeer has been doing maintenance on their support website, as the update instructions URL keep changing and any firmware download links are missing. As of now, the direct link below is still working.
-
-Supported versions:
-
-- **7.20.0**
-  - Download [PCControllerForUpdatingZSTICKG3Firmware_7_20.zip](https://homeseer.com/updates4/PCControllerForUpdatingZSTICKG3Firmware_7_20.zip)
-  - Unzip and install file `zwave_ncp_serial_api_controller_BRD4202A_7_20_0.gbl`
-  - *MD5 checksum:* `7b1c9dd9d2aaa5f6a909d2a30a4e8381`
-
-This download also includes the PC Controller software which can be used to install the firmware (Windows only).
-
-Official HomeSeer update instructions and downloads:
+Refer to the official HomeSeer update instructions:
 
 - [Updating Z-Wave Firmware for SmartStick+ or Z-NET](https://docs.homeseer.com/products/updating-z-wave-firmware-for-smartstick-or-z-net)
 
-
 ## Silicon Labs UZB-7 (SLUSB001A)
 
-The UZB-7 controller is based on the EFR32ZG14 chipset.
+The *UZB-7* controller is based on the EFR32ZG14 chipset.
 
 As this is a developer reference board with no official support, the latest GA versions of firmware are listed. New versions may introduce new bugs, so take care if you are using this in a production system. Consider waiting until the firmware is vetted by others.
 
@@ -145,65 +130,42 @@ Official Silicon Labs update instructions:
 
 ## Z-Wave.Me RaZberry 7
 
-:warning: The RaZberry 7 controllers use custom firmware. Do not follow this guide or use any of the referenced firmware files. Visit [UZB/RaZberry Firmwares](https://z-wave.me/support/uzbrazberry-firmwares/) for firmware and support.
+:warning: The RaZberry 7 controllers use custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Z-Wave.Me firmware.
+
+Refer to the official Z-Wave.Me update instructions and downloads:
+
+- [UZB/RaZberry Firmwares](https://z-wave.me/support/uzbrazberry-firmwares/)
 
 ## Zooz ZAC93 800 Long Range GPIO module
 
-The Zooz ZST39 800 Long Range GPIO module is an 800-series controller based on the EFR32ZG23A chipset.
+The *ZAC93 800 Long Range GPIO module* is an 800-series controller based on the EFR32ZG23A chipset.
 
-This device uses a custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Zooz firmware.
+:warning: This device uses a custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Zooz firmware.
 
-Supported versions:
+Refer to the official Zooz update instructions and downloads:
 
-- **1.20** (based on SDK **7.19.3**)
-  - Download [ZAC93_SDK_7.19.3_US-LR_V01R20.zip](https://www.getzooz.com/firmware/ZAC93_SDK_7.19.3_US-LR_V01R20.zip)
-  - Unzip and install file `ZAC93_SDK_7.19.3_US-LR_V01R20.gbl`
-  - *MD5 checksum:* `32df1202b4a600946dc21c06f87cc4dc`
-- **1.10** (based on SDK **7.18.3**) :star: recommended
-  - Download [ZAC93_SDK_7.18.3_US-LR_V01R10.zip](https://www.getzooz.com/firmware/ZAC93_SDK_7.18.3_US-LR_V01R10.zip)
-  - Unzip and install file `ZAC93_SDK_7.18.3_US-LR_V01R10.gbl`
-  - *MD5 checksum:* `2fea2b4800d1f335ac5ea10ced6644cf`
-
-Official Zooz update instructions and downloads:
-
-- [How to Perform an OTW Firmware Update on Your ZST39 800 Long Range Z-Wave Stick ](https://www.support.getzooz.com/kb/article/1276-how-to-perform-an-otw-firmware-update-on-your-zst39-800-long-range-z-wave-stick/)
 - [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/)
 
 ## Zooz ZST10 700 Z-Wave Stick
 
-The Zooz ZST10 700 Z-Wave Stick controller is based on the ZGM130S module.
+The *ZST10 700 Z-Wave Stick* is a 700-series controller based on the ZGM130S module.
 
-Supported versions:
+:warning: There are multiple versions of this device, some use the generic SiLabs firmware while others use a custom firmware. Use only Zooz firmware unless you know what you're doing.
 
-- **7.18.3**
-  - Download [ZST10_700_7_18_3_US.zip](https://www.getzooz.com/firmware/ZST10_700_7_18_3_US.zip)
-  - Unzip and install file `Zooz_ZST10-700_SDK_7.18.3_US.gbl`
-  - *MD5 checksum:* `0518a72f97eef268820fe41299d1b118`
-
-Official Zooz update instructions and downloads:
+Refer to the official Zooz update instructions and downloads:
 
 - [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#)
 - [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/)
 
 ## Zooz ZST39 800 Long Range Z-Wave Stick
 
-The Zooz ZST39 800 Long Range Z-Wave Stick is an 800-series controller based on the EFR32ZG23A chipset.
+The *ZST39 800 Long Range Z-Wave Stick* is an 800-series controller based on the EFR32ZG23A chipset.
 
-This device uses a custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Zooz firmware.
-
-Supported versions:
-
-- **1.20** (based on SDK **7.19.3**)
-  - Download [ZST39_SDK_7.19.3_US-LR_V01R20.zip](https://www.getzooz.com/firmware/ZST39_SDK_7.19.3_US-LR_V01R20.zip)
-  - Unzip and install file `ZST39_SDK_7.19.3_US-LR_V01R20.gbl`
-  - *MD5 checksum:* `a951c09411dd48080c2770788ac17613`
-- **1.10** (based on SDK **7.18.3**) :star: recommended
-  - Download [ZST39_SDK_7.18.3_US-LR_V01R10.zip](https://www.getzooz.com/firmware/ZST39_SDK_7.18.3_US-LR_V01R10.zip)
-  - Unzip and install file `ZST39_SDK_7.18.3_US-LR_V01R10.gbl`
-  - *MD5 checksum:* `ba939aeab89736e082e7e069b462bcf4`
+:warning: This device uses a custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Zooz firmware.
 
 Official Zooz update instructions and downloads:
 
+- [How to Perform an OTW Firmware Update on Your ZST39 800 Long Range Z-Wave Stick](https://www.support.getzooz.com/kb/article/1276-how-to-perform-an-otw-firmware-update-on-your-zst39-800-long-range-z-wave-stick/)
 - [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/)
 
 ## Other Downloads
@@ -212,19 +174,29 @@ Download the v4.4.1 [demo-applications.zip](https://github.com/SiliconLabs/gecko
 
 # Firmware Update Instructions
 
-There are several ways to update the controller firmware. Choose the most convenient method.
+There are several ways to update the controller firmware. Choose the most convenient method or, when in doubt, the one recommended by your manufacturer.
 
 ## Z-Wave JS UI Update
 
 You can use the controller OTW functionality of [Z-Wave JS UI](https://zwave-js.github.io/zwave-js-ui/) (version 8.8.2 or later).
 
-1. Navigate to the ZUI control panel UI.
-2. Select the blue FAB (floating action button), which is a floating round plus sign at the bottom of the screen.
-3. Select the "Advanced Actions" button, which looks like a magic wand.
+1. Navigate to the ZUI Control Panel page
+2. Select the blue FAB (floating action button), which is a floating round plus sign at the bottom of the screen
+3. Select the "Advanced actions" button, which looks like a magic wand
 4. Select "Update" under "Firmware update OTW"
-5. Read the warning message.
-6. Select "File" to open the file selector, and choose the firmware file you downloaded from a source above.
-7. Select "UPDATE" to start the OTW update. Progress will be displayed in the message box on the top right of the UI.
+5. Read the warning message
+6. Select "File" to open the file selector, and choose the firmware file you downloaded from a source above
+7. Select "UPDATE" to start the OTW update, and progress will be displayed in the message box on the top right of the UI
+
+If the update fails, it is often recoverable. The controller will reboot into the bootloader menu and Z-Wave JS will fail to start. To recover you must re-configure Z-Wave JS UI to enter bootloader mode and try the update again. To do this:
+
+1. Navigate to the ZUI Settings page
+2. Go to the Z-Wave settings panel
+3. Enable the "Bootloader only" option
+4. Scroll to the bottom of the settings page and select "SAVE"
+5. ZUI will reboot, *if* the controller is in a failed state the driver will pause on startup and allow interaction with the controller
+6. Repeat the update settings above, and hope it works!
+7. You can disable "Bootloader only" afterwards, although it has no effect when the controller is in a working state
 
 ## Home Assistant Z-Wave Integration Update
 
@@ -232,10 +204,12 @@ You can use the device update functionality provided by the [Z-Wave integration]
 
 1. Navigate to Settings -> Devices & Services -> Devices
 2. Select your Z-Wave controller Device
-3. Select "UPDATE" in the Device info panel.
-4. Select "YES" if you agree to the warning prompt.
-5. Select the "Upload Firmware" field to open the file selector, and choose the firmware file you downloaded from a source above.
-6. Select "BEGIN FIRMWARE UPDATE" to start the OTW update. Progress will be displayed in the dialog.
+3. Select "UPDATE" in the Device info panel
+4. Read the warning message and select "YES" if you are sure
+5. Select the "Upload Firmware" field to open the file selector, and choose the firmware file you downloaded from a source above, or drag and drop a file into the dialog box
+6. Select "BEGIN FIRMWARE UPDATE" to start the OTW update, and  progress will be displayed in the dialog
+
+If the update fails, it is often recoverable. The controller will reboot into the bootloader menu and Z-Wave JS will fail to start. **HA does not support recovery**. You will need to switch to Z-Wave JS and use its update recovery method (describe above), or use the flash utility method (described below).
 
 ## Z-Wave JS Flash Utility Update
 
@@ -247,7 +221,15 @@ npx -y @zwave-js/flash /dev/ttyUSB0 /path/to/fw/fw.gbl
 
 Use the `--verbose` command line option to see detailed logging.
 
+The flash utility can also recover the controller if it is stuck in the bootloader menu from a previous update failure.
+
 :warning: Be sure to stop any other Z-Wave JS applications prior to running the above. Otherwise, the update can fail and the controller will be hung at the bootloader.
+
+If you are using HAOS, you can run this utility within either of the Terminal/SSH add-ons. You will need to install the Node Package Manager (NPM) first:
+
+```console
+apk add npm
+```
 
 ## Container Flash Update
 
