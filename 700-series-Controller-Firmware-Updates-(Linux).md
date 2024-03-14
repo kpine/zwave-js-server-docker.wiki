@@ -48,8 +48,6 @@ There are multiple certified releases being maintained at this time. The latest 
 
 We recommend always using the vendor provided files and versions to reduce the risk of bricking your controller. Use other versions and files at your own risk. All downloads linked here go directly to their respective vendor websites.
 
-Before flashing any firmware, verify the checksum of the downloaded file with the `md5sum` utility and compare with the values listed. If the values do not match, try downloading again or submit an issue if you believe there is a problem with the checksums listed.
-
 Select a product:
 
 <!-- no toc -->
