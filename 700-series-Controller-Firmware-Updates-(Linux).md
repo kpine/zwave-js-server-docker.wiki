@@ -33,7 +33,7 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 There are multiple certified releases being maintained at this time. The latest of these are:
 
-- **7.21.1** based on [Gecko SDK v4.4.1](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.4.1) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.1.0.pdf))
+- **7.21.2** based on [Gecko SDK v4.4.2](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.4.2) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.2.0.pdf))
 - **7.20.3** based on [Gecko SDK v4.3.3](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.3.3) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.20.3.0.pdf))
 - **7.19.5** based on [Gecko SDK v4.2.5](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.5) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14910-7.19.5.0.pdf))
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf))
@@ -107,16 +107,16 @@ The firmware file to install depends on your requirements:
 Latest and stable releases:
 
 - BRD4201A
-  - **7.21.1** (latest)
-    - There is no direct download. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.1/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4201A.gbl` file manually.
-    - *MD5 checksum:* `f368ecb6d3744e24ac8d9dfe3adbbc85`
+  - **7.21.2** (latest)
+    - There is no direct download. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.2/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4201A.gbl` file manually.
+    - *MD5 checksum:* `50b279a7765b5f385bf9bcf9e71cbd43`
   - **7.18.8** (stable)
     - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl)
     - *MD5 checksum:* `38df5ac73299169c957f257f2d8c3cff`
 - BRD4206A
-  - **7.21.1** (latest)
-    - There is no direct download. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.1/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4206A.gbl` file manually.
-    - *MD5 checksum:* `2121555bff05101b1843070340f833e9`
+  - **7.21.2** (latest)
+    - There is no direct download. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.2/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4206A.gbl` file manually.
+    - *MD5 checksum:* `eb5a860d6ef99a4e3a1543fcf4deb5f4`
   - **7.18.8** (stable)
     - Download [zwave_ncp_serial_api_controller_BRD4206A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl)
     - *MD5 checksum:* `496924733c76a82eadef0ca4a848ea54`
@@ -168,7 +168,7 @@ Official Zooz update instructions and downloads:
 
 ## Other Downloads
 
-Download the v4.4.1 [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.1/demo-applications.zip) archive for all of the firmware files.
+Download the v4.4.2 [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.2/demo-applications.zip) archive for all of the firmware files.
 
 # Firmware Update Instructions
 
