@@ -9,34 +9,24 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 ## Table of Contents
 
 - [Disclaimer](#disclaimer)
-- [Firmware Downloads](#firmware-downloads)
-  - [Aeotec Z-Stick 7 or Z-Pi 7](#aeotec-z-stick-7-or-z-pi-7)
-  - [Everspring SA370](#everspring-sa370)
-  - [HomeSeer SmartStick+ G3 or Z-NET G3](#homeseer-smartstick-g3-or-z-net-g3)
-  - [Silicon Labs UZB-7 (SLUSB001A)](#silicon-labs-uzb-7-slusb001a)
-  - [Z-Wave.Me RaZberry 7](#z-waveme-razberry-7)
-  - [Zooz ZAC93 800 Long Range GPIO module](#zooz-zac93-800-long-range-gpio-module)
-  - [Zooz ZST10 700 Z-Wave Stick](#zooz-zst10-700-z-wave-stick)
-  - [Zooz ZST39 800 Long Range Z-Wave Stick](#zooz-zst39-800-long-range-z-wave-stick)
-  - [Other Downloads](#other-downloads)
+- [SDK and Firmware Downloads](#sdk-and-firmware-downloads)
 - [Firmware Update Instructions](#firmware-update-instructions)
-  - [Z-Wave JS UI Update](#z-wave-js-ui-update)
-  - [Home Assistant Z-Wave Integration Update](#home-assistant-z-wave-integration-update)
-  - [Z-Wave JS Flash Utility Update](#z-wave-js-flash-utility-update)
-  - [Container Flash Update](#container-flash-update)
 
 # Disclaimer
 
 :warning: While much effort has been made to provide accurate and up-to-date information and instructions, the information here may become out-of-date or contain mistakes. We provide this information on an "as-is" basis and make no warranty regarding any information provided on or through it, and disclaim liability for damages resulting from using it. See [License](https://github.com/kpine/zwave-js-server-docker/blob/main/LICENSE) for details.
 
-# Firmware Downloads
+# SDK and Firmware Downloads
 
 There are multiple certified releases being maintained at this time. The latest of these are:
 
+- **7.22.0** based on [Simplicity SDK 2024.6.0](https://github.com/SiliconLabs/simplicity_sdk/releases/tag/v2024.6.0) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.22.0.0.pdf)) - 800-series only
 - **7.21.3** based on [Gecko SDK v4.4.3](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.4.3) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.3.0.pdf))
 - **7.20.3** based on [Gecko SDK v4.3.3](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.3.3) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.20.3.0.pdf))
 - **7.19.5** based on [Gecko SDK v4.2.5](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.5) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14910-7.19.5.0.pdf))
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf))
+
+:pencil: As of v7.22.0, the Gecko SDK has been replaced by the Simplicity SDK and support for 700-series controllers has been dropped. 
 
 :rotating_light: Z-Wave JS has reported an issue to Silicon Labs for a controller firmware bug. v7.18 or earlier is recommended at this time. This is issue 1227385 "The 700/800 controller can lock itself up. The controller is not able to send acknowledgements and the data transmitted is corrupted" added to the 7.21.0 release known issues. See the following discussions for details:
 
@@ -45,29 +35,37 @@ There are multiple certified releases being maintained at this time. The latest 
 
 :warning: If your controller is using a version earlier than v7.18.8, **do not** upgrade straight to v7.20 or later. Upgrade to v7.18.8 first, then to v7.20+.
 
-:warning: Downgrading versions is usually not possible. For example, if you update to a 7.20 version you cannot later downgrade to 7.19 or 7.18, etc.
+:warning: Downgrading versions is usually not possible as it is blocked by the Gecko bootloader. For example, if you update to a 7.20 version you cannot later downgrade to 7.19 or 7.18, etc. Error `0x18` is usually an indicator of this. In some cases the bootloader may be unlocked and allow the downgrade.
 
-:warning: Not all vendors support the latest versions. Some vendors use the same firmware files included with the Gecko SDK, but this is not guaranteed. Do not assume that you can install a Gecko SDK firmware on your device. Contact your vendor's support before installing an unsupported version from a newer Gecko SDK, as there may be reasons why they haven't updated to the latest or they may be using their own custom firmware.
+:warning: Not all vendors support the latest versions. Some vendors use the same firmware files included with the Simplicity / Gecko SDK, but this is not guaranteed. Do not assume that you can install a Simplicity / Gecko SDK firmware on your device. Contact your vendor's support before installing an unsupported version from a newer SDK, as there may be reasons why they haven't updated to the latest or they may be using their own custom firmware.
 
 We recommend always using the vendor provided files and versions to reduce the risk of bricking your controller. Use other versions and files at your own risk. All downloads linked here go directly to their respective vendor websites.
 
 Select a product:
 
 <!-- no toc -->
-- [Aeotec Z-Stick 7 or Z-Pi 7](#aeotec-z-stick-7-or-z-pi-7)
+- [Aeotec Z-Pi 7](#aeotec-z-stick-7-%2F-z-pi-7)
+- [Aeotec Z-Stick 7](#aeotec-z-stick-7-%2F-z-pi-7)
 - [Everspring SA370](#everspring-sa370)
-- [HomeSeer SmartStick+ G3 or Z-NET G3](#homeseer-smartstick-g3-or-z-net-g3)
+- [HomeSeer SmartStick G8](#homeseer-smartstick)
+- [HomeSeer SmartStick+ G3](#homeseer-smartstick)
+- [HomeSeer Z-NET G3](#homeseer-smartstick)
 - [Silicon Labs UZB-7 (SLUSB001A)](#silicon-labs-uzb-7-slusb001a)
-- [Z-Wave.Me RaZberry 7](#z-waveme-razberry-7)
-- [Zooz ZAC93 800 Long Range GPIO Module](#zooz-zac93-800-long-range-gpio-module)
-- [Zooz ZST10 700 Z-Wave Stick](#zooz-zst10-700-z-wave-stick)
-- [Zooz ZST39 800 Long Range Z-Wave Stick](#zooz-zst39-800-long-range-z-wave-stick)
+- [Silicon Labs EFR32xG28 Explorer Kit (xG28-EK2705A)](#silicon-labs-z-wave-800-series-kits)
+- [Silicon Labs Z-Wave 800 Series Development Kit (ZGM230-DK2603A)](#silicon-labs-z-wave-800-series-kits)
+- [Z-Wave.Me Multi-Protocol Controller](#z-wave.me)
+- [Z-Wave.Me RaZberry 7](#z-wave.me)
+- [Z-Wave.Me Z-Station](#z-wave.me)
+- [Z-Wave.Me mPCIe adaptor](#z-wave.me)
+- [Zooz ZAC93 800 Long Range GPIO Module](#zooz-z-wave-stick-%2F-gpio-modules)
+- [Zooz ZST10 700 Z-Wave Stick](#zooz-z-wave-stick-%2F-gpio-modules)
+- [Zooz ZST39 800 Long Range Z-Wave Stick](#zooz-z-wave-stick-%2F-gpio-modules)
 
 For alternative download options, see [other downloads](#other-downloads).
 
 Missing a product? Let us know by [submitting an issue](https://github.com/kpine/zwave-js-server-docker/issues/new).
 
-## Aeotec Z-Stick 7 or Z-Pi 7
+## Aeotec Z-Stick 7 / Z-Pi 7
 
 The *Z-Stick 7* and *Z-Pi 7* are 700-series controllers based on the EFR32ZG14 chipset.
 
@@ -86,9 +84,11 @@ Known working versions:
   - Download [ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl)
   - *MD5 checksum:* `6cc0961168d209221869bdfd64d5a138`
 
-## HomeSeer SmartStick+ G3 or Z-NET G3
+## HomeSeer SmartStick
 
-The *SmartStick+ G3* and *Z-NET G3* are 700-series controllers; the SmartStick is based on the ZGM130S module.
+- *SmartStick G8* is an 800-series controller
+- *SmartStick+ G3* is a 700-series controller based on the ZGM130S module
+- *Z-NET G3* is a 700-series controller
 
 Refer to the official HomeSeer update instructions:
 
@@ -129,49 +129,39 @@ Official Silicon Labs update instructions:
 - [Z-Wave 700/800: OTW of Controller](https://community.silabs.com/s/article/z-wave-700-otw-of-controller)
 - [Z-Wave 700: Programming UZB7 Controller Stick](https://community.silabs.com/s/article/z-wave-700-programming-uzb7-controller-stick)
 
-## Z-Wave.Me RaZberry 7
+## Silicon Labs Z-Wave 800 Series Kits
 
-:warning: The RaZberry 7 controllers use custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Z-Wave.Me firmware.
+- [*800 Series Dev Kit (ZGM230-DK2603A)*](https://www.silabs.com/development-tools/wireless/z-wave/z-wave-800-dev-kit?tab=overview) is based on the ZGM230S SiP module and utilizes the BRD2603A radio board. It is a multifunction device that can be used as either a controller are an end device depending on how it's programmed.
+- [*EFR32xG29 Explorer Kit (xG28-EK2705A)*](https://www.silabs.com/development-tools/wireless/efr32xg28-explorer-kit?tab=overview) is based on the EFR32ZG28B312F1024IM48 SOC and utilizes the BRD2705A radio board.  It is a multifunction device that can be used as either a controller are an end device depending on how it's programmed.
+
+The preferred way to update the firmware on either of the above devices is with Simplicity Studio.
+
+## Z-Wave.Me
+
+:warning: The Z-Wave.ME controllers use custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Z-Wave.Me firmware.
 
 Refer to the official Z-Wave.Me update instructions and downloads:
 
 - [UZB/RaZberry Firmwares](https://z-wave.me/support/uzbrazberry-firmwares/)
 
-## Zooz ZAC93 800 Long Range GPIO module
+## Zooz Z-Wave Stick / GPIO Modules
 
-The *ZAC93 800 Long Range GPIO module* is an 800-series controller based on the EFR32ZG23A chipset.
+- *ZAC93 800 Long Range GPIO module* is an 800-series controller based on the EFR32ZG23A chipset
+- *ZST39 800 Long Range Z-Wave Stick* is an 800-series controller based on the EFR32ZG23A chipset
+- *ZST10 700 Z-Wave Stick* is a 700-series controller based on the ZGM130S module
 
-:warning: This device uses a custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Zooz firmware.
+:warning: Zooz devices uses custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Zooz firmware.
 
 Refer to the official Zooz update instructions and downloads:
 
 - [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/)
-
-## Zooz ZST10 700 Z-Wave Stick
-
-The *ZST10 700 Z-Wave Stick* is a 700-series controller based on the ZGM130S module.
-
-:warning: There are multiple versions of this device, some use the generic SiLabs firmware while others use a custom firmware. Use only Zooz firmware unless you know what you're doing.
-
-Refer to the official Zooz update instructions and downloads:
-
-- [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#)
-- [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/)
-
-## Zooz ZST39 800 Long Range Z-Wave Stick
-
-The *ZST39 800 Long Range Z-Wave Stick* is an 800-series controller based on the EFR32ZG23A chipset.
-
-:warning: This device uses a custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Zooz firmware.
-
-Official Zooz update instructions and downloads:
-
 - [How to Perform an OTW Firmware Update on Your ZST39 800 Long Range Z-Wave Stick](https://www.support.getzooz.com/kb/article/1276-how-to-perform-an-otw-firmware-update-on-your-zst39-800-long-range-z-wave-stick/)
-- [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/)
+- [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#)
 
 ## Other Downloads
 
-Download the v4.4.3 [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.3/demo-applications.zip) archive for all of the firmware files.
+- Download the Simplicity SDK 2024.6.0 [demo-applications.zip](https://github.com/SiliconLabs/simplicity_sdk/releases/download/v2024.6.0/demo-applications.zip) archive for all of the v7.22.0 firmware files.
+- Download the Gecko SDK v4.4.3 [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.3/demo-applications.zip) archive for all of the v7.21.3 firmware files.
 
 # Firmware Update Instructions
 
