@@ -44,8 +44,8 @@ We recommend always using the vendor provided files and versions to reduce the r
 ## Choose your device
 
 <!-- no toc -->
-- [Aeotec Z-Pi 7](#aeotec-z-stick-7-%2F-z-pi-7)
-- [Aeotec Z-Stick 7](#aeotec-z-stick-7-%2F-z-pi-7)
+- [Aeotec Z-Pi 7](#aeotec-z-stick-7--z-pi-7)
+- [Aeotec Z-Stick 7](#aeotec-z-stick-7--z-pi-7)
 - [Everspring SA370](#everspring-sa370)
 - [HomeSeer SmartStick G8](#homeseer-smartstick)
 - [HomeSeer SmartStick+ G3](#homeseer-smartstick)
@@ -53,13 +53,13 @@ We recommend always using the vendor provided files and versions to reduce the r
 - [Silicon Labs UZB-7 (SLUSB001A)](#silicon-labs-uzb-7-slusb001a)
 - [Silicon Labs EFR32xG28 Explorer Kit (xG28-EK2705A)](#silicon-labs-z-wave-800-series-kits)
 - [Silicon Labs Z-Wave 800 Series Development Kit (ZGM230-DK2603A)](#silicon-labs-z-wave-800-series-kits)
-- [Z-Wave.Me Multi-Protocol Controller](#z-wave.me)
-- [Z-Wave.Me RaZberry 7](#z-wave.me)
-- [Z-Wave.Me Z-Station](#z-wave.me)
-- [Z-Wave.Me mPCIe adaptor](#z-wave.me)
-- [Zooz ZAC93 800 Long Range GPIO Module](#zooz-z-wave-stick-%2F-gpio-modules)
-- [Zooz ZST10 700 Z-Wave Stick](#zooz-z-wave-stick-%2F-gpio-modules)
-- [Zooz ZST39 800 Long Range Z-Wave Stick](#zooz-z-wave-stick-%2F-gpio-modules)
+- [Z-Wave.Me Multi-Protocol Controller](#z-waveme)
+- [Z-Wave.Me RaZberry 7](#z-waveme)
+- [Z-Wave.Me Z-Station](#z-waveme)
+- [Z-Wave.Me mPCIe adaptor](#z-waveme)
+- [Zooz ZAC93 800 Long Range GPIO Module](#zooz-z-wave-stick--gpio-modules)
+- [Zooz ZST10 700 Z-Wave Stick](#zooz-z-wave-stick--gpio-modules)
+- [Zooz ZST39 800 Long Range Z-Wave Stick](#zooz-z-wave-stick--gpio-modules)
 
 For alternative download options, see [other downloads](#other-downloads).
 
