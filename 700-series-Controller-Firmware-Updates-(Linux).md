@@ -41,7 +41,7 @@ There are multiple certified releases being maintained at this time. The latest 
 
 We recommend always using the vendor provided files and versions to reduce the risk of bricking your controller. Use other versions and files at your own risk. All downloads linked here go directly to their respective vendor websites.
 
-Select a product:
+## Choose your device
 
 <!-- no toc -->
 - [Aeotec Z-Pi 7](#aeotec-z-stick-7-%2F-z-pi-7)
