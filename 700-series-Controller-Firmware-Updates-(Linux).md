@@ -20,15 +20,13 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 There are multiple certified releases being maintained at this time. The latest of these are:
 
-- **7.22.0** based on [Simplicity SDK 2024.6.0](https://github.com/SiliconLabs/simplicity_sdk/releases/tag/v2024.6.0) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.22.0.0.pdf)) - 800-series only
+- **7.22.1** based on [Simplicity SDK 2024.6.1](https://github.com/SiliconLabs/simplicity_sdk/releases/tag/v2024.6.1-0) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.22.1.0.pdf)) - 800-series only
 - **7.21.4** based on [Gecko SDK v4.4.4](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.4.4) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.4.0.pdf))
-- **7.20.3** based on [Gecko SDK v4.3.3](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.3.3) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.20.3.0.pdf))
-- **7.19.5** based on [Gecko SDK v4.2.5](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.2.5) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14910-7.19.5.0.pdf))
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf))
 
 :pencil: As of v7.22.0, the Gecko SDK has been replaced by the Simplicity SDK and support for 700-series controllers has been dropped, with 7.21.x being the last release.
 
-:rotating_light: Z-Wave JS has reported an issue to Silicon Labs for a controller firmware bug. It is recommended to stay on v7.18 or earlier, or upgrade to 7.22.0 or later for 800-series, and 7.21.4 or later for 700-series. See:
+:rotating_light: Z-Wave JS has reported an issue to Silicon Labs for a controller firmware bug. It is recommended to stay on v7.18 or earlier, or upgrade to 7.22.1 or later for 800-series, and 7.21.4 or later for 700-series. See:
 
 - [SDK 7.19.x: Controller locks up during transmission, not acknowledging incoming frames, missing SendData callback](https://community.silabs.com/s/question/0D58Y0000ArDLnLSQW/sdk-719x-controller-locks-up-during-transmission-not-acknowledging-incoming-frames-missing-senddata-callback?language=en_US)
 - [Controller reports being jammed during usage and provokes the Zwave network to stall for several seconds](https://community.silabs.com/s/question/0D5Vm0000036y3PKAQ/controller-reports-being-jammed-during-usage-and-provokes-the-zwave-network-to-stall-for-several-seconds?language=en_US)
@@ -72,7 +70,6 @@ The *Z-Stick 7* and *Z-Pi 7* are 700-series controllers based on the EFR32ZG14 c
 Refer to official Aeotec update instructions:
 
 - [Update Z-Stick 7 with Z-Wave JS UI](https://aeotec.freshdesk.com/support/solutions/articles/6000263744-update-z-stick-7-with-z-wavejs-ui)
-- [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutions/articles/6000252296-update-z-stick-7-with-windows)
 
 ## Everspring SA370
 
@@ -160,7 +157,7 @@ Refer to the official Zooz update instructions and downloads:
 
 ## Other Downloads
 
-- Download the Simplicity SDK 2024.6.0 [demo-applications.zip](https://github.com/SiliconLabs/simplicity_sdk/releases/download/v2024.6.0/demo-applications.zip) archive for all of the v7.22.0 firmware files.
+- Download the Simplicity SDK 2024.6.1 [demo-applications.zip](https://github.com/SiliconLabs/simplicity_sdk/releases/download/v2024.6.1-0/demo-applications.zip) archive for all of the v7.22.1 firmware files.
 - Download the Gecko SDK v4.4.4 [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.4/demo-applications.zip) archive for all of the v7.21.4 firmware files.
 
 # Firmware Update Instructions
