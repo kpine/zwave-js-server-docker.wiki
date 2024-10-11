@@ -20,7 +20,7 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 There are multiple certified releases being maintained at this time. The latest of these are:
 
-- **7.22.1** based on [Simplicity SDK 2024.6.1](https://github.com/SiliconLabs/simplicity_sdk/releases/tag/v2024.6.1-0) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.22.1.0.pdf)) - 800-series only
+- **7.22.2** based on [Simplicity SDK 2024.6.2](https://github.com/SiliconLabs/simplicity_sdk/releases/tag/v2024.6.2) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.22.2.0.pdf)) - 800-series only
 - **7.21.4** based on [Gecko SDK v4.4.4](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.4.4) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.4.0.pdf))
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf))
 
@@ -30,8 +30,6 @@ There are multiple certified releases being maintained at this time. The latest 
 
 - [SDK 7.19.x: Controller locks up during transmission, not acknowledging incoming frames, missing SendData callback](https://community.silabs.com/s/question/0D58Y0000ArDLnLSQW/sdk-719x-controller-locks-up-during-transmission-not-acknowledging-incoming-frames-missing-senddata-callback?language=en_US)
 - [Controller reports being jammed during usage and provokes the Zwave network to stall for several seconds](https://community.silabs.com/s/question/0D5Vm0000036y3PKAQ/controller-reports-being-jammed-during-usage-and-provokes-the-zwave-network-to-stall-for-several-seconds?language=en_US)
-
-:warning: If your controller is using a version earlier than v7.18.8, **do not** upgrade straight to v7.20 or later. Upgrade to v7.18.8 first, then to v7.20+.
 
 :warning: Downgrading versions is usually not possible as it is blocked by the Gecko bootloader. For example, if you update to a 7.20 version you cannot later downgrade to 7.19 or 7.18, etc. Error `0x18` is usually an indicator of this. In some cases the bootloader may be unlocked and allow the downgrade.
 
@@ -47,7 +45,7 @@ We recommend always using the vendor provided files and versions to reduce the r
 - [Everspring SA370](#everspring-sa370)
 - [HomeSeer SmartStick G8](#homeseer-smartstick)
 - [HomeSeer SmartStick+ G3](#homeseer-smartstick)
-- [HomeSeer Z-NET G3](#homeseer-smartstick)
+- [HomeSeer Z-NET G3](#homeseer-z-net)
 - [Silicon Labs UZB-7 (SLUSB001A)](#silicon-labs-uzb-7-slusb001a)
 - [Silicon Labs EFR32xG28 Explorer Kit (xG28-EK2705A)](#silicon-labs-z-wave-800-series-kits)
 - [Silicon Labs Z-Wave 800 Series Development Kit (ZGM230-DK2603A)](#silicon-labs-z-wave-800-series-kits)
@@ -85,11 +83,18 @@ Known working versions:
 
 - *SmartStick G8* is an 800-series controller
 - *SmartStick+ G3* is a 700-series controller based on the ZGM130S module
-- *Z-NET G3* is a 700-series controller
 
 Refer to the official HomeSeer update instructions:
 
-- [Updating Z-Wave Firmware for SmartStick+ or Z-NET](https://docs.homeseer.com/products/updating-z-wave-firmware-for-smartstick-or-z-net)
+- [SmartStick Firmware Updates](https://docs.homeseer.com/products/smartstick-firmware-updates)
+
+## HomeSeer Z-Net
+
+The *Z-NET G3* is a 700-series controller.
+
+Refer to the official HomeSeer update instructions:
+
+- [Z-NET G3 Firmware Updates](https://docs.homeseer.com/products/z-net-g3-firmware-updates)
 
 ## Silicon Labs UZB-7 (SLUSB001A)
 
@@ -157,7 +162,7 @@ Refer to the official Zooz update instructions and downloads:
 
 ## Other Downloads
 
-- Download the Simplicity SDK 2024.6.1 [demo-applications.zip](https://github.com/SiliconLabs/simplicity_sdk/releases/download/v2024.6.1-0/demo-applications.zip) archive for all of the v7.22.1 firmware files.
+- Download the Simplicity SDK 2024.6.2 [demo-applications.zip](https://github.com/SiliconLabs/simplicity_sdk/releases/download/v2024.6.2/demo-applications.zip) archive for all of the v7.22.2 firmware files.
 - Download the Gecko SDK v4.4.4 [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.4/demo-applications.zip) archive for all of the v7.21.4 firmware files.
 
 # Firmware Update Instructions
