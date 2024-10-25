@@ -140,11 +140,12 @@ The preferred way to update the firmware on either of the above devices is with 
 
 ## Z-Wave.Me
 
-:warning: The Z-Wave.ME controllers use custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Z-Wave.Me firmware.
+:warning: The Z-Wave.ME controllers use custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Z-Wave.Me firmware. The [Z-Way](https://z-wave.me/z-way/) software is the easiest and safest way to update.
 
 Refer to the official Z-Wave.Me update instructions and downloads:
 
 - [UZB/RaZberry Firmwares](https://z-wave.me/support/uzbrazberry-firmwares/)
+- [UZB/RazBerry Versions Graph](https://service.z-wave.me/expertui/uzb-stats/versions-graph.html?) (sometimes this lists newer versions than the previous page)
 
 ## Zooz Z-Wave Stick / GPIO Modules
 
