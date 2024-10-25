@@ -255,3 +255,7 @@ docker run --rm -it \
 Use the `--verbose` command line option to see detailed logging.
 
 :warning: Be sure to stop any other Z-Wave JS applications prior to running the above. Otherwise, the update can fail and the controller will be hung at the bootloader.
+
+## Minicom and Z-Modem
+
+Before Z-Wave JS supported OTW updates, the update procedure could be performed using the [Minicom](https://en.wikipedia.org/wiki/Minicom) terminal emulator. If for some reason you cannot use Z-Wave JS or other software, refer to the [archived instructions](https://github.com/kpine/zwave-js-server-docker/wiki/700-series-Controller-Firmware-Updates-(Linux)/81d1438cab11ef0f65f7f0f03dac9fea42d1eadc) to update manually with Minicom.
