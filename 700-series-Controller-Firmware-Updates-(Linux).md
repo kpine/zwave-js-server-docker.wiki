@@ -20,7 +20,7 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 There are multiple certified releases being maintained at this time. The latest of these are:
 
-- **7.22.2** based on [Simplicity SDK 2024.6.2](https://github.com/SiliconLabs/simplicity_sdk/releases/tag/v2024.6.2) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.22.2.0.pdf)) - 800-series only
+- **7.23.0** based on [Simplicity SDK 2024.6.2](https://github.com/SiliconLabs/simplicity_sdk/releases/tag/v2024.12.0) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.23.0.0.pdf)) - 800-series only
 - **7.21.5** based on [Gecko SDK v4.4.5](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.4.5) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.5.0.pdf))
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf))
 
@@ -178,7 +178,7 @@ Refer to the official Zooz update instructions and downloads:
 
 ## Other Downloads
 
-- Download the Simplicity SDK 2024.6.2 [demo-applications.zip](https://github.com/SiliconLabs/simplicity_sdk/releases/download/v2024.6.2/demo-applications.zip) archive for all of the v7.22.2 firmware files.
+- Download the Simplicity SDK 2024.6.2 [demo-applications.zip](https://github.com/SiliconLabs/simplicity_sdk/releases/download/v2024.12.0/demo-applications.zip) archive for all of the v7.23.0 firmware files.
 - Download the Gecko SDK v4.4.5 [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.5/demo-applications.zip) archive for all of the v7.21.5 firmware files.
 
 # Firmware Update Instructions
