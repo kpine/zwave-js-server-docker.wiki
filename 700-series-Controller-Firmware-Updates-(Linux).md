@@ -107,7 +107,7 @@ The firmware file to install depends on your requirements:
 - BRD4201A: +14dBm, with SAW filters
 - BRD4206A: +14dBm, Z-Wave Long Range (US only)
 
-:rotating_light: Some users have reported problems with versions 7.19, 7.20 and 7.21 for the the **BRD4206A** variant. These versions can result in severely reduced RF range. The BRD4201A variant works OK, however you lose Long Range capabilities. The 7.21 BRD4201A variant does not work. See [1](https://github.com/zwave-js/node-zwave-js/discussions/6161), [2](https://github.com/zwave-js/node-zwave-js/discussions/2544#discussioncomment-4884988) and [3](https://community.silabs.com/s/question/0D58Y0000ATI2q8SQD/upgraded-firmware-completely-lost-all-range?language=en_US) for details.
+:rotating_light: Some users have reported problems with versions 7.19, 7.20 and 7.21 for the the **BRD4206A** variant. These versions can result in severely reduced RF range. The BRD4201A variant works fine (in my testing Long Range still works). See [1](https://github.com/zwave-js/node-zwave-js/discussions/6161), [2](https://github.com/zwave-js/node-zwave-js/discussions/2544#discussioncomment-4884988) and [3](https://community.silabs.com/s/question/0D58Y0000ATI2q8SQD/upgraded-firmware-completely-lost-all-range?language=en_US) for details.
 
 Latest and stable releases:
 
