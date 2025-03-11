@@ -21,12 +21,12 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 There are multiple certified releases being maintained at this time. The latest of these are:
 
 - **7.23.1** based on [Simplicity SDK 2024.12.1](https://github.com/SiliconLabs/simplicity_sdk/releases/tag/v2024.12.1-0) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.23.1.0.pdf)) - 800-series only
-- **7.21.5** based on [Gecko SDK v4.4.5](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.4.5) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.5.0.pdf))
+- **7.21.6** based on [Gecko SDK v4.4.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.4.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.6.0.pdf))
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf))
 
 :pencil: As of v7.22.0, the Gecko SDK has been replaced by the Simplicity SDK and support for 700-series controllers has been dropped, with 7.21.x being the last release.
 
-:rotating_light: Z-Wave JS has reported an issue to Silicon Labs for a controller firmware bug. It is recommended to stay on v7.18 or earlier, or upgrade to 7.22.1 or later for 800-series, and 7.21.5 or later for 700-series. See:
+:rotating_light: Z-Wave JS has reported an issue to Silicon Labs for a controller firmware bug. It is recommended to stay on v7.18 or earlier, or upgrade to 7.22.1 or later for 800-series, and 7.21.6 or later for 700-series. See:
 
 - [SDK 7.19.x: Controller locks up during transmission, not acknowledging incoming frames, missing SendData callback](https://community.silabs.com/s/question/0D58Y0000ArDLnLSQW/sdk-719x-controller-locks-up-during-transmission-not-acknowledging-incoming-frames-missing-senddata-callback?language=en_US)
 - [Controller reports being jammed during usage and provokes the Zwave network to stall for several seconds](https://community.silabs.com/s/question/0D5Vm0000036y3PKAQ/controller-reports-being-jammed-during-usage-and-provokes-the-zwave-network-to-stall-for-several-seconds?language=en_US)
@@ -112,16 +112,16 @@ The firmware file to install depends on your requirements:
 Latest and stable releases:
 
 - BRD4201A
-  - **7.21.5** (latest)
-    - There is no direct download. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.5/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4201A.gbl` file manually.
-    - *MD5 checksum:* `fe9c730c1938157f52ca2ac2bbfdb3a9`
+  - **7.21.6** (latest)
+    - There is no direct download. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.6/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4201A.gbl` file manually.
+    - *MD5 checksum:* `a3b48ecb428ae38cf5878c1e13153018`
   - **7.18.8** (stable)
     - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl)
     - *MD5 checksum:* `38df5ac73299169c957f257f2d8c3cff`
 - BRD4206A
-  - **7.21.5** (latest)
-    - There is no direct download. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.5/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4206A.gbl` file manually.
-    - *MD5 checksum:* `737f953f7b2482ee0b7aef7805dbc283`
+  - **7.21.6** (latest)
+    - There is no direct download. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.6/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4206A.gbl` file manually.
+    - *MD5 checksum:* `1880e482060b2966dc1a403acf6d9f0a`
   - **7.18.8** (stable)
     - Download [zwave_ncp_serial_api_controller_BRD4206A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl)
     - *MD5 checksum:* `496924733c76a82eadef0ca4a848ea54`
@@ -129,15 +129,15 @@ Latest and stable releases:
 Here are some shell commands (Linux, etc.) to download and extract the files from the `demo-applications.zip` file:
 
 ```console
-# Download 7.21.5 package
-wget https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.5/demo-applications.zip
+# Download
+wget https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.6/demo-applications.zip
 
-# BRD4201A
+# unzip
 unzip -o -j demo-applications.zip protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl
-7z -y e demo-applications.zip protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl
-
-# BRD4206A
 unzip -o -j demo-applications.zip protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl
+
+# 7z
+7z -y e demo-applications.zip protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl
 7z -y e demo-applications.zip protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl
 ```
 
@@ -179,7 +179,7 @@ Refer to the official Zooz update instructions and downloads:
 ## Other Downloads
 
 - Download the Simplicity SDK 2024.12.1 [demo-applications.zip](https://github.com/SiliconLabs/simplicity_sdk/releases/download/v2024.12.1-0/demo-applications.zip) archive for all of the v7.23.1 firmware files.
-- Download the Gecko SDK v4.4.5 [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.5/demo-applications.zip) archive for all of the v7.21.5 firmware files.
+- Download the Gecko SDK v4.4.6 [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.6/demo-applications.zip) archive for all of the v7.21.6 firmware files.
 
 # Firmware Update Instructions
 
