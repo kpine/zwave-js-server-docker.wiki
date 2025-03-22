@@ -265,7 +265,7 @@ This section applies to 700-series controllers which can be upgraded using the S
 
 There are a number of buggy firmware versions that have been released. Upgrading to one of these versions may fail, or even worse, brick the controller. Consult this version compatibility matrix before applying an upgrade:
 
-TODO
+![z-wave_OTW_update_map](https://github.com/user-attachments/assets/bf017705-6a6b-4ef7-a467-361e21c45922)
 
 Find the row of your current SDK version on the left-most column of the matrix. Then find the column corresponding to the firmware version you intend to upgrade to. If the row/column intersecting cell contains `0x18`, then the update will fail. If the cell contains `Brick`, then the update will brick you controller. Only choose updates that indicate `Success`!
 
