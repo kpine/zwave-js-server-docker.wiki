@@ -42,6 +42,9 @@ There are multiple certified releases being maintained at this time. The latest 
 - **7.21.6** based on [Gecko SDK v4.4.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.4.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.6.0.pdf))
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf))
 
+> [!TIP]
+> Before upgrading your controller, make an NVM backup using [Z-Wave JS UI](https://zwave-js.github.io/zwave-js-ui/#/). In case of a catastrophic failure (controller brick) you will be able to restore the NVM and entire Z-Wave network onto a new replacement controller.
+
 > [!NOTE]
 > As of v7.22.0, the Gecko SDK has been replaced by the Simplicity SDK and support for 700-series controllers has been dropped, with 7.21.x being the last release.
 
