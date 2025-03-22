@@ -10,11 +10,29 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 - [Disclaimer](#disclaimer)
 - [SDK and Firmware Downloads](#sdk-and-firmware-downloads)
+  - [Choose your device](#choose-your-device)
+  - [Aeotec Z-Stick 7 / Z-Pi 7](#aeotec-z-stick-7--z-pi-7)
+  - [Everspring SA370](#everspring-sa370)
+  - [HomeSeer SmartStick](#homeseer-smartstick)
+  - [HomeSeer Z-Net](#homeseer-z-net)
+  - [Silicon Labs UZB-7 (SLUSB001A)](#silicon-labs-uzb-7-slusb001a)
+  - [Silicon Labs Z-Wave 800 Series Kits](#silicon-labs-z-wave-800-series-kits)
+  - [Z-Wave.Me](#z-waveme)
+  - [Zooz ZST10 700 Z-Wave Stick](#zooz-zst10-700-z-wave-stick)
+  - [Zooz Z-Wave 800 Stick / GPIO Modules](#zooz-z-wave-800-stick--gpio-modules)
+  - [Other Downloads](#other-downloads)
+  - [700-Series Firmware Compatibility](#700-series-firmware-compatibility)
 - [Firmware Update Instructions](#firmware-update-instructions)
+  - [Z-Wave JS UI Update](#z-wave-js-ui-update)
+  - [Home Assistant Z-Wave Integration Update](#home-assistant-z-wave-integration-update)
+  - [Z-Wave JS Flash Utility Update](#z-wave-js-flash-utility-update)
+  - [Container Flash Update](#container-flash-update)
+  - [Minicom and Z-Modem](#minicom-and-z-modem)
 
 # Disclaimer
 
-:warning: While much effort has been made to provide accurate and up-to-date information and instructions, the information here may become out-of-date or contain mistakes. We provide this information on an "as-is" basis and make no warranty regarding any information provided on or through it, and disclaim liability for damages resulting from using it. See [License](https://github.com/kpine/zwave-js-server-docker/blob/main/LICENSE) for details.
+> [!WARNING]
+> While much effort has been made to provide accurate and up-to-date information and instructions, the information here may become out-of-date or contain mistakes. We provide this information on an "as-is" basis and make no warranty regarding any information provided on or through it, and disclaim liability for damages resulting from using it. See [License](https://github.com/kpine/zwave-js-server-docker/blob/main/LICENSE) for details.
 
 # SDK and Firmware Downloads
 
@@ -24,16 +42,20 @@ There are multiple certified releases being maintained at this time. The latest 
 - **7.21.6** based on [Gecko SDK v4.4.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.4.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.6.0.pdf))
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf))
 
-:pencil: As of v7.22.0, the Gecko SDK has been replaced by the Simplicity SDK and support for 700-series controllers has been dropped, with 7.21.x being the last release.
+> [!NOTE]
+> As of v7.22.0, the Gecko SDK has been replaced by the Simplicity SDK and support for 700-series controllers has been dropped, with 7.21.x being the last release.
 
-:rotating_light: Z-Wave JS has reported an issue to Silicon Labs for a controller firmware bug. It is recommended to stay on v7.18 or earlier, or upgrade to 7.22.1 or later for 800-series, and 7.21.6 or later for 700-series. See:
+> [!CAUTION]
+> Z-Wave JS has reported an issue to Silicon Labs for a controller firmware bug. It is recommended to stay on v7.18 or earlier, or upgrade to 7.22.1 or later for 800-series, and 7.21.6 or later for 700-series. See:
+>
+> - [SDK 7.19.x: Controller locks up during transmission, not acknowledging incoming frames, missing SendData callback](https://community.silabs.com/s/question/0D58Y0000ArDLnLSQW/sdk-719x-controller-locks-up-during-transmission-not-acknowledging-incoming-frames-missing-senddata-callback?language=en_US)
+> - [Controller reports being jammed during usage and provokes the Zwave network to stall for several seconds](https://community.silabs.com/s/question/0D5Vm0000036y3PKAQ/controller-reports-being-jammed-during-usage-and-provokes-the-zwave-network-to-stall-for-several-seconds?language=en_US)
 
-- [SDK 7.19.x: Controller locks up during transmission, not acknowledging incoming frames, missing SendData callback](https://community.silabs.com/s/question/0D58Y0000ArDLnLSQW/sdk-719x-controller-locks-up-during-transmission-not-acknowledging-incoming-frames-missing-senddata-callback?language=en_US)
-- [Controller reports being jammed during usage and provokes the Zwave network to stall for several seconds](https://community.silabs.com/s/question/0D5Vm0000036y3PKAQ/controller-reports-being-jammed-during-usage-and-provokes-the-zwave-network-to-stall-for-several-seconds?language=en_US)
+> [!WARNING]
+> Downgrading versions is usually not possible as it is blocked by the Gecko bootloader. For example, if you update to a 7.20 version you cannot later downgrade to 7.19 or 7.18, etc. Error `0x18` is usually an indicator of this. In some cases the bootloader may be unlocked and allow the downgrade.
 
-:warning: Downgrading versions is usually not possible as it is blocked by the Gecko bootloader. For example, if you update to a 7.20 version you cannot later downgrade to 7.19 or 7.18, etc. Error `0x18` is usually an indicator of this. In some cases the bootloader may be unlocked and allow the downgrade.
-
-:warning: Not all vendors support the latest versions. Some vendors use the same firmware files included with the Simplicity / Gecko SDK, but this is not guaranteed. Do not assume that you can install a Simplicity / Gecko SDK firmware on your device. Contact your vendor's support before installing an unsupported version from a newer SDK, as there may be reasons why they haven't updated to the latest or they may be using their own custom firmware.
+> [!IMPORTANT]
+> Not all vendors support the latest versions. Some vendors use the same firmware files included with the Simplicity / Gecko SDK, but this is not guaranteed. Do not assume that you can install a Simplicity / Gecko SDK firmware on your device. Contact your vendor's support before installing an unsupported version from a newer SDK, as there may be reasons why they haven't updated to the latest or they may be using their own custom firmware.
 
 We recommend always using the vendor provided files and versions to reduce the risk of bricking your controller. Use other versions and files at your own risk. All downloads linked here go directly to their respective vendor websites.
 
@@ -67,7 +89,11 @@ The *Z-Stick 7* and *Z-Pi 7* are 700-series controllers based on the EFR32ZG14 c
 
 Refer to official Aeotec update instructions:
 
-- [Update Z-Stick 7 with Z-Wave JS UI](https://aeotec.freshdesk.com/support/solutions/articles/6000263744-update-z-stick-7-with-z-wavejs-ui)
+- [Update Z-Stick 7 with Z-WaveJS UI](https://aeotec.freshdesk.com/support/solutions/articles/6000263744-update-z-stick-7-with-z-wavejs-ui)
+- [Update Z-Stick 7 with Windows](https://aeotec.freshdesk.com/support/solutions/articles/6000252296-update-z-stick-7-with-windows-v7-18-8-v7-21-5-)
+- [Update Z-Pi 7 with ZWaveJS UI](https://aeotec.freshdesk.com/support/solutions/articles/6000263745-update-z-pi-7-with-zwavejs-ui-v7-18-2-v7-21-5-)
+- [Update Z-Pi 7 with Raspbian OS / RPi](https://aeotec.freshdesk.com/support/solutions/articles/6000252820-update-z-pi-7-with-raspbian-os-rpi-v7-18-8-)
+- [How to downgrade Z-Stick 7 with ZWaveJS UI](https://aeotec.freshdesk.com/support/solutions/articles/6000269364-how-to-downgrade-z-stick-7-with-zwavejs-ui)
 
 ## Everspring SA370
 
@@ -107,7 +133,11 @@ The firmware file to install depends on your requirements:
 - BRD4201A: +14dBm, with SAW filters
 - BRD4206A: +14dBm, Z-Wave Long Range (US only)
 
-:rotating_light: Some users have reported problems with versions 7.19, 7.20 and 7.21 for the the **BRD4206A** variant. These versions can result in severely reduced RF range. The BRD4201A variant works fine (in my testing Long Range still works). See [1](https://github.com/zwave-js/node-zwave-js/discussions/6161), [2](https://github.com/zwave-js/node-zwave-js/discussions/2544#discussioncomment-4884988) and [3](https://community.silabs.com/s/question/0D58Y0000ATI2q8SQD/upgraded-firmware-completely-lost-all-range?language=en_US) for details.
+> [!WARNING]
+> Some users have reported problems with versions 7.19, 7.20 and 7.21 for the the **BRD4206A** variant. These versions can result in severely reduced RF range. The BRD4201A variant works fine (and in my testing Long Range still works). See [1](https://github.com/zwave-js/node-zwave-js/discussions/6161), [2](https://github.com/zwave-js/node-zwave-js/discussions/2544#discussioncomment-4884988) and [3](https://community.silabs.com/s/question/0D58Y0000ATI2q8SQD/upgraded-firmware-completely-lost-all-range?language=en_US) for details.
+
+> [!CAUTION]
+> Always upgrade to v7.18.8 before going to v7.21 or later. Upgrading directly to v7.21 with versions before v7.18.8 may either fail or brick the controller. Always upgrade to v7.18.8 first, then v7.21. See [700-Series Firmware Compatibility](#700-series-firmware-compatibility) for details.
 
 Latest and stable releases:
 
@@ -139,6 +169,9 @@ unzip -o -j demo-applications.zip protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_
 # 7z
 7z -y e demo-applications.zip protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl
 7z -y e demo-applications.zip protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl
+
+# Verify checksum
+md5sum zwave_ncp_serial_api_controller_*.gbl
 ```
 
 Official Silicon Labs update instructions:
@@ -155,31 +188,90 @@ The preferred way to update the firmware on either of the above devices is with 
 
 ## Z-Wave.Me
 
-:warning: The Z-Wave.ME controllers use custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Z-Wave.Me firmware. The [Z-Way](https://z-wave.me/z-way/) software is the easiest and safest way to update.
+The Z-Wave.ME controllers use custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Z-Wave.Me firmware. The [Z-Way](https://z-wave.me/z-way/) software is the easiest and safest way to update.
 
 Refer to the official Z-Wave.Me update instructions and downloads:
 
 - [UZB/RaZberry Firmwares](https://z-wave.me/support/uzbrazberry-firmwares/)
 - [UZB/RazBerry Versions Graph](https://service.z-wave.me/expertui/uzb-stats/versions-graph.html?) (sometimes this lists newer versions than the previous page)
 
-## Zooz Z-Wave Stick / GPIO Modules
+## Zooz ZST10 700 Z-Wave Stick
+
+The Zooz ZST10 700 Z-Wave Stick controller is a BRD4202A radio board (ZGM130S module). This controller is discontinued and receives no further updates. The last SDK version provided by Zooz is v7.18.3. This is sufficient for most users.
+
+Refer to the official Zooz update instructions and downloads:
+
+- [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/)
+- [How to Perform an OTW Firmware Update on Your ZST10 700 Z-Wave Stick ](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/)
+- [ZST10 700 Z-Wave Stick Change Log ](https://www.support.getzooz.com/kb/article/1351-zst10-700-z-wave-stick-change-log/)
+
+There may be multiple revisions of the ZST10. The oldest ones use the official Silicon Labs Gecko SDK for the BRD4202A radio board, which means they can be upgraded using the firmware files from the Gecko SDK. These revisions identify as "Silicon Labs CP210x UART Bridge" USB devices.
+
+```console
+$ lsusb -d 10c4:
+Bus 001 Device 003: ID 10c4:ea60 Silicon Labs CP210x UART Bridge
+```
+
+If your ZST10 700 identifies as a Zooz, it is not upgradable past v7.18.3.
+
+> [!CAUTION]
+> Always upgrade to v7.18.8 before going to v7.21 or later. Upgrading directly to v7.21 with versions before v7.18.8 may either fail or brick the controller. Always upgrade to v7.18.8 first, then v7.21. See [700-Series Firmware Compatibility](#700-series-firmware-compatibility) for details.
+> 
+Latest and stable releases:
+
+- **7.18.8** (stable)
+  - Download [zwave_ncp_serial_api_controller_BRD4202A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/refs/tags/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4202A.gbl)
+  - *MD5 checksum:* `fd779040e09d2c93fb30d16bdfda85f3` 
+- **7.21.6** (latest)
+  - There is no direct download. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.6/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4202A.gbl` file manually.
+  - *MD5 checksum:* `dce52f8136758d4af1ab0a1d8afb70f5`
+  
+Here are some shell commands (Linux, etc.) to download and extract the file from the `demo-applications.zip` file:
+
+```console
+# Download
+wget https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.6/demo-applications.zip
+
+# unzip
+unzip -o -j demo-applications.zip protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4202A.gbl
+
+# 7z
+7z -y e demo-applications.zip protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4202A.gbl
+
+# Verify checksum
+md5sum zwave_ncp_serial_api_controller_BRD4202A.gbl
+```
+
+## Zooz Z-Wave 800 Stick / GPIO Modules
 
 - *ZAC93 800 Long Range GPIO module* is an 800-series controller based on the EFR32ZG23A chipset
 - *ZST39 800 Long Range Z-Wave Stick* is an 800-series controller based on the EFR32ZG23A chipset
-- *ZST10 700 Z-Wave Stick* is a 700-series controller based on the ZGM130S module
 
-:warning: Zooz devices uses custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Zooz firmware.
+Zooz devices uses custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Zooz firmware.
 
 Refer to the official Zooz update instructions and downloads:
 
 - [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/)
 - [How to Perform an OTW Firmware Update on Your ZST39 800 Long Range Z-Wave Stick](https://www.support.getzooz.com/kb/article/1276-how-to-perform-an-otw-firmware-update-on-your-zst39-800-long-range-z-wave-stick/)
-- [How to Perform an OTA Firmware Update on Your ZST10 700 Z-Wave Stick](https://www.support.getzooz.com/kb/article/931-how-to-perform-an-ota-firmware-update-on-your-zst10-700-z-wave-stick/#)
 
 ## Other Downloads
 
 - Download the Simplicity SDK 2024.12.1 [demo-applications.zip](https://github.com/SiliconLabs/simplicity_sdk/releases/download/v2024.12.1-0/demo-applications.zip) archive for all of the v7.23.1 firmware files.
 - Download the Gecko SDK v4.4.6 [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.6/demo-applications.zip) archive for all of the v7.21.6 firmware files.
+
+## 700-Series Firmware Compatibility
+
+This section applies to 700-series controllers which can be upgraded using the Silicon Labs Gecko SDK firmware.
+
+There are a number of buggy firmware versions that have been released. Upgrading to one of these versions may fail, or even worse, brick the controller. Consult this version compatibility matrix before applying an upgrade:
+
+TODO
+
+Find the row of your current SDK version on the left-most column of the matrix. Then find the column corresponding to the firmware version you intend to upgrade to. If the row/column intersecting cell contains `0x18`, then the update will fail. If the cell contains `Brick`, then the update will brick you controller. Only choose updates that indicate `Success`!
+
+In general, if your version is v7.18 or earlier, the safest method is to upgrade to the latest v7.18 version first, then upgrade to the latest v7.21. Do not upgrade to any versions in-between those. Of course, consult your vendor's instructions first.
+
+This compatibility matrix was provided in the Silicon Labs Z-Wave forum in a post titled [*Z-Wave v7.17.2*](https://community.silabs.com/s/question/0D5Vm00000JAwbsKAD/zwave-v7172?language=en_US). A direct download to the original attachment can be found at [z-wave_OTW_update_map](https://community.silabs.com/s/contentdocument/069Vm00000BZtbBIAT?language=en_US).
 
 # Firmware Update Instructions
 
@@ -232,9 +324,10 @@ Use the `--verbose` command line option to see detailed logging.
 
 The flash utility can also recover the controller if it is stuck in the bootloader menu from a previous update failure.
 
-:warning: Be sure to stop any other Z-Wave JS applications prior to running the above. Otherwise, the update can fail and the controller will be hung at the bootloader.
+> [!WARNING]
+> Be sure to stop any other Z-Wave JS applications prior to running the above. Otherwise, the update can fail and the controller will be hung at the bootloader.
 
-If you are using HAOS, you can run this utility within either of the Terminal/SSH add-ons. You will need to install the Node Package Manager (NPM) first:
+If you are using HAOS, you can run the `npx` utility within either of the Terminal/SSH add-ons. You will need to install the Node Package Manager (npm) first:
 
 ```console
 apk add npm
@@ -254,7 +347,8 @@ docker run --rm -it \
 
 Use the `--verbose` command line option to see detailed logging.
 
-:warning: Be sure to stop any other Z-Wave JS applications prior to running the above. Otherwise, the update can fail and the controller will be hung at the bootloader.
+> [!WARNING]
+> Be sure to stop any other Z-Wave JS applications prior to running the above. Otherwise, the update can fail and the controller will be hung at the bootloader.
 
 ## Minicom and Z-Modem
 
