@@ -1,33 +1,16 @@
-<!-- omit in toc -->
+<!-- omit from toc -->
 # Overview
 
 This guide describes where to download Over-The-Wire (OTW) firmware upgrade files for Z-Wave 700 and 800-series controllers, and how to flash the controllers using freely available tools.
 
 If using unofficial tools does not appeal to you, stop now and follow your vendor's official instructions, or contact them directly for support. See [Disclaimer](#disclaimer).
 
-<!-- omit in toc -->
+<!-- omit from toc -->
 ## Table of Contents
 
 - [Disclaimer](#disclaimer)
 - [SDK and Firmware Downloads](#sdk-and-firmware-downloads)
-  - [Choose your device](#choose-your-device)
-  - [Aeotec Z-Stick 7 / Z-Pi 7](#aeotec-z-stick-7--z-pi-7)
-  - [Everspring SA370](#everspring-sa370)
-  - [HomeSeer SmartStick](#homeseer-smartstick)
-  - [HomeSeer Z-Net](#homeseer-z-net)
-  - [Silicon Labs UZB-7 (SLUSB001A)](#silicon-labs-uzb-7-slusb001a)
-  - [Silicon Labs Z-Wave 800 Series Kits](#silicon-labs-z-wave-800-series-kits)
-  - [Z-Wave.Me](#z-waveme)
-  - [Zooz ZST10 700 Z-Wave Stick](#zooz-zst10-700-z-wave-stick)
-  - [Zooz Z-Wave 800 Stick / GPIO Modules](#zooz-z-wave-800-stick--gpio-modules)
-  - [Other Downloads](#other-downloads)
-  - [700-Series Firmware Compatibility](#700-series-firmware-compatibility)
 - [Firmware Update Instructions](#firmware-update-instructions)
-  - [Z-Wave JS UI Update](#z-wave-js-ui-update)
-  - [Home Assistant Z-Wave Integration Update](#home-assistant-z-wave-integration-update)
-  - [Z-Wave JS Flash Utility Update](#z-wave-js-flash-utility-update)
-  - [Container Flash Update](#container-flash-update)
-  - [Minicom and Z-Modem](#minicom-and-z-modem)
 
 # Disclaimer
 
@@ -65,26 +48,36 @@ We recommend always using the vendor provided files and versions to reduce the r
 ## Choose your device
 
 <!-- no toc -->
-- [Aeotec Z-Pi 7](#aeotec-z-stick-7--z-pi-7)
-- [Aeotec Z-Stick 7](#aeotec-z-stick-7--z-pi-7)
+- [Aeotec Z-Pi 7 (ZWA025)](#aeotec-z-stick-7--z-pi-7)
+- [Aeotec Z-Stick 7 (ZWA010)](#aeotec-z-stick-7--z-pi-7)
 - [Everspring SA370](#everspring-sa370)
 - [HomeSeer SmartStick G8](#homeseer-smartstick)
 - [HomeSeer SmartStick+ G3](#homeseer-smartstick)
 - [HomeSeer Z-NET G3](#homeseer-z-net)
-- [Silicon Labs UZB-7 (SLUSB001A)](#silicon-labs-uzb-7-slusb001a)
+- [Silicon Labs UZB-7 (SLUSB001A / SLUSB7000A)](#silicon-labs-uzb-7-slusb001a--slusb7000a)
 - [Silicon Labs EFR32xG28 Explorer Kit (xG28-EK2705A)](#silicon-labs-z-wave-800-series-kits)
 - [Silicon Labs Z-Wave 800 Series Development Kit (ZGM230-DK2603A)](#silicon-labs-z-wave-800-series-kits)
+- [Wise Connect Z-Wave 800 & ZigBee 3 PoE Network Unit](#wise-connect-usb--gpio--poe)
+- [Wise Connect Z-Wave 800 & ZigBee 3 PoE Unit for Pi5](#wise-connect-usb--gpio--poe)
+- [Wise Connect Z-Wave 800 & ZigBee 3 PoE Unit for Pi4b](#wise-connect-usb--gpio--poe)
+- [Wise Connect Pi4 Pi5 PoE Hat](#wise-connect-usb--gpio--poe)
+- [Wise Connect Z-Wave 800 LR 1.5 mile USB Dongle](#wise-connect-usb--gpio--poe)
+- [Wise Connect Z-Wave 800 & ZigBee 3 GPIO Unit](#wise-connect-usb--gpio--poe)
 - [Z-Wave.Me Multi-Protocol Controller](#z-waveme)
-- [Z-Wave.Me RaZberry 7](#z-waveme)
-- [Z-Wave.Me Z-Station](#z-waveme)
+- [Z-Wave.Me RaZberry 7 (ZME_RAZBERRY7)](#z-waveme)
+- [Z-Wave.Me RaZberry 7 Pro 868 MHz (ZMEERAZBERRY7_PRO)](#z-waveme)
+- [Z-Wave.Me RaZberry 7 Pro 908-921 MHz (ZMEURAZBERRY7_PRO)](#z-waveme)
+- [Z-Wave.Me Z-Station 868 MHz (ZMEEZSTATION_ZW_ZB)](#z-waveme)
+- [Z-Wave.Me Z-Station 908-921 MHz (ZMEUZSTATION_ZW_ZB)](#z-waveme)
+- [Z-Wave.Me Z-Station (No antennas) (ZME_ZSTATION_ZW_ZB)](#z-waveme)
 - [Z-Wave.Me mPCIe adaptor](#z-waveme)
-- [Zooz ZAC93 800 Long Range GPIO Module](#zooz-z-wave-stick--gpio-modules)
-- [Zooz ZST10 700 Z-Wave Stick](#zooz-z-wave-stick--gpio-modules)
-- [Zooz ZST39 800 Long Range Z-Wave Stick](#zooz-z-wave-stick--gpio-modules)
+- [Zooz ZAC93 800 Long Range GPIO Module](#zooz-z-wave-800-stick--gpio-modules)
+- [Zooz ZST10 700 Z-Wave Stick](#zooz-zst10-700-z-wave-stick)
+- [Zooz ZST39 800 Long Range Z-Wave Stick](#zooz-z-wave-800-stick--gpio-modules)
 
 For alternative download options, see [other downloads](#other-downloads).
 
-Missing a product? Let us know by [submitting an issue](https://github.com/kpine/zwave-js-server-docker/issues/new).
+Missing a product? Let us know by [starting a discussion](https://github.com/kpine/zwave-js-server-docker/discussions).
 
 ## Aeotec Z-Stick 7 / Z-Pi 7
 
@@ -125,7 +118,7 @@ Refer to the official HomeSeer update instructions:
 
 - [Z-NET G3 Firmware Updates](https://docs.homeseer.com/products/z-net-g3-firmware-updates)
 
-## Silicon Labs UZB-7 (SLUSB001A)
+## Silicon Labs UZB-7 (SLUSB001A / SLUSB7000A)
 
 The *UZB-7* controller is based on the EFR32ZG14 chipset.
 
@@ -189,9 +182,16 @@ Official Silicon Labs update instructions:
 
 The preferred way to update the firmware on either of the above devices is with Simplicity Studio.
 
+## Wise Connect USB / GPIO / POE
+
+Wise Connect make a number of 800-series Z-Wave controllers with USB, GPIO and POE formats. These use a proprietary firmware. Refer to the official Wise Connect downloads and update instructions:
+
+- [Downloads](https://thewiseconn.com/download/)
+- [Instructions](https://thewiseconn.com/instructions/)
+
 ## Z-Wave.Me
 
-The Z-Wave.ME controllers use custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Z-Wave.Me firmware. The [Z-Way](https://z-wave.me/z-way/) software is the easiest and safest way to update.
+The Z-Wave.ME controllers use a proprietary firmware. The [Z-Way](https://z-wave.me/z-way/) software is the easiest and safest way to update.
 
 Refer to the official Z-Wave.Me update instructions and downloads:
 
@@ -219,16 +219,16 @@ If your ZST10 700 identifies as a Zooz, it is not upgradable past v7.18.3.
 
 > [!CAUTION]
 > Always upgrade to v7.18.8 before going to v7.21 or later. Upgrading directly to v7.21 with versions before v7.18.8 may either fail or brick the controller. Always upgrade to v7.18.8 first, then v7.21. See [700-Series Firmware Compatibility](#700-series-firmware-compatibility) for details.
-> 
+
 Latest and stable releases:
 
 - **7.18.8** (stable)
   - Download [zwave_ncp_serial_api_controller_BRD4202A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/refs/tags/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4202A.gbl)
-  - *MD5 checksum:* `fd779040e09d2c93fb30d16bdfda85f3` 
+  - *MD5 checksum:* `fd779040e09d2c93fb30d16bdfda85f3`
 - **7.21.6** (latest)
   - There is no direct download. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.6/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4202A.gbl` file manually.
   - *MD5 checksum:* `dce52f8136758d4af1ab0a1d8afb70f5`
-  
+
 Here are some shell commands (Linux, etc.) to download and extract the file from the `demo-applications.zip` file:
 
 ```console
