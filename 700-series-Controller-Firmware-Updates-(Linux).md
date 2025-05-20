@@ -48,8 +48,9 @@ We recommend always using the vendor provided files and versions to reduce the r
 ## Choose your device
 
 <!-- no toc -->
-- [Aeotec Z-Pi 7 (ZWA025)](#aeotec-z-stick-7--z-pi-7)
-- [Aeotec Z-Stick 7 (ZWA010)](#aeotec-z-stick-7--z-pi-7)
+- [Aeotec Z-Pi 7 (ZWA025)](#aeotec-z-stick--z-pi)
+- [Aeotec Z-Stick 7 (ZWA010)](#aeotec-z-stick--z-pi)
+- [Aeotec Z-Stick 10 Pro (ZWA060)](#aeotec-z-stick--z-pi)
 - [Everspring SA370](#everspring-sa370)
 - [HomeSeer SmartStick G8](#homeseer-smartstick)
 - [HomeSeer SmartStick+ G3](#homeseer-smartstick)
@@ -79,9 +80,11 @@ For alternative download options, see [other downloads](#other-downloads).
 
 Missing a product? Let us know by [starting a discussion](https://github.com/kpine/zwave-js-server-docker/discussions).
 
-## Aeotec Z-Stick 7 / Z-Pi 7
+## Aeotec Z-Stick / Z-Pi
 
 The *Z-Stick 7* and *Z-Pi 7* are 700-series controllers based on the EFR32ZG14 chipset.
+
+The *Z-Stick 10 Pro* is an 800-series controller based on the EFR32ZG23 chipset.
 
 Refer to official Aeotec update instructions:
 
