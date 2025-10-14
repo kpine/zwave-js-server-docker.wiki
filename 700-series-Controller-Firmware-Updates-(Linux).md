@@ -52,6 +52,7 @@ We recommend always using the vendor provided files and versions to reduce the r
 - [Aeotec Z-Stick 7 (ZWA010)](#aeotec-z-stick--z-pi)
 - [Aeotec Z-Stick 10 Pro (ZWA060)](#aeotec-z-stick--z-pi)
 - [Everspring SA370](#everspring-sa370)
+- [Home Assistant Connect ZWA-2](#home-assistant-connect-zwa-2)
 - [HomeSeer SmartStick G8](#homeseer-smartstick)
 - [HomeSeer SmartStick+ G3](#homeseer-smartstick)
 - [HomeSeer Z-NET G3](#homeseer-z-net)
@@ -103,6 +104,16 @@ Known working versions:
 - **7.17.2**
   - Download [ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl)
   - *MD5 checksum:* `6cc0961168d209221869bdfd64d5a138`
+
+## Home Assistant Connect ZWA-2
+
+The *ZWA-2* is an 800-series controller. The ZWA-2 firmware is opensource and can be downloaded from https://github.com/NabuCasa/zwave-firmware/releases.
+
+If you use Home Assistant or Z-Wave JS UI, both applications support automatic firmware updates and no manual download is required. See [Updating the Home Assistant Connect ZWA-2 firmware](https://support.nabucasa.com/hc/en-us/articles/28689762313373-Updating-the-Home-Assistant-Connect-ZWA-2-firmware) for Home Assistant instructions.
+
+The [Home Assistant Connect ZWA-2 Toolbox](https://home-assistant.github.io/zwa2-toolbox/) web application can also be used to update the firmware of a locally connected controller. This website only works with Google Chrome.
+
+Refer to the official [support documentation]([Home Assistant Connect ZWA-2](https://support.nabucasa.com/hc/en-us/categories/28669861145885)) for additional information.
 
 ## HomeSeer SmartStick
 
