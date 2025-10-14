@@ -113,7 +113,7 @@ If you use Home Assistant or Z-Wave JS UI, both applications support automatic f
 
 The [Home Assistant Connect ZWA-2 Toolbox](https://home-assistant.github.io/zwa2-toolbox/) web application can also be used to update the firmware of a locally connected controller. This website only works with Google Chrome.
 
-Refer to the official [support documentation]([Home Assistant Connect ZWA-2](https://support.nabucasa.com/hc/en-us/categories/28669861145885)) for additional information.
+Refer to the official [support documentation](https://support.nabucasa.com/hc/en-us/categories/28669861145885) for additional information.
 
 ## HomeSeer SmartStick
 
