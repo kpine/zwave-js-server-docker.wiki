@@ -189,8 +189,8 @@ The preferred way to update the firmware on either of the above devices is with 
 
 Wise Connect make a number of 800-series Z-Wave controllers with USB, GPIO and POE formats. These use a proprietary firmware. Refer to the official Wise Connect downloads and update instructions:
 
-- [Downloads](https://thewiseconn.com/download/)
-- [Instructions](https://thewiseconn.com/instructions/)
+- [Downloads](https://www.thewiseconn.com/support/#downloads)
+- [Instructions](https://www.thewiseconn.com/support/#instructions)
 
 ## Z-Wave.Me
 
@@ -221,7 +221,7 @@ Bus 001 Device 003: ID 10c4:ea60 Silicon Labs CP210x UART Bridge
 If your ZST10 700 identifies as a Zooz, it is not upgradable past v7.18.3.
 
 > [!CAUTION]
-> Always upgrade to v7.18.8 before going to v7.21 or later. Upgrading directly to v7.21 with versions before v7.18.8 may either fail or brick the controller. Always upgrade to v7.18.8 first, then v7.21. See [700-Series Firmware Compatibility](#700-series-firmware-compatibility) for details.
+> Always upgrade to v7.18.8 before going to v7.21 or later. Upgrading directly to v7.21 with versions before v7.18.8 may either fail or brick the controller. See [700-Series Firmware Compatibility](#700-series-firmware-compatibility) for details.
 
 Latest and stable releases:
 
