@@ -264,11 +264,11 @@ If the update fails, it is often recoverable. The controller will reboot into th
 You can use the device update functionality provided by the [Z-Wave integration](https://www.home-assistant.io/integrations/zwave_js/) in Home Assistant (version 2023.3 or later).
 
 1. Navigate to Settings -> Devices & Services -> Devices
-2. Select your Z-Wave controller Device
-3. Select "UPDATE" in the Device info panel
-4. Read the warning message and select "YES" if you are sure
+2. Find and select your Z-Wave controller device
+3. Select "..." then "Update" in the Device info panel
+4. Read the warning message and select "Yes" if you are sure
 5. Select the "Upload Firmware" field to open the file selector, and choose the firmware file you downloaded from a source above, or drag and drop a file into the dialog box
-6. Select "BEGIN FIRMWARE UPDATE" to start the OTW update, and  progress will be displayed in the dialog
+6. Select "Begin Firmware Update" to start the OTW update, and progress will be displayed in the dialog
 
 If the update fails, it is often recoverable. The controller will reboot into the bootloader menu and Z-Wave JS will fail to start. **HA does not support recovery**. You will need to switch to Z-Wave JS and use its update recovery method (describe above), or use the flash utility method (described below).
 
@@ -287,7 +287,7 @@ The flash utility can also recover the controller if it is stuck in the bootload
 > [!WARNING]
 > Be sure to stop any other Z-Wave JS applications prior to running the above. Otherwise, the update can fail and the controller will be hung at the bootloader.
 
-If you are using HAOS, you can run the `npx` utility within either of the Terminal/SSH add-ons. You will need to install the Node Package Manager (npm) first:
+If you are using HAOS, you can run the `npx` utility within either of the Terminal/SSH apps. You will need to install the Node Package Manager (npm) first:
 
 ```console
 apk add npm
