@@ -21,7 +21,7 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 There are multiple certified releases being maintained at this time. The latest of these are:
 
-- **7.24.4** based on [Simplicity SDK 2025.6.2](https://github.com/SiliconLabs/simplicity_sdk/releases/tag/v2025.6.2) ([release notes](https://docs.silabs.com/sisdk-release-notes/2025.6.2/sisdk-zwave-release-notes/)) - 800-series only
+- **8.1.2** based on [Simplicity SDK 2026.6.2](https://github.com/SiliconLabsSoftware/sisdk-release/releases/tag/v2026.6.2) ([release notes](https://docs.silabs.com/sisdk-release-notes/2026.6.2/sisdk-zwave-release-notes/)) - 800-series only
 - **7.21.8** based on [Gecko SDK v4.5.1](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.5.1) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.8.0.pdf)) - 700-series only
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf)) - 700-series only
 
@@ -130,7 +130,7 @@ The *Z-NET G3* is a 700-series controller.
 
 Refer to the official HomeSeer update instructions:
 
-- [Z-NET G3 Firmware Updates](https://docs.homeseer.com/products/z-net-g3-firmware-updates)
+- [Z-NET Firmware Updates](https://docs.homeseer.com/products/z-net-firmware-updates)
 
 ## Silicon Labs UZB-7 (SLUSB001A / SLUSB7000A)
 
@@ -273,7 +273,7 @@ Refer to the official Zooz update instructions and downloads:
 
 ## Other Downloads
 
-- Download the Simplicity SDK 2025.6.2 [demo-applications.zip](https://github.com/SiliconLabs/simplicity_sdk/releases/download/v2025.6.2/demo-applications.zip) archive for all of the v7.24.4 firmware files.
+- As of Simplicity SDK 2025.12, Silicon Labs no longer publishes a `demo-applications.zip` archive of prebuilt firmware files for the Simplicity SDK. The v8.1.2 firmware must be built from source or obtained using Simplicity Studio.
 - Download the Gecko SDK v4.5.1 [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.5.1/demo-applications.zip) archive for all of the v7.21.8 firmware files.
 
 ## 700-Series Firmware Compatibility
