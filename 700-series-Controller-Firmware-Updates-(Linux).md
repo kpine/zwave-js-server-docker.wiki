@@ -1,7 +1,7 @@
 <!-- omit from toc -->
 # Overview
 
-This guide describes where to download Over-The-Wire (OTW) firmware upgrade files for Z-Wave 700 and 800-series controllers, and how to flash the controllers using freely available tools.
+This guide describes where to download Over-The-Wire (OTW) firmware upgrade files for Z-Wave 700-series controllers, and how to flash the controllers using freely available tools.
 
 If using unofficial tools does not appeal to you, stop now and follow your vendor's official instructions, or contact them directly for support. See [Disclaimer](#disclaimer).
 
@@ -21,7 +21,6 @@ If using unofficial tools does not appeal to you, stop now and follow your vendo
 
 There are multiple certified releases being maintained at this time. The latest of these are:
 
-- **8.1.2** based on [Simplicity SDK 2026.6.2](https://github.com/SiliconLabsSoftware/sisdk-release/releases/tag/v2026.6.2) ([release notes](https://docs.silabs.com/sisdk-release-notes/2026.6.2/sisdk-zwave-release-notes/)) - 800-series only
 - **7.21.8** based on [Gecko SDK v4.5.1](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.5.1) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14930-7.21.8.0.pdf)) - 700-series only
 - **7.18.8** based on [Gecko SDK v4.1.6](https://github.com/SiliconLabs/gecko_sdk/releases/tag/v4.1.6) ([release notes](https://www.silabs.com/documents/public/release-notes/SRN14889-7.18.8.0.pdf)) - 700-series only
 
@@ -30,9 +29,11 @@ There are multiple certified releases being maintained at this time. The latest 
 
 > [!NOTE]
 > As of v7.22.0, the Gecko SDK has been replaced by the Simplicity SDK and support for 700-series controllers has been dropped, with 7.21.x being the last release.
+>
+> 800-series controllers are not covered by this guide. As of Simplicity SDK 2025.12, Silicon Labs no longer publishes prebuilt firmware files for the Simplicity SDK. Use your vendor's firmware and update instructions. Once you have a firmware file, the update process using Z-Wave JS based applications is the same as for 700-series controllers. See [Firmware Update Instructions](#firmware-update-instructions).
 
 > [!CAUTION]
-> Z-Wave JS has reported an issue to Silicon Labs for a controller firmware bug. It is recommended to stay on v7.18 or earlier, or upgrade to 7.22.1 or later for 800-series, and 7.21.8 or later for 700-series. See:
+> Z-Wave JS has reported an issue to Silicon Labs for a controller firmware bug. It is recommended to stay on v7.18 or earlier, or upgrade to 7.21.8 or later. See:
 >
 > - [SDK 7.19.x: Controller locks up during transmission, not acknowledging incoming frames, missing SendData callback](https://community.silabs.com/s/question/0D58Y0000ArDLnLSQW/sdk-719x-controller-locks-up-during-transmission-not-acknowledging-incoming-frames-missing-senddata-callback?language=en_US)
 > - [Controller reports being jammed during usage and provokes the Zwave network to stall for several seconds](https://community.silabs.com/s/question/0D5Vm0000036y3PKAQ/controller-reports-being-jammed-during-usage-and-provokes-the-zwave-network-to-stall-for-several-seconds?language=en_US)
@@ -41,7 +42,7 @@ There are multiple certified releases being maintained at this time. The latest 
 > Downgrading versions is usually not possible as it is blocked by the Gecko bootloader. For example, if you update to a 7.20 version you cannot later downgrade to 7.19 or 7.18, etc. Error `0x18` is usually an indicator of this. In some cases the bootloader may be unlocked and allow the downgrade.
 
 > [!IMPORTANT]
-> Not all vendors support the latest versions. Some vendors use the same firmware files included with the Simplicity / Gecko SDK, but this is not guaranteed. Do not assume that you can install a Simplicity / Gecko SDK firmware on your device. Contact your vendor's support before installing an unsupported version from a newer SDK, as there may be reasons why they haven't updated to the latest or they may be using their own custom firmware.
+> Not all vendors support the latest versions. Some vendors use the same firmware files included with the Gecko SDK, but this is not guaranteed. Do not assume that you can install a Gecko SDK firmware on your device. Contact your vendor's support before installing an unsupported version from a newer SDK, as there may be reasons why they haven't updated to the latest or they may be using their own custom firmware.
 
 We recommend always using the vendor provided files and versions to reduce the risk of bricking your controller. Use other versions and files at your own risk. All downloads linked here go directly to their respective vendor websites.
 
@@ -50,32 +51,16 @@ We recommend always using the vendor provided files and versions to reduce the r
 <!-- no toc -->
 - [Aeotec Z-Pi 7 (ZWA025)](#aeotec-z-stick--z-pi)
 - [Aeotec Z-Stick 7 (ZWA010)](#aeotec-z-stick--z-pi)
-- [Aeotec Z-Stick 10 Pro (ZWA060)](#aeotec-z-stick--z-pi)
 - [Everspring SA370](#everspring-sa370)
-- [Home Assistant Connect ZWA-2](#home-assistant-connect-zwa-2)
-- [HomeSeer SmartStick G8](#homeseer-smartstick)
 - [HomeSeer SmartStick+ G3](#homeseer-smartstick)
 - [HomeSeer Z-NET G3](#homeseer-z-net)
 - [Silicon Labs UZB-7 (SLUSB001A / SLUSB7000A)](#silicon-labs-uzb-7-slusb001a--slusb7000a)
-- [Silicon Labs EFR32xG28 Explorer Kit (xG28-EK2705A)](#silicon-labs-z-wave-800-series-kits)
-- [Silicon Labs Z-Wave 800 Series Development Kit (ZGM230-DK2603A)](#silicon-labs-z-wave-800-series-kits)
-- [Wise Connect Z-Wave 800 & ZigBee 3 PoE Network Unit](#wise-connect-usb--gpio--poe)
-- [Wise Connect Z-Wave 800 & ZigBee 3 PoE Unit for Pi5](#wise-connect-usb--gpio--poe)
-- [Wise Connect Z-Wave 800 & ZigBee 3 PoE Unit for Pi4b](#wise-connect-usb--gpio--poe)
-- [Wise Connect Pi4 Pi5 PoE Hat](#wise-connect-usb--gpio--poe)
-- [Wise Connect Z-Wave 800 LR 1.5 mile USB Dongle](#wise-connect-usb--gpio--poe)
-- [Wise Connect Z-Wave 800 & ZigBee 3 GPIO Unit](#wise-connect-usb--gpio--poe)
 - [Z-Wave.Me Multi-Protocol Controller](#z-waveme)
 - [Z-Wave.Me RaZberry 7 (ZME_RAZBERRY7)](#z-waveme)
-- [Z-Wave.Me RaZberry 7 Pro 868 MHz (ZMEERAZBERRY7_PRO)](#z-waveme)
-- [Z-Wave.Me RaZberry 7 Pro 908-921 MHz (ZMEURAZBERRY7_PRO)](#z-waveme)
-- [Z-Wave.Me Z-Station 868 MHz (ZMEEZSTATION_ZW_ZB)](#z-waveme)
-- [Z-Wave.Me Z-Station 908-921 MHz (ZMEUZSTATION_ZW_ZB)](#z-waveme)
-- [Z-Wave.Me Z-Station (No antennas) (ZME_ZSTATION_ZW_ZB)](#z-waveme)
+- [Z-Wave.Me RaZberry 7 Pro (ZMEERAZBERRY7_PRO / ZMEURAZBERRY7_PRO)](#z-waveme)
+- [Z-Wave.Me Z-Station (ZMEEZSTATION_ZW_ZB / ZMEUZSTATION_ZW_ZB / ZME_ZSTATION_ZW_ZB)](#z-waveme)
 - [Z-Wave.Me mPCIe adaptor](#z-waveme)
-- [Zooz ZAC93 800 Long Range GPIO Module](#zooz-z-wave-800-stick--gpio-modules)
 - [Zooz ZST10 700 Z-Wave Stick](#zooz-zst10-700-z-wave-stick)
-- [Zooz ZST39 800 Long Range Z-Wave Stick](#zooz-z-wave-800-stick--gpio-modules)
 
 For alternative download options, see [other downloads](#other-downloads).
 
@@ -84,8 +69,6 @@ Missing a product? Let us know by [starting a discussion](https://github.com/kpi
 ## Aeotec Z-Stick / Z-Pi
 
 The *Z-Stick 7* and *Z-Pi 7* are 700-series controllers based on the EFR32ZG14 chipset.
-
-The *Z-Stick 10 Pro* is an 800-series controller based on the EFR32ZG23 chipset.
 
 Refer to official Aeotec update instructions:
 
@@ -105,20 +88,9 @@ Known working versions:
   - Download [ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.0.2/protocol/z-wave/Apps/bin/gbl/ZW_SerialAPI_Controller_7_17_2_406_ZGM130S_REGION_US.gbl)
   - *MD5 checksum:* `6cc0961168d209221869bdfd64d5a138`
 
-## Home Assistant Connect ZWA-2
-
-The *ZWA-2* is an 800-series controller. The ZWA-2 firmware is opensource and can be downloaded from https://github.com/NabuCasa/zwave-firmware/releases.
-
-If you use Home Assistant or Z-Wave JS UI, both applications support automatic firmware updates and no manual download is required. See [Updating the Home Assistant Connect ZWA-2 firmware](https://support.nabucasa.com/hc/en-us/articles/28689762313373-Updating-the-Home-Assistant-Connect-ZWA-2-firmware) for Home Assistant instructions.
-
-The [Home Assistant Connect ZWA-2 Toolbox](https://home-assistant.github.io/zwa2-toolbox/) web application can also be used to update the firmware of a locally connected controller. This website only works with Google Chrome.
-
-Refer to the official [support documentation](https://support.nabucasa.com/hc/en-us/categories/28669861145885) for additional information.
-
 ## HomeSeer SmartStick
 
-- *SmartStick G8* is an 800-series controller
-- *SmartStick+ G3* is a 700-series controller based on the ZGM130S module
+The *SmartStick+ G3* is a 700-series controller based on the ZGM130S module.
 
 Refer to the official HomeSeer update instructions:
 
@@ -149,20 +121,18 @@ The firmware file to install depends on your requirements:
 > [!CAUTION]
 > Always upgrade to v7.18.8 before going to v7.21 or later. Upgrading directly to v7.21 with versions before v7.18.8 may either fail or brick the controller. Always upgrade to v7.18.8 first, then v7.21. See [700-Series Firmware Compatibility](#700-series-firmware-compatibility) for details.
 
-Latest and stable releases:
-
 - BRD4201A
-  - **7.21.8** (latest)
+  - **7.21.8**
     - There is no direct download. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.5.1/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4201A.gbl` file manually.
     - *MD5 checksum:* `9020404f65d9b4ee912cfecf7f94f1e2`
-  - **7.18.8** (stable)
+  - **7.18.8**
     - Download [zwave_ncp_serial_api_controller_BRD4201A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4201A.gbl)
     - *MD5 checksum:* `38df5ac73299169c957f257f2d8c3cff`
 - BRD4206A
-  - **7.21.8** (latest)
+  - **7.21.8**
     - There is no direct download. Download [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.5.1/demo-applications.zip) and extract the `zwave_ncp_serial_api_controller_BRD4206A.gbl` file manually.
     - *MD5 checksum:* `6e7c7512ca69f65797f6127daa323f6f`
-  - **7.18.8** (stable)
+  - **7.18.8**
     - Download [zwave_ncp_serial_api_controller_BRD4206A.gbl](https://github.com/SiliconLabs/gecko_sdk/raw/v4.1.6/protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_api_controller_BRD4206A.gbl)
     - *MD5 checksum:* `496924733c76a82eadef0ca4a848ea54`
 
@@ -188,20 +158,6 @@ Official Silicon Labs update instructions:
 
 - [Z-Wave 700/800: OTW of Controller](https://community.silabs.com/s/article/z-wave-700-otw-of-controller)
 - [Z-Wave 700: Programming UZB7 Controller Stick](https://community.silabs.com/s/article/z-wave-700-programming-uzb7-controller-stick)
-
-## Silicon Labs Z-Wave 800 Series Kits
-
-- [*800 Series Dev Kit (ZGM230-DK2603A)*](https://www.silabs.com/development-tools/wireless/z-wave/z-wave-800-dev-kit?tab=overview) is based on the ZGM230S SiP module and utilizes the BRD2603A radio board. It is a multifunction device that can be used as either a controller are an end device depending on how it's programmed.
-- [*EFR32xG29 Explorer Kit (xG28-EK2705A)*](https://www.silabs.com/development-tools/wireless/efr32xg28-explorer-kit?tab=overview) is based on the EFR32ZG28B312F1024IM48 SOC and utilizes the BRD2705A radio board.  It is a multifunction device that can be used as either a controller are an end device depending on how it's programmed.
-
-The preferred way to update the firmware on either of the above devices is with Simplicity Studio.
-
-## Wise Connect USB / GPIO / POE
-
-Wise Connect make a number of 800-series Z-Wave controllers with USB, GPIO and POE formats. These use a proprietary firmware. Refer to the official Wise Connect downloads and update instructions:
-
-- [Downloads](https://www.thewiseconn.com/support/#downloads)
-- [Instructions](https://www.thewiseconn.com/support/#instructions)
 
 ## Z-Wave.Me
 
@@ -259,21 +215,8 @@ unzip -o -j demo-applications.zip protocol/z-wave/Apps/bin/gbl/zwave_ncp_serial_
 md5sum zwave_ncp_serial_api_controller_BRD4202A.gbl
 ```
 
-## Zooz Z-Wave 800 Stick / GPIO Modules
-
-- *ZAC93 800 Long Range GPIO module* is an 800-series controller based on the EFR32ZG23A chipset
-- *ZST39 800 Long Range Z-Wave Stick* is an 800-series controller based on the EFR32ZG23A chipset
-
-Zooz devices uses custom firmware, so you should not use any of the generic Silicon Labs firmware. Use only Zooz firmware.
-
-Refer to the official Zooz update instructions and downloads:
-
-- [Zooz OTA Firmware Files](https://www.support.getzooz.com/kb/article/1158-zooz-ota-firmware-files/)
-- [How to Perform an OTW Firmware Update on Your ZST39 800 Long Range Z-Wave Stick](https://www.support.getzooz.com/kb/article/1276-how-to-perform-an-otw-firmware-update-on-your-zst39-800-long-range-z-wave-stick/)
-
 ## Other Downloads
 
-- As of Simplicity SDK 2025.12, Silicon Labs no longer publishes a `demo-applications.zip` archive of prebuilt firmware files for the Simplicity SDK. The v8.1.2 firmware must be built from source or obtained using Simplicity Studio.
 - Download the Gecko SDK v4.5.1 [demo-applications.zip](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.5.1/demo-applications.zip) archive for all of the v7.21.8 firmware files.
 
 ## 700-Series Firmware Compatibility
